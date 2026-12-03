@@ -32,9 +32,10 @@ for s in SPECS:
 colors = ",".join(f'{k}:"{v}"' for k, v in PALETTE.items())
 
 body = """// PENTO BIRDS — 100 birds and 515 boards.
-// Every silhouette and every illustration is original work generated from
-// tools/birds_specs.py; no third-party image is used. The shape strings are
-// rasterised straight from the same drawings, so a board is the bird's shape.
+// Every silhouette and every puzzle illustration is original work generated from
+// tools/birds_specs.py, so the shape strings are rasterised straight from the
+// same drawings and a board is exactly the bird's shape. The encyclopedia shows
+// separately licensed real photographs (assets/photos, see photo-credits.js).
 const RAW=[
 %s
 ];

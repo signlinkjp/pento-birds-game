@@ -1,7 +1,8 @@
 // PENTO BIRDS — 100 birds and 515 boards.
-// Every silhouette and every illustration is original work generated from
-// tools/birds_specs.py; no third-party image is used. The shape strings are
-// rasterised straight from the same drawings, so a board is the bird's shape.
+// Every silhouette and every puzzle illustration is original work generated from
+// tools/birds_specs.py, so the shape strings are rasterised straight from the
+// same drawings and a board is exactly the bird's shape. The encyclopedia shows
+// separately licensed real photographs (assets/photos, see photo-credits.js).
 const RAW=[
 ["penguin_emperor","海","コウテイペンギン","Emperor penguin","南極の冬を氷の上で過ごす、いちばん大きなペンギン。ひなを足の上にのせて温めます。","The largest penguin, which spends the Antarctic winter on the ice and warms its chick on its feet.",110,0,"南極の海氷と海","Antarctic sea ice and ocean","魚・イカ","Fish and squid","...kkk../..kkkk../...kkkk./..kkkkk./.kkkkkk./.kkkuukk/.kkuwwkk/kkkwwwkk/kkkwwwuk/.kkuwwuk/..kkuuk./...kkk../...k.k.."],
 ["penguin_gentoo","海","ジェンツーペンギン","Gentoo penguin","白い眉のような模様と赤いくちばしを持つペンギン。水中を速く泳ぎます。","A penguin with a white eyebrow patch and a red bill that swims fast underwater.",80,0,"南極周辺の島と海","Islands around Antarctica","魚・オキアミ","Fish and krill","...kkk../...kkuk./...kkuk./..kkkkk./.kkkkkk./.kkkuukk/.kkuwwkk/kkkwwwkk/kkkwwwuk/..kuwwuk/...kkk../...kkk../...k.k.."],
