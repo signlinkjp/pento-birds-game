@@ -1,0 +1,211 @@
+const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
+
+const context = vm.createContext({ console, window: {} });
+for (const file of ['data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js']) {
+  vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
+}
+
+let failures = [];
+const expect = (label, ok, detail = '') => {
+  if (!ok) failures.push(label + (detail ? ' — ' + detail : ''));
+};
+
+/* ---------- 1. every board generates, splits and solves ---------- */
+const boardReport = vm.runInContext(`
+(() => {
+  let report = [], errors = [], ids = new Set();
+  const fail = (what, id) => errors.push(what + ' ' + id);
+  for (const v of BIRDS) {
+    if (v.pure) throw Error('a bird row is marked pure: ' + v.id);
+    for (let l = 0; l < 5; l++) {
+      const s = makeStage(v, l);
+      if (ids.has(s.id)) fail('duplicate id', s.id);
+      ids.add(s.id);
+      const pieces = s.parts.map(p => ({ cells: p.cells, at: p.at }));
+      if (!connected(new Set(s.mask.keys()))) fail('mask', s.id);
+      if (!s.parts.every(p => connected(new Set(p.cells.map(c => K(...c)))))) fail('part', s.id);
+      if (!solved(s, pieces)) fail('reference placement', s.id);
+      if (solved(s, startPieces(s))) fail('start state', s.id);
+      const partial = pieces.map((p, i) => ({ ...p, at: i === 0 ? null : p.at }));
+      if (solved(s, partial)) fail('partial solved', s.id);
+      if (!valid(s, partial, 0, pieces[0].at)) fail('partial invalid', s.id);
+      report.push([s.id, s.mask.size, s.parts.length]);
+    }
+  }
+  const pureReport = [];
+  for (const v of PURE_BIRDS) {
+    const s = makePureStage(v);
+    if (ids.has(s.id)) fail('duplicate id', s.id);
+    ids.add(s.id);
+    if (s.mask.size !== 60) fail('mask size', s.id);
+    if (s.parts.length !== 12) fail('piece count', s.id);
+    if (!s.parts.every(p => p.cells.length === 5)) fail('piece size', s.id);
+    if (new Set(s.parts.map(p => p.name)).size !== 12) fail('piece names', s.id);
+    if (s.w * s.h !== 60) fail('board box', s.id);
+    if (!connected(new Set(s.mask.keys()))) fail('mask', s.id);
+    const pieces = s.parts.map(p => ({ cells: p.cells, at: p.at }));
+    if (!solved(s, pieces)) fail('reference placement', s.id);
+    if (solved(s, startPieces(s))) fail('start state', s.id);
+    pureReport.push(s.id + ' ' + s.w + 'x' + s.h);
+  }
+  return {
+    birds: BIRDS.length,
+    birdBoards: report.length,
+    pureBoards: pureReport.length,
+    boardCells: [Math.min(...report.map(r => r[1])), Math.max(...report.map(r => r[1]))],
+    piecesPerBoard: [Math.min(...report.map(r => r[2])), Math.max(...report.map(r => r[2]))],
+    pureDims: pureReport.map(r => r.split(' ')[1]),
+    errors: errors.slice(0, 10),
+    errorCount: errors.length
+  };
+})()
+`, context);
+console.log(JSON.stringify(boardReport));
+expect('board errors', boardReport.errorCount === 0, boardReport.errors.join(', '));
+expect('100 birds', boardReport.birds === 100);
+expect('515 boards', boardReport.birdBoards + boardReport.pureBoards === 515);
+
+/* ---------- 2. species table ---------- */
+const species = vm.runInContext(`
+(() => {
+  const cats = ['海','水辺','森','草原','山','南国','夜'];
+  const out = { ids: [], problems: [], colours: new Set(), sizes: [], spans: [] };
+  const seen = new Set();
+  for (const v of BIRDS) {
+    if (seen.has(v.id)) out.problems.push('dup ' + v.id);
+    seen.add(v.id);
+    if (!cats.includes(v.category)) out.problems.push('category ' + v.id);
+    for (const f of ['ja','en','descJa','descEn','habitatJa','habitatEn','foodJa','foodEn','shape'])
+      if (!v[f] || !String(v[f]).trim()) out.problems.push(f + ' ' + v.id);
+    if (!(v.length > 0)) out.problems.push('length ' + v.id);
+    if (!(v.span >= 0)) out.problems.push('span ' + v.id);
+    if (v.descJa.length < 10 || v.descEn.length < 15) out.problems.push('desc ' + v.id);
+    out.sizes.push(v.length); out.spans.push(v.span);
+    for (const ch of v.shape) if (ch !== '.' && ch !== '/') out.colours.add(ch);
+  }
+  return { problems: out.problems, coloursUsed: [...out.colours].sort().join(''),
+           minLength: Math.min(...out.sizes), maxLength: Math.max(...out.sizes) };
+})()
+`, context);
+expect('species table complete', species.problems.length === 0, species.problems.slice(0, 6).join(', '));
+const paletteLetters = vm.runInContext('Object.keys(COLORS).join("")', context);
+expect('shape colours all defined', [...species.coloursUsed].every(c => paletteLetters.includes(c)),
+  species.coloursUsed + ' vs ' + paletteLetters);
+expect('bird sizes plausible', species.minLength <= 10 && species.maxLength >= 100, String(species.minLength));
+
+/* ---------- 3. free / PRO boundary ---------- */
+const rules = vm.runInContext(`
+(() => {
+  const out = [];
+  for (const v of BIRDS) {
+    const empty = {};
+    const half = { [v.id + '-0']: true };
+    const beginner = { [v.id + '-0']: true, [v.id + '-1']: true };
+    out.push({
+      id: v.id,
+      free: [0,1,2,3,4].map(l => levelUnlocked(empty, v.id, l, false)),
+      half: [0,1,2,3,4].map(l => levelUnlocked(half, v.id, l, false)),
+      beginner: [0,1,2,3,4].map(l => levelUnlocked(beginner, v.id, l, false)),
+      pro: [0,1,2,3,4].map(l => levelUnlocked(empty, v.id, l, true)),
+      cardFree: cardUnlocked({ [v.id + '-2']: true }, v.id, false),
+      cardPro: cardUnlocked(empty, v.id, true),
+      tier: [0,1,2,3,4].map(tierOfLevel)
+    });
+  }
+  return out;
+})()
+`, context);
+expect('100 rule rows', rules.length === 100);
+let ruleErrors = [];
+for (const r of rules) {
+  if (JSON.stringify(r.free) !== JSON.stringify([true, true, false, false, false])) ruleErrors.push('free ' + r.id);
+  if (JSON.stringify(r.half) !== JSON.stringify([true, true, false, false, false])) ruleErrors.push('half ' + r.id);
+  if (JSON.stringify(r.beginner) !== JSON.stringify([true, true, true, true, false])) ruleErrors.push('beginner ' + r.id);
+  if (JSON.stringify(r.pro) !== JSON.stringify([true, true, true, true, true])) ruleErrors.push('pro ' + r.id);
+  if (JSON.stringify(r.tier) !== JSON.stringify([0, 0, 1, 1, 2])) ruleErrors.push('tier ' + r.id);
+  if (!r.cardFree) ruleErrors.push('card ' + r.id);
+  if (!r.cardPro) ruleErrors.push('card pro ' + r.id);
+}
+expect('free/PRO boundary', ruleErrors.length === 0, ruleErrors.slice(0, 5).join(', '));
+expect('card needs HARD or PRO',
+  vm.runInContext("cardUnlocked({}, 'swan_mute', false) === false && cardUnlocked({ 'swan_mute-2': true }, 'swan_mute', false) === true", context));
+
+/* ---------- 4. StoreKit product and ¥200 price table ---------- */
+expect('PRO product id', vm.runInContext('PRO_PRODUCT_ID', context) === 'jp.signlink.PentoBirds.pro');
+expect('Japan price is ¥200', vm.runInContext("priceFallback('ja')", context) === '¥200');
+const langs = vm.runInContext('LANGUAGE_KEYS', context);
+expect('12 languages', langs.length === 12 && new Set(langs).size === 12, langs.join(','));
+for (const lang of langs) {
+  expect('price fallback ' + lang, Boolean(vm.runInContext(`priceFallback(${JSON.stringify(lang)})`, context)));
+}
+
+/* ---------- 5. every tr() key exists in all ten translated languages ---------- */
+const locales = vm.runInContext('LOCALES', context);
+const appSrc = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+const trKeys = new Set();
+const re = /tr\('((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\)/g;
+let m;
+while ((m = re.exec(appSrc))) trKeys.add(m[2]);
+let i18nErrors = [];
+for (const lang of langs.slice(2)) {
+  for (const key of trKeys) {
+    const value = locales[lang] ? locales[lang][key] : null;
+    if (!value || !value.trim()) i18nErrors.push(lang + ':' + key);
+  }
+}
+expect('all tr() keys translated', i18nErrors.length === 0, i18nErrors.slice(0, 6).join(' | '));
+const keySets = langs.slice(2).map((lang) => Object.keys(locales[lang]).sort().join('\n'));
+expect('same key set in every language', new Set(keySets).size === 1);
+
+/* ---------- 6. PRO copy matches what the app actually does ---------- */
+const PRO_COPY = [
+  '上級（MASTER）ステージ100面',
+  'ハード／上級クリアで図鑑カード解放＆パークが賑やかに！',
+  '中級ステージもPROですぐに解放',
+  '広告なし・追加課金なし',
+];
+for (const line of PRO_COPY) expect('PRO copy: ' + line, appSrc.includes(line));
+expect('no whole-book PRO claim', !appSrc.includes('図鑑のカード100枚すべて') && !appSrc.includes('図鑑のすべてを解放') && !appSrc.includes('図鑑が解放'));
+expect('book stays free', appSrc.includes("mode==='collection'&&!collected(v)") && appSrc.includes('function collected(v){return proOn()'));
+
+/* ---------- 7. book pagination is 12-16 per page ---------- */
+expect('book pages 12-16 per page', /list\.length\/16/.test(appSrc) && /slice\(listPage\*16/.test(appSrc));
+
+/* ---------- 8. no real brand or protected character in the names ---------- */
+const BRANDS = [
+  'angry birds', 'twitter', 'tweety', 'donald duck', 'daffy', 'woodstock',
+  'road runner', 'pokemon', 'pokémon', 'pikachu', 'sanrio', 'disney', 'pixar',
+  'アングリーバード', 'トゥイティー', 'ドナルドダック', 'ポケモン', 'ピカチュウ',
+  'ディズニー', 'ピクサー', 'サンリオ',
+];
+const brandHits = vm.runInContext(`
+(() => {
+  const hits = [];
+  const text = BIRDS.map(v => [v.ja, v.en, v.descJa, v.descEn].join(' ')).join(' \\n').toLowerCase();
+  const list = ${JSON.stringify(BRANDS)};
+  for (const brand of list) if (text.includes(brand)) hits.push(brand);
+  return hits;
+})()
+`, context);
+expect('no brand names', brandHits.length === 0, brandHits.join(', '));
+const display = vm.runInContext('BIRDS.map(v => v.en).join(" ")', context);
+expect('display names are common nouns', !/\b[A-Z]{2,}\b/.test(display), display.slice(0, 80));
+
+/* ---------- 9. images exist for every bird ---------- */
+let missingArt = [];
+for (const v of vm.runInContext('BIRDS', context)) {
+  for (const dir of ['assets/birds', 'assets/cutouts']) {
+    const f = path.join(__dirname, dir, v.id + '.webp');
+    if (!fs.existsSync(f) || fs.statSync(f).size < 1500) missingArt.push(dir + '/' + v.id);
+  }
+}
+expect('100 illustrations + 100 cut-outs', missingArt.length === 0, missingArt.slice(0, 5).join(', '));
+expect('park background', fs.existsSync(path.join(__dirname, 'assets/park/bird-park.webp')));
+
+/* ---------- 10. price and PRO text in all languages ---------- */
+for (const lang of langs.slice(2)) {
+  expect('price text ' + lang, locales[lang]['Price'] && locales[lang]['PRO benefits']);
+}
+
+console.log(failures.length ? `FAILED ${failures.length}\n- ` + failures.join('\n- ') : 'UNIT TESTS PASS');
+if (failures.length) process.exit(1);

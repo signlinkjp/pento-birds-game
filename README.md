@@ -1,0 +1,109 @@
+# PENTO BIRDS
+
+世界の鳥を組み立てる、ペントミノパズル＋バード図鑑（Capacitor 8 / iOS）。
+T-MAKS（Sign Link）の PENTO シリーズ第5弾。`PENTO ATLAS` / `PENTO DOGS` / `PENTO CATS` / `PENTO VEHICLES` と同じ系統で、
+1羽の鳥のシルエットを5段階の難易度で組み上げます。
+
+- 収録：**世界の鳥 100種**（海15・水辺17・森13・草原16・山14・南国16・夜10）／盤面 **515**
+  （100種 × EASY / NORMAL / HARD / EXPERT / MASTER = 500 ＋ 純ペントミノ15面）
+- 言語：**12言語**（日本語・英語・簡体中文・繁體中文・한국어・Español・Português・Français・Deutsch・Italiano・ไทย・Bahasa Indonesia）
+- 課金：買い切りの **PENTO BIRDS PRO（¥200・非消耗型 / `jp.signlink.PentoBirds.pro`）**。
+  初級は無料、初級クリアで中級も無料、上級100面が PRO。図鑑は無料で閲覧でき、HARD／上級クリアでカードとパークが充実。購入・復元は StoreKit 2
+- バードパーク：集めた鳥が7つの環境（海と島・水辺・森・草原・山・南国・夜の森）で暮らす全画面マップ。
+  ドラッグ／ピンチで移動・拡大、ミニマップ、切り抜き透過画像で配置
+- 図鑑：**1ページ16種**のページ送り。大きさ・翼長・すみか・食べもの付き
+- 通信：なし。進行状況は端末内（localStorage キー `pento-birds-prototype-v1`）に保存
+- 公開Web：https://signlinkjp.github.io/pento-birds-game/ （`main` 直下をそのまま配信）
+- プライバシーポリシー：https://signlinkjp.github.io/pento-birds-game/privacy.html
+
+## 中身
+
+| ファイル | 役割 |
+|---|---|
+| `index.html` | 画面の骨格（ヘッダー・`<main>`・下部ナビ） |
+| `style.css` | 配色・レイアウト・セーフエリア・パーク・オープニング |
+| `data.js` | 100種の鳥（日本語/英語名・解説・大きさ・翼長・すみか・食べもの・ドット絵シルエット） |
+| `engine.js` | 盤面生成（シルエットの拡大・ピース分割）・回転・反転・判定 |
+| `pure.js` | 純ペントミノ15面（12種を各1個・60マス）の正解配置 |
+| `locales.js` | 12言語のUI文言カタログ（英語キー → 10言語） |
+| `progression.js` | 無料/PROの境界ルール（初級・中級・上級、カード、価格フォールバック） |
+| `pro.js` | StoreKit 2 ブリッジ（getProducts / entitlement / purchase / restore、Webはプレビュー） |
+| `app.js` | 画面遷移・ドラッグ＆タップ配置・保存・クイズ・図鑑・パーク・オープニング・PRO画面 |
+| `assets/birds/*.webp` | 鳥ごとのオリジナルイラスト100枚（透過） |
+| `assets/cutouts/*.webp` | パーク用の透過切り抜き100枚（同じ原画から生成） |
+| `assets/park/bird-park.webp` | バードパークの背景（7環境のイラスト地図） |
+| `assets/fonts/mplus-rounded-*.woff2` | 丸ゴシック M PLUS Rounded 1c のサブセット（SIL OFL） |
+| `assets/audio/town-theme.wav` | パークのBGM（ループ・音量16%） |
+| `assets/icon/` | アプリアイコン原画（1024）とスプラッシュ |
+| `sw.js` / `manifest.webmanifest` | Web 版のオフラインキャッシュと PWA 設定 |
+| `tools/birds_specs.py` | 100種の名前・解説・測定値・絵のレシピ（唯一の原データ） |
+| `tools/birds_art.py` | 100種のイラストと盤面シルエットを生成（SVG→WebP） |
+| `tools/make-data.py` | `birds_specs.py` → `data.js` |
+| `tools/make-park.py` | バードパーク背景を生成 |
+| `tools/make-icons.py` | アイコン原画 → 1024 / 512 / 192 / 180 とスプラッシュ |
+| `tools/make-www.mjs` | リポジトリ直下 → `www/`（iOS が読む場所）を作る |
+| `tools/test_web.py` | iPhone サイズの Playwright E2E（Chromium） |
+| `build.py` | 画像を埋め込んだ単体HTML `PENTO-BIRDS-v1.0.0.html` を作る |
+| `ios/` | Capacitor iOS プロジェクト（`jp.signlink.PentoBirds`） |
+| `IMAGE_LEDGER.md` / `EXPANSION_PLAN.md` / `PARK_DESIGN.md` | 画像の出典台帳・収録計画・パーク設計 |
+
+## ローカルでの動かし方
+
+```sh
+npm ci
+npm run www            # www/ を作る
+npm run serve          # http://localhost:8080/ でブラウザ確認
+npm test               # 100種・515盤面・無料/PRO境界・12言語・画像の存在
+python3 build.py       # 単体HTML（画像埋め込み）を書き出す
+LD_LIBRARY_PATH=/workspace/.runtime/libs python3 tools/test_web.py   # Playwright E2E
+npx cap sync ios       # www/ を ios/App/App/public へ
+```
+
+`npx` が `uv_os_get_passwd` で落ちる環境（/etc/passwd に uid が無いコンテナ）では
+`node -r ./tools/cap-shim.cjs node_modules/@capacitor/cli/bin/capacitor sync ios` を使います。
+
+## イラスト
+
+100種すべて、`tools/birds_specs.py` のレシピから `tools/birds_art.py` が描いた**オリジナル作品**です。
+第三者の写真・画像は使っていません（詳細は `IMAGE_LEDGER.md`）。描き直すときは
+
+```sh
+LD_LIBRARY_PATH=/workspace/.runtime/libs python3 tools/birds_art.py --all
+python3 tools/make-data.py
+```
+
+## アイコン
+
+**正式アイコン（2026-12-04 決定）** は `downloads/pento-birds-icon-3.png`（フクロウとピースのポップアイコン・1024×1024 RGB）。
+差し替えるときは原画を渡して
+
+```sh
+python3 tools/make-icons.py <原画.png>
+```
+
+を実行すると `icon-1024 / 512 / 192 / 180`、`assets/icon/`、iOS の `AppIcon-512@2x.png` と
+スプラッシュ3枚（`Splash.imageset`）がまとめて更新されます（iOS 用は透過なし・角丸なし）。
+
+## iOS（TestFlight）
+
+`.github/workflows/ios-testflight.yml`（`docs/ios-testflight.yml` と同一）を GitHub から手動実行するだけです。
+
+- **手動実行のみ**（`workflow_dispatch`）。`main` への push では走らないので、fail メールは飛びません。
+- `runs-on: macos-26` / 署名は既定 `manual`（既存の Apple Distribution 証明書 `9NQH4S4YRU`）/
+  `upload=no` で IPA 検証、`upload=yes` で TestFlight へ。
+- ビルド番号は `run_number + 100`（`1.0.0` 固定、更新はタグで）。
+- 必要な Secrets（7件）と App Store Connect 側の準備は `docs/ios-setup.md` を参照。
+
+## バードパーク
+
+下部ナビの「パーク」で開く全画面の森。ヘッダーとナビは隠れ、地図が画面の高さいっぱいに広がります。
+
+- 1本指ドラッグで移動（慣性あり）、ピンチ／ダブルタップ／＋−ボタンで拡大（0.18〜2.6倍）、ホイールでも可
+- 7つの環境ピンと下部チップ（海と島・水辺・森・草原・山・南国・夜の森）でジャンプ、下部のミニマップに現在範囲を表示
+- 鳥は `assets/cutouts/` の透過画像を地図に直接配置。タップで暮らしの吹き出しとアニメーション
+- HARDクリアした鳥だけが登場（PROなら全種）。詳細は `PARK_DESIGN.md`
+
+## 現在地（v1.0.0）
+
+`STATUS.md` のとおり、**100種・515盤面・図鑑16種/ページ・パーク7環境・PRO境界**は実装済み（自動検証済み）。
+残りは TestFlight 実機での PRO 購入テストと、App Store 用スクリーンショット・メタデータです。
