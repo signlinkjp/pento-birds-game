@@ -23,7 +23,8 @@ Capacitor 8.6.2（SPM）で iOS 化。Bundle ID は `jp.signlink.PentoBirds`。
 - App Store 用プロビジョニングプロファイル `PentoBirds App Store CI`
   （id `AQ7T539Q9P` / UUID `119fa957-1e7e-4c25-ad46-435cdda629ea`）
 - 既存の Apple Distribution 証明書 `9NQH4S4YRU`（Team `TGBNH8WJV6`、2027-12-02 まで）を利用
-- IPA 検証ビルド：Run `47165345132`（`signing=manual` / `upload=no`）
+- IPA 検証ビルド：Run `47166354501`（`signing=manual` / `upload=no`、`1.0.0 (102)`、5,404 KB、100枚の鳥＋100枚の切り抜きを同梱）
+- 初回検証 Run `47165345132`（`1.0.0 (101)`）も success。2回目は Service Worker の収録リスト修正後の最終版
 
 ## GitHub Secrets（7件）
 
@@ -51,7 +52,7 @@ Capacitor 8.6.2（SPM）で iOS 化。Bundle ID は `jp.signlink.PentoBirds`。
 | ユーザアクセス | フルアクセス |
 
 App レコードが無い状態では `upload=yes` の altool が弾かれるので、必ず先に新規Appを作る。
-検証用の `upload=no` は App レコード無しでも通る（実測 Run `47165345132`）。
+検証用の `upload=no` は App レコード無しでも通る（実測 Run `47165345132` / `47166354501`）。
 
 ## 次に必要なもの
 
