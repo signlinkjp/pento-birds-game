@@ -1,4 +1,4 @@
-# PENTO BIRDS — iOS / TestFlight 準備メモ（2026-12-03 更新）
+# PENTO BIRDS — iOS / TestFlight 準備メモ（2026-12-04）
 
 Capacitor 8.6.2（SPM）で iOS 化。Bundle ID は `jp.signlink.PentoBirds`。
 
@@ -12,19 +12,18 @@ Capacitor 8.6.2（SPM）で iOS 化。Bundle ID は `jp.signlink.PentoBirds`。
 | 表示名 | `CFBundleDisplayName = PENTO BIRDS` |
 | 版 | MARKETING_VERSION 1.0.0 / ビルド番号は run_number + 100 |
 | 画面 | iPhone = 縦のみ、iPad = 縦＋上下逆、`UIRequiresFullScreen`、ステータスバーは明るい文字 |
-| アイコン | `assets/icon/icon-1024.png`（正式アイコン②のりもの大集合・透過なし）→ `AppIcon-512@2x.png` |
-| スプラッシュ | アイコンの四隅色をそのまま引き伸ばした背景＋中央に角丸アイコン（1366×1366 を3枚） |
+| アイコン | `assets/icon/icon-1024.png`（正式アイコン③・透過なし）→ `AppIcon-512@2x.png` |
+| スプラッシュ | アイコンの四隅色を引き伸ばした背景＋中央に角丸アイコン（1366×1366 を3枚） |
 | 暗号化 | `ITSAppUsesNonExemptEncryption = false` |
 
 ## App Store Connect
 
-- Bundle ID `jp.signlink.PentoBirds`（ASC id `5GZ97WSTWH`、name `PentoBirds`、seed `TGBNH8WJV6`、platform は UNIVERSAL で返る、`IN_APP_PURCHASE` 有効）
-- App Store 用プロビジョニングプロファイル `PentoBirds App Store CI`（id `24ZT45PG8G` / UUID `703b5bcd-4be3-4201-8715-0ccb68492d66`）
+- Bundle ID `jp.signlink.PentoBirds`（ASC id `H5BFRM43QY`、name `PentoBirds`、seed `TGBNH8WJV6`、
+  platform は UNIVERSAL で返る、`IN_APP_PURCHASE` 有効）
+- App Store 用プロビジョニングプロファイル `PentoBirds App Store CI`
+  （id `AQ7T539Q9P` / UUID `119fa957-1e7e-4c25-ad46-435cdda629ea`）
 - 既存の Apple Distribution 証明書 `9NQH4S4YRU`（Team `TGBNH8WJV6`、2027-12-02 まで）を利用
-- IPA 検証ビルド：Run `46910790008`（`signing=manual` / `upload=no`）全ステップ success、IPA 6,902,917 bytes
-- **App レコード作成済み**：App ID `6842032269`（`PENTO BIRDS`）
-- 内部グループ `PENTO BIRDS 内部`（`3c7364a1-2c17-4c41-aafc-c6db7144c8f7`、`hasAccessToAllBuilds=true`）
-- 配信済みビルド：Build `104`（`1.0.0`、Run `46912138710`、`VALID`）
+- IPA 検証ビルド：Run `47165345132`（`signing=manual` / `upload=no`）
 
 ## GitHub Secrets（7件）
 
@@ -38,7 +37,7 @@ Capacitor 8.6.2（SPM）で iOS 化。Bundle ID は `jp.signlink.PentoBirds`。
 
 `IOS_PROVISIONING_PROFILE_BASE64` は任意（未登録でも Xcode が ASC キーで同名プロファイルを取得する）。
 
-## 参考：App レコード作成の記録（2026-12-02 完了）
+## App レコード作成（トモアキさんが ASC で実施）
 
 マイApp →「＋」→ 新規App
 
@@ -51,8 +50,12 @@ Capacitor 8.6.2（SPM）で iOS 化。Bundle ID は `jp.signlink.PentoBirds`。
 | SKU | `PENTOBIRDS-001` |
 | ユーザアクセス | フルアクセス |
 
-そのあと GitHub → Actions →「PENTO BIRDS iOS TestFlight」→ Run workflow（`signing=manual` / `upload=yes`）。
-15分ほどで TestFlight にビルドが並ぶ（版 1.0.0、ビルド番号は run_number + 100）。
+App レコードが無い状態では `upload=yes` の altool が弾かれるので、必ず先に新規Appを作る。
+検証用の `upload=no` は App レコード無しでも通る（実測 Run `47165345132`）。
 
-App レコードが無い状態では `upload=yes` の altool が弾かれるので、必ず先に上の新規Appを作る。
-検証用の `upload=no` は App レコード無しでも通る（実測 Run `46910790008`）。
+## 次に必要なもの
+
+1. App レコード作成（上の6項目）
+2. `PENTO BIRDS PRO`（`jp.signlink.PentoBirds.pro`、非消耗型・¥200）の IAP 登録
+3. App Store 用スクリーンショット（iPhone 6.7" / iPad 13"・日英）とメタデータ
+4. `upload=yes` で TestFlight 配信 → 実機で PRO 購入テスト
