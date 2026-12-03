@@ -1,7 +1,7 @@
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 
 const context = vm.createContext({ console, window: {} });
-for (const file of ['data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js']) {
+for (const file of ['data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'photo-credits.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
 }
 
@@ -200,17 +200,45 @@ for (const v of vm.runInContext('BIRDS', context)) {
   }
 }
 expect('100 illustrations + 100 cut-outs', missingArt.length === 0, missingArt.slice(0, 5).join(', '));
+
+/* ---------- 9b. every bird has a real photograph and a credit ---------- */
+const credits = vm.runInContext('PHOTO_CREDITS', context);
+const LICENSES = ['CC0', 'Public domain', 'CC BY 2.0', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0',
+  'CC BY-SA 2.0', 'CC BY-SA 2.5', 'CC BY-SA 3.0', 'CC BY-SA 4.0'];
+let photoProblems = [];
+let photoBytes = 0;
+for (const v of vm.runInContext('BIRDS', context)) {
+  const f = path.join(__dirname, 'assets/photos', v.id + '.webp');
+  if (!fs.existsSync(f)) { photoProblems.push('missing ' + v.id); continue; }
+  const size = fs.statSync(f).size;
+  photoBytes += size;
+  if (size < 3000) photoProblems.push('tiny ' + v.id);
+  const c = credits[v.id];
+  if (!c) { photoProblems.push('no credit ' + v.id); continue; }
+  if (!LICENSES.includes(c.license)) photoProblems.push('licence ' + v.id + ' ' + c.license);
+  if (!c.author || !c.author.trim()) photoProblems.push('author ' + v.id);
+  if (!/^https?:\/\//.test(c.source || '')) photoProblems.push('source ' + v.id);
+  if (c.file !== 'assets/photos/' + v.id + '.webp') photoProblems.push('file ' + v.id);
+  if (!c.en || !c.ja) photoProblems.push('names ' + v.id);
+}
+expect('100 real photographs with credits', photoProblems.length === 0, photoProblems.slice(0, 6).join(', '));
+expect('photo credits cover exactly the 100 birds', Object.keys(credits).length === 100, String(Object.keys(credits).length));
+expect('photos stay light (< 4 MB)', photoBytes < 4 * 1024 * 1024, (photoBytes / 1024 / 1024).toFixed(2) + ' MB');
+const cc0Share = Object.values(credits).filter(c => c.license === 'CC0').length;
+expect('most photographs are CC0', cc0Share >= 80, cc0Share + '/100');
 expect('park background', fs.existsSync(path.join(__dirname, 'assets/park/bird-park.webp')));
 
 /* ---------- 10. the service worker pre-caches exactly the shipped birds ---------- */
 const swSrc = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
-const swBirds = [...swSrc.matchAll(/'\.\/assets\/birds\/([a-z0-9_]+)\.webp'/g)].map(m => m[1]);
-const swCuts = [...swSrc.matchAll(/'\.\/assets\/cutouts\/([a-z0-9_]+)\.webp'/g)].map(m => m[1]);
+const swBirds = [...swSrc.matchAll(/assets\/birds\/([a-z0-9_]+)\.webp/g)].map(m => m[1]);
+const swCuts = [...swSrc.matchAll(/assets\/cutouts\/([a-z0-9_]+)\.webp/g)].map(m => m[1]);
+const swPhotos = [...swSrc.matchAll(/assets\/photos\/([a-z0-9_]+)\.webp/g)].map(m => m[1]);
 const allIds = vm.runInContext('BIRDS.map(v => v.id)', context);
-expect('service worker lists every bird', allIds.every(id => swBirds.includes(id) && swCuts.includes(id)),
-  allIds.filter(id => !swBirds.includes(id)).slice(0, 5).join(', '));
-expect('service worker lists no extra bird', swBirds.every(id => allIds.includes(id)) && swCuts.every(id => allIds.includes(id)),
+expect('service worker lists every bird', allIds.every(id => swBirds.includes(id) && swCuts.includes(id) && swPhotos.includes(id)),
+  allIds.filter(id => !swBirds.includes(id) || !swPhotos.includes(id)).slice(0, 5).join(', '));
+expect('service worker lists no extra bird', swBirds.every(id => allIds.includes(id)) && swCuts.every(id => allIds.includes(id)) && swPhotos.every(id => allIds.includes(id)),
   swBirds.filter(id => !allIds.includes(id)).slice(0, 5).join(', '));
+expect('service worker ships the credits file', swSrc.includes("'./photo-credits.js'"));
 
 /* ---------- 11. price and PRO text in all languages ---------- */
 for (const lang of langs.slice(2)) {

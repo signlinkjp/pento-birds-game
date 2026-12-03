@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 tools/shots/
 npm-debug.log*
+tools/photos/preview/
+tools/photos/candidates/

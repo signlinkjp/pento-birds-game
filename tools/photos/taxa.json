@@ -1,0 +1,902 @@
+{
+ "penguin_emperor": {
+  "ok": true,
+  "query": "Emperor penguin",
+  "taxon_id": 3820,
+  "scientific": "Aptenodytes forsteri",
+  "common": "Emperor Penguin",
+  "rank": "species",
+  "score": 4
+ },
+ "penguin_gentoo": {
+  "ok": true,
+  "query": "Gentoo penguin",
+  "taxon_id": 3808,
+  "scientific": "Pygoscelis papua",
+  "common": "Gentoo Penguin",
+  "rank": "species",
+  "score": 4
+ },
+ "penguin_adelie": {
+  "ok": true,
+  "query": "Adélie penguin",
+  "taxon_id": 3810,
+  "scientific": "Pygoscelis adeliae",
+  "common": "Adelie Penguin",
+  "rank": "species",
+  "score": 2
+ },
+ "penguin_little": {
+  "ok": true,
+  "query": "Little penguin",
+  "taxon_id": 3817,
+  "scientific": "Eudyptula minor",
+  "common": "Little Penguin",
+  "rank": "species",
+  "score": 4
+ },
+ "puffin_atlantic": {
+  "ok": true,
+  "query": "Atlantic puffin",
+  "taxon_id": 4504,
+  "scientific": "Fratercula arctica",
+  "common": "Atlantic Puffin",
+  "rank": "species",
+  "score": 4
+ },
+ "puffin_tufted": {
+  "ok": true,
+  "query": "Tufted puffin",
+  "taxon_id": 4509,
+  "scientific": "Fratercula cirrhata",
+  "common": "Tufted Puffin",
+  "rank": "species",
+  "score": 4
+ },
+ "gull_blacktailed": {
+  "ok": true,
+  "query": "Black-tailed gull",
+  "taxon_id": 4370,
+  "scientific": "Larus crassirostris",
+  "common": "Black-tailed Gull",
+  "rank": "species",
+  "score": 4
+ },
+ "gull_herring": {
+  "ok": true,
+  "query": "Larus argentatus",
+  "taxon_id": 204533,
+  "scientific": "Larus argentatus",
+  "common": "European Herring Gull",
+  "rank": "species",
+  "score": 8
+ },
+ "albatross_wandering": {
+  "ok": true,
+  "query": "Wandering albatross",
+  "taxon_id": 4117,
+  "scientific": "Diomedea exulans",
+  "common": "Snowy Albatross",
+  "rank": "species",
+  "score": 2
+ },
+ "frigatebird_great": {
+  "ok": true,
+  "query": "Great frigatebird",
+  "taxon_id": 4636,
+  "scientific": "Fregata minor",
+  "common": "Great Frigatebird",
+  "rank": "species",
+  "score": 4
+ },
+ "booby_brown": {
+  "ok": true,
+  "query": "Brown booby",
+  "taxon_id": 3797,
+  "scientific": "Sula leucogaster",
+  "common": "Brown Booby",
+  "rank": "species",
+  "score": 4
+ },
+ "pelican_brown": {
+  "ok": true,
+  "query": "Brown pelican",
+  "taxon_id": 4328,
+  "scientific": "Pelecanus occidentalis",
+  "common": "Brown Pelican",
+  "rank": "species",
+  "score": 4
+ },
+ "guillemot_common": {
+  "ok": true,
+  "query": "Common guillemot",
+  "taxon_id": 4519,
+  "scientific": "Uria aalge",
+  "common": "Common Murre",
+  "rank": "species",
+  "score": 2
+ },
+ "oystercatcher": {
+  "ok": true,
+  "query": "Eurasian oystercatcher",
+  "taxon_id": 4843,
+  "scientific": "Haematopus ostralegus",
+  "common": "Eurasian Oystercatcher",
+  "rank": "species",
+  "score": 4
+ },
+ "tern_arctic": {
+  "ok": true,
+  "query": "Arctic tern",
+  "taxon_id": 4449,
+  "scientific": "Sterna paradisaea",
+  "common": "Arctic Tern",
+  "rank": "species",
+  "score": 4
+ },
+ "swan_mute": {
+  "ok": true,
+  "query": "Mute swan",
+  "taxon_id": 6921,
+  "scientific": "Cygnus olor",
+  "common": "Mute Swan",
+  "rank": "species",
+  "score": 4
+ },
+ "swan_whooper": {
+  "ok": true,
+  "query": "Whooper swan",
+  "taxon_id": 6916,
+  "scientific": "Cygnus cygnus",
+  "common": "Whooper Swan",
+  "rank": "species",
+  "score": 4
+ },
+ "goose_greylag": {
+  "ok": true,
+  "query": "Greylag goose",
+  "taxon_id": 7018,
+  "scientific": "Anser anser",
+  "common": "Greylag Goose",
+  "rank": "species",
+  "score": 4
+ },
+ "goose_canada": {
+  "ok": true,
+  "query": "Canada goose",
+  "taxon_id": 7089,
+  "scientific": "Branta canadensis",
+  "common": "Canada Goose",
+  "rank": "species",
+  "score": 4
+ },
+ "mallard": {
+  "ok": true,
+  "query": "Mallard",
+  "taxon_id": 6930,
+  "scientific": "Anas platyrhynchos",
+  "common": "Mallard",
+  "rank": "species",
+  "score": 4
+ },
+ "mandarin_duck": {
+  "ok": true,
+  "query": "Mandarin duck",
+  "taxon_id": 7106,
+  "scientific": "Aix galericulata",
+  "common": "Mandarin Duck",
+  "rank": "species",
+  "score": 4
+ },
+ "grebe_crested": {
+  "ok": true,
+  "query": "Great crested grebe",
+  "taxon_id": 4208,
+  "scientific": "Podiceps cristatus",
+  "common": "Great Crested Grebe",
+  "rank": "species",
+  "score": 4
+ },
+ "heron_grey": {
+  "ok": true,
+  "query": "Grey heron",
+  "taxon_id": 4954,
+  "scientific": "Ardea cinerea",
+  "common": "Grey Heron",
+  "rank": "species",
+  "score": 4
+ },
+ "egret_great": {
+  "ok": true,
+  "query": "Great egret",
+  "taxon_id": 144455,
+  "scientific": "Ardea alba",
+  "common": "Great Egret",
+  "rank": "species",
+  "score": 4
+ },
+ "egret_little": {
+  "ok": true,
+  "query": "Little egret",
+  "taxon_id": 4943,
+  "scientific": "Egretta garzetta",
+  "common": "Little Egret",
+  "rank": "species",
+  "score": 4
+ },
+ "stork_oriental": {
+  "ok": true,
+  "query": "Oriental stork",
+  "taxon_id": 4739,
+  "scientific": "Ciconia boyciana",
+  "common": "Oriental Stork",
+  "rank": "species",
+  "score": 4
+ },
+ "stork_white": {
+  "ok": true,
+  "query": "White stork",
+  "taxon_id": 4733,
+  "scientific": "Ciconia ciconia",
+  "common": "White Stork",
+  "rank": "species",
+  "score": 4
+ },
+ "ibis_crested": {
+  "ok": true,
+  "query": "Japanese crested ibis",
+  "taxon_id": 3774,
+  "scientific": "Nipponia nippon",
+  "common": "Crested Ibis",
+  "rank": "species",
+  "score": 2
+ },
+ "spoonbill_blackface": {
+  "ok": true,
+  "query": "Black-faced spoonbill",
+  "taxon_id": 3729,
+  "scientific": "Platalea minor",
+  "common": "Black-faced Spoonbill",
+  "rank": "species",
+  "score": 4
+ },
+ "crane_redcrown": {
+  "ok": true,
+  "query": "Red-crowned crane",
+  "taxon_id": 39,
+  "scientific": "Grus japonensis",
+  "common": "Red-crowned Crane",
+  "rank": "species",
+  "score": 4
+ },
+ "flamingo_greater": {
+  "ok": true,
+  "query": "Greater flamingo",
+  "taxon_id": 73222,
+  "scientific": "Phoenicopterus roseus",
+  "common": "Greater Flamingo",
+  "rank": "species",
+  "score": 4
+ },
+ "ostrich": {
+  "ok": true,
+  "query": "Struthio camelus",
+  "taxon_id": 20526,
+  "scientific": "Struthio camelus",
+  "common": "Common Ostrich",
+  "rank": "species",
+  "score": 8
+ },
+ "kingfisher_common": {
+  "ok": true,
+  "query": "Common kingfisher",
+  "taxon_id": 2599,
+  "scientific": "Alcedo atthis",
+  "common": "Common Kingfisher",
+  "rank": "species",
+  "score": 4
+ },
+ "jay_eurasian": {
+  "ok": true,
+  "query": "Eurasian jay",
+  "taxon_id": 8088,
+  "scientific": "Garrulus glandarius",
+  "common": "Eurasian Jay",
+  "rank": "species",
+  "score": 4
+ },
+ "magpie_eurasian": {
+  "ok": true,
+  "query": "Eurasian magpie",
+  "taxon_id": 891696,
+  "scientific": "Pica pica",
+  "common": "Eurasian Magpie",
+  "rank": "species",
+  "score": 4
+ },
+ "crow_largebilled": {
+  "ok": true,
+  "query": "Large-billed crow",
+  "taxon_id": 8026,
+  "scientific": "Corvus macrorhynchos",
+  "common": "Large-billed Crow",
+  "rank": "species",
+  "score": 4
+ },
+ "crow_carrion": {
+  "ok": true,
+  "query": "Carrion crow",
+  "taxon_id": 204496,
+  "scientific": "Corvus corone",
+  "common": "Carrion Crow",
+  "rank": "species",
+  "score": 4
+ },
+ "raven_common": {
+  "ok": true,
+  "query": "Common raven",
+  "taxon_id": 8010,
+  "scientific": "Corvus corax",
+  "common": "Common Raven",
+  "rank": "species",
+  "score": 4
+ },
+ "starling_common": {
+  "ok": true,
+  "query": "Common starling",
+  "taxon_id": 14850,
+  "scientific": "Sturnus vulgaris",
+  "common": "European Starling",
+  "rank": "species",
+  "score": 2
+ },
+ "woodpecker_greatspotted": {
+  "ok": true,
+  "query": "Great spotted woodpecker",
+  "taxon_id": 17871,
+  "scientific": "Dendrocopos major",
+  "common": "Great Spotted Woodpecker",
+  "rank": "species",
+  "score": 4
+ },
+ "nuthatch_eurasian": {
+  "ok": true,
+  "query": "Eurasian nuthatch",
+  "taxon_id": 14824,
+  "scientific": "Sitta europaea",
+  "common": "Eurasian Nuthatch",
+  "rank": "species",
+  "score": 4
+ },
+ "tit_great": {
+  "ok": true,
+  "query": "Great tit",
+  "taxon_id": 203153,
+  "scientific": "Parus major",
+  "common": "Great Tit",
+  "rank": "species",
+  "score": 4
+ },
+ "warbler_bush": {
+  "ok": true,
+  "query": "Japanese bush warbler",
+  "taxon_id": 980065,
+  "scientific": "Horornis diphone",
+  "common": "Japanese Bush Warbler",
+  "rank": "species",
+  "score": 4
+ },
+ "whiteeye_japanese": {
+  "ok": true,
+  "query": "Japanese white-eye",
+  "taxon_id": 980262,
+  "scientific": "Zosterops japonicus",
+  "common": "Warbling White-eye",
+  "rank": "species",
+  "score": 2
+ },
+ "blackbird_common": {
+  "ok": true,
+  "query": "Common blackbird",
+  "taxon_id": 12716,
+  "scientific": "Turdus merula",
+  "common": "Eurasian Blackbird",
+  "rank": "species",
+  "score": 2
+ },
+ "dipper_white": {
+  "ok": true,
+  "query": "White-throated dipper",
+  "taxon_id": 7647,
+  "scientific": "Cinclus cinclus",
+  "common": "White-throated Dipper",
+  "rank": "species",
+  "score": 4
+ },
+ "kingfisher_crested": {
+  "ok": true,
+  "query": "Crested kingfisher",
+  "taxon_id": 2556,
+  "scientific": "Megaceryle lugubris",
+  "common": "Crested Kingfisher",
+  "rank": "species",
+  "score": 4
+ },
+ "sparrow_house": {
+  "ok": true,
+  "query": "House sparrow",
+  "taxon_id": 13858,
+  "scientific": "Passer domesticus",
+  "common": "House Sparrow",
+  "rank": "species",
+  "score": 4
+ },
+ "swallow_barn": {
+  "ok": true,
+  "query": "Barn swallow",
+  "taxon_id": 11901,
+  "scientific": "Hirundo rustica",
+  "common": "Barn Swallow",
+  "rank": "species",
+  "score": 4
+ },
+ "martin_sand": {
+  "ok": true,
+  "query": "Sand martin",
+  "taxon_id": 11941,
+  "scientific": "Riparia riparia",
+  "common": "Bank Swallow",
+  "rank": "species",
+  "score": 2
+ },
+ "wagtail_white": {
+  "ok": true,
+  "query": "White wagtail",
+  "taxon_id": 13695,
+  "scientific": "Motacilla alba",
+  "common": "White Wagtail",
+  "rank": "species",
+  "score": 4
+ },
+ "robin_japanese": {
+  "ok": true,
+  "query": "Japanese robin",
+  "taxon_id": 145057,
+  "scientific": "Larvivora akahige",
+  "common": "Japanese Robin",
+  "rank": "species",
+  "score": 4
+ },
+ "bluetail_redflanked": {
+  "ok": true,
+  "query": "Red-flanked bluetail",
+  "taxon_id": 210941,
+  "scientific": "Tarsiger cyanurus",
+  "common": "Red-flanked Bluetail",
+  "rank": "species",
+  "score": 4
+ },
+ "flycatcher_narcissus": {
+  "ok": true,
+  "query": "Narcissus flycatcher",
+  "taxon_id": 13128,
+  "scientific": "Ficedula narcissina",
+  "common": "Narcissus Flycatcher",
+  "rank": "species",
+  "score": 4
+ },
+ "flycatcher_bluewhite": {
+  "ok": true,
+  "query": "Blue-and-white flycatcher",
+  "taxon_id": 13258,
+  "scientific": "Cyanoptila cyanomelana",
+  "common": "Blue-and-white Flycatcher",
+  "rank": "species",
+  "score": 4
+ },
+ "greenfinch_oriental": {
+  "ok": true,
+  "query": "Oriental greenfinch",
+  "taxon_id": 145361,
+  "scientific": "Chloris sinica",
+  "common": "Oriental Greenfinch",
+  "rank": "species",
+  "score": 4
+ },
+ "goldfinch_european": {
+  "ok": true,
+  "query": "European goldfinch",
+  "taxon_id": 9398,
+  "scientific": "Carduelis carduelis",
+  "common": "European Goldfinch",
+  "rank": "species",
+  "score": 4
+ },
+ "brambling": {
+  "ok": true,
+  "query": "Brambling",
+  "taxon_id": 10069,
+  "scientific": "Fringilla montifringilla",
+  "common": "Brambling",
+  "rank": "species",
+  "score": 4
+ },
+ "skylark_eurasian": {
+  "ok": true,
+  "query": "Eurasian skylark",
+  "taxon_id": 7347,
+  "scientific": "Alauda arvensis",
+  "common": "Eurasian Skylark",
+  "rank": "species",
+  "score": 4
+ },
+ "quail_japanese": {
+  "ok": true,
+  "query": "Japanese quail",
+  "taxon_id": 791,
+  "scientific": "Coturnix japonica",
+  "common": "Japanese Quail",
+  "rank": "species",
+  "score": 4
+ },
+ "pheasant_green": {
+  "ok": true,
+  "query": "Green pheasant",
+  "taxon_id": 1446088,
+  "scientific": "Phasianus versicolor",
+  "common": "Green Pheasant",
+  "rank": "species",
+  "score": 4
+ },
+ "turkey_wild": {
+  "ok": true,
+  "query": "Wild turkey",
+  "taxon_id": 906,
+  "scientific": "Meleagris gallopavo",
+  "common": "Wild Turkey",
+  "rank": "species",
+  "score": 4
+ },
+ "eagle_bald": {
+  "ok": true,
+  "query": "Bald eagle",
+  "taxon_id": 5305,
+  "scientific": "Haliaeetus leucocephalus",
+  "common": "Bald Eagle",
+  "rank": "species",
+  "score": 4
+ },
+ "eagle_golden": {
+  "ok": true,
+  "query": "Golden eagle",
+  "taxon_id": 5074,
+  "scientific": "Aquila chrysaetos",
+  "common": "Golden Eagle",
+  "rank": "species",
+  "score": 4
+ },
+ "goshawk_northern": {
+  "ok": true,
+  "query": "Northern goshawk",
+  "taxon_id": 1579015,
+  "scientific": "Astur gentilis",
+  "common": "Eurasian Goshawk",
+  "rank": "species",
+  "score": 2
+ },
+ "falcon_peregrine": {
+  "ok": true,
+  "query": "Peregrine falcon",
+  "taxon_id": 4647,
+  "scientific": "Falco peregrinus",
+  "common": "Peregrine Falcon",
+  "rank": "species",
+  "score": 4
+ },
+ "kestrel_common": {
+  "ok": true,
+  "query": "Common kestrel",
+  "taxon_id": 472766,
+  "scientific": "Falco tinnunculus",
+  "common": "Eurasian Kestrel",
+  "rank": "species",
+  "score": 2
+ },
+ "kite_black": {
+  "ok": true,
+  "query": "Black kite",
+  "taxon_id": 5268,
+  "scientific": "Milvus migrans",
+  "common": "Black Kite",
+  "rank": "species",
+  "score": 4
+ },
+ "osprey": {
+  "ok": true,
+  "query": "Osprey",
+  "taxon_id": 116999,
+  "scientific": "Pandion haliaetus",
+  "common": "Osprey",
+  "rank": "species",
+  "score": 4
+ },
+ "vulture_griffon": {
+  "ok": true,
+  "query": "Griffon vulture",
+  "taxon_id": 5366,
+  "scientific": "Gyps fulvus",
+  "common": "Eurasian Griffon",
+  "rank": "species",
+  "score": 2
+ },
+ "condor_andean": {
+  "ok": true,
+  "query": "Andean condor",
+  "taxon_id": 4747,
+  "scientific": "Vultur gryphus",
+  "common": "Andean Condor",
+  "rank": "species",
+  "score": 4
+ },
+ "secretarybird": {
+  "ok": true,
+  "query": "Secretarybird",
+  "taxon_id": 117214,
+  "scientific": "Sagittarius serpentarius",
+  "common": "Secretarybird",
+  "rank": "species",
+  "score": 4
+ },
+ "ptarmigan_rock": {
+  "ok": true,
+  "query": "Rock ptarmigan",
+  "taxon_id": 949,
+  "scientific": "Lagopus muta",
+  "common": "Rock Ptarmigan",
+  "rank": "species",
+  "score": 4
+ },
+ "accentor_alpine": {
+  "ok": true,
+  "query": "Alpine accentor",
+  "taxon_id": 13996,
+  "scientific": "Prunella collaris",
+  "common": "Alpine Accentor",
+  "rank": "species",
+  "score": 4
+ },
+ "macaw_scarlet": {
+  "ok": true,
+  "query": "Scarlet macaw",
+  "taxon_id": 19022,
+  "scientific": "Ara macao",
+  "common": "Scarlet Macaw",
+  "rank": "species",
+  "score": 4
+ },
+ "macaw_blueyellow": {
+  "ok": true,
+  "query": "Blue-and-yellow macaw",
+  "taxon_id": 19018,
+  "scientific": "Ara ararauna",
+  "common": "Blue-and-yellow Macaw",
+  "rank": "species",
+  "score": 4
+ },
+ "parrot_grey": {
+  "ok": true,
+  "query": "African grey parrot",
+  "taxon_id": 19269,
+  "scientific": "Psittacus erithacus",
+  "common": "Gray Parrot",
+  "rank": "species",
+  "score": 2
+ },
+ "cockatiel": {
+  "ok": true,
+  "query": "Cockatiel",
+  "taxon_id": 116993,
+  "scientific": "Nymphicus hollandicus",
+  "common": "Cockatiel",
+  "rank": "species",
+  "score": 4
+ },
+ "budgerigar": {
+  "ok": true,
+  "query": "Budgerigar",
+  "taxon_id": 19339,
+  "scientific": "Melopsittacus undulatus",
+  "common": "Budgerigar",
+  "rank": "species",
+  "score": 4
+ },
+ "cockatoo_sulphur": {
+  "ok": true,
+  "query": "Sulphur-crested cockatoo",
+  "taxon_id": 116834,
+  "scientific": "Cacatua galerita",
+  "common": "Sulphur-crested Cockatoo",
+  "rank": "species",
+  "score": 4
+ },
+ "galah": {
+  "ok": true,
+  "query": "Galah",
+  "taxon_id": 144560,
+  "scientific": "Eolophus roseicapilla",
+  "common": "Galah",
+  "rank": "species",
+  "score": 4
+ },
+ "toucan_toco": {
+  "ok": true,
+  "query": "Toco toucan",
+  "taxon_id": 18793,
+  "scientific": "Ramphastos toco",
+  "common": "Toco Toucan",
+  "rank": "species",
+  "score": 4
+ },
+ "hornbill_great": {
+  "ok": true,
+  "query": "Great hornbill",
+  "taxon_id": 5536,
+  "scientific": "Buceros bicornis",
+  "common": "Great Hornbill",
+  "rank": "species",
+  "score": 4
+ },
+ "quetzal_resplendent": {
+  "ok": true,
+  "query": "Resplendent quetzal",
+  "taxon_id": 20856,
+  "scientific": "Pharomachrus mocinno",
+  "common": "Resplendent Quetzal",
+  "rank": "species",
+  "score": 4
+ },
+ "birdofparadise_greater": {
+  "ok": true,
+  "query": "Greater bird-of-paradise",
+  "taxon_id": 8178,
+  "scientific": "Paradisaea apoda",
+  "common": "Greater Bird-of-Paradise",
+  "rank": "species",
+  "score": 4
+ },
+ "hummingbird_ruby": {
+  "ok": true,
+  "query": "Ruby-throated hummingbird",
+  "taxon_id": 6432,
+  "scientific": "Archilochus colubris",
+  "common": "Ruby-throated Hummingbird",
+  "rank": "species",
+  "score": 4
+ },
+ "hummingbird_anna": {
+  "ok": true,
+  "query": "Anna's hummingbird",
+  "taxon_id": 6317,
+  "scientific": "Calypte anna",
+  "common": "Anna's Hummingbird",
+  "rank": "species",
+  "score": 4
+ },
+ "hummingbird_swordbill": {
+  "ok": true,
+  "query": "Sword-billed hummingbird",
+  "taxon_id": 6458,
+  "scientific": "Ensifera ensifera",
+  "common": "Sword-billed Hummingbird",
+  "rank": "species",
+  "score": 4
+ },
+ "beeeater_european": {
+  "ok": true,
+  "query": "European bee-eater",
+  "taxon_id": 2191,
+  "scientific": "Merops apiaster",
+  "common": "European Bee-eater",
+  "rank": "species",
+  "score": 4
+ },
+ "peacock_indian": {
+  "ok": true,
+  "query": "Indian peafowl",
+  "taxon_id": 1204,
+  "scientific": "Pavo cristatus",
+  "common": "Indian Peafowl",
+  "rank": "species",
+  "score": 4
+ },
+ "owl_eagle": {
+  "ok": true,
+  "query": "Eurasian eagle-owl",
+  "taxon_id": 20059,
+  "scientific": "Bubo bubo",
+  "common": "Eurasian Eagle-Owl",
+  "rank": "species",
+  "score": 4
+ },
+ "owl_barn": {
+  "ok": true,
+  "query": "Tyto alba",
+  "taxon_id": 20445,
+  "scientific": "Tyto alba",
+  "common": "Western Barn Owl",
+  "rank": "species",
+  "score": 8
+ },
+ "owl_fish": {
+  "ok": true,
+  "query": "Blakiston's fish owl",
+  "taxon_id": 72965,
+  "scientific": "Ketupa blakistoni",
+  "common": "Blakiston's Fish-Owl",
+  "rank": "species",
+  "score": 2
+ },
+ "owl_hawkowl": {
+  "ok": true,
+  "query": "Brown hawk-owl",
+  "taxon_id": 204550,
+  "scientific": "Ninox scutulata",
+  "common": "Brown Boobook",
+  "rank": "species",
+  "score": 2
+ },
+ "owl_snowy": {
+  "ok": true,
+  "query": "Snowy owl",
+  "taxon_id": 144594,
+  "scientific": "Bubo scandiacus",
+  "common": "Snowy Owl",
+  "rank": "species",
+  "score": 4
+ },
+ "owl_burrowing": {
+  "ok": true,
+  "query": "Burrowing owl",
+  "taxon_id": 19975,
+  "scientific": "Athene cunicularia",
+  "common": "Burrowing Owl",
+  "rank": "species",
+  "score": 4
+ },
+ "nightjar_japanese": {
+  "ok": true,
+  "query": "Caprimulgus jotaka",
+  "taxon_id": 367509,
+  "scientific": "Caprimulgus jotaka",
+  "common": "Gray Nightjar",
+  "rank": "species",
+  "score": 8
+ },
+ "frogmouth_tawny": {
+  "ok": true,
+  "query": "Tawny frogmouth",
+  "taxon_id": 19721,
+  "scientific": "Podargus strigoides",
+  "common": "Tawny Frogmouth",
+  "rank": "species",
+  "score": 4
+ },
+ "kiwi_northisland": {
+  "ok": true,
+  "query": "Apteryx mantelli",
+  "taxon_id": 20496,
+  "scientific": "Apteryx mantelli",
+  "common": "North Island Brown Kiwi",
+  "rank": "species",
+  "score": 8
+ },
+ "kakapo": {
+  "ok": true,
+  "query": "Kakapo",
+  "taxon_id": 1584019,
+  "scientific": "Strigops habroptilus",
+  "common": "Kākāpō",
+  "rank": "species",
+  "score": 2
+ }
+}

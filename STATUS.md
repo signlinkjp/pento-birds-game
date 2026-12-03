@@ -29,5 +29,8 @@
   habitat pins and a minimap. Birds appear as transparent cut-outs once their HARD board is cleared; PRO shows every bird.
 - **Trademark check**: `data.js` uses common species names only (コウテイペンギン / Emperor penguin, マガモ / Mallard, …).
   `node test.cjs` fails if a protected character or brand appears in a name or description.
-- Illustrations are stylised reference depictions, not photographs. A person's review of species accuracy is still welcome.
+- **The bird book now shows real photographs.** 100 species, each a CC0 / public-domain / CC BY photo from iNaturalist
+  (Wikimedia Commons fills a few gaps): 97 CC0, 2 CC BY 2.0, 1 public domain, 640×480 WebP, ~3 MB in total.
+  Photographer, licence and source are in `photo-credits.js` and on the in-app 「写真クレジット」 screen, and under each
+  species photo in the book. The puzzle art, win screen, quiz and park cut-outs stay original illustrations.
 - Existing PENTO source trees are untouched.

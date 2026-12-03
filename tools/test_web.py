@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = Path("/workspace/downloads/pento-birds-shots")
+PHOTO_SHOTS = Path("/workspace/downloads/pento-birds-photo-preview")
 PORT = 8773
 BASE = f"http://127.0.0.1:{PORT}/index.html"
 fails = []
@@ -62,7 +63,10 @@ def main():
         )
         page = ctx.new_page()
         errors = []
+        photo_status = {}
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("response", lambda r: photo_status.setdefault(r.url.split("/assets/photos/")[-1], r.status)
+                if "/assets/photos/" in r.url else None)
         page.on(
             "console",
             lambda m: errors.append("console:" + m.text)
@@ -171,8 +175,8 @@ def main():
         check("collection 16 tiles", page.locator(".tile").count() == 16, str(page.locator(".tile").count()))
         check("no locked collection", page.locator(".collection-locked").count() == 0,
               str(page.locator(".collection-locked").count()))
-        check("collection illustrations", page.evaluate(
-            "(() => [...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0))()"))
+        check("collection photographs", page.evaluate(
+            "(() => [...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0 && i.src.includes('/assets/photos/')))()"))
         page.screenshot(path=str(SHOTS / "05-collection.png"))
 
         # ---- Book: 16 a page, page 1 / 7, next page different birds ----
@@ -188,9 +192,13 @@ def main():
         book2 = page.inner_text("main")
         check("book page 2", "2 / 7" in book2)
         check("book page changes birds", first_name != page.locator(".tile strong").first.inner_text())
-        check("book illustrations", page.evaluate(
-            "(() => [...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0))()"))
+        check("book photographs", page.evaluate(
+            "(() => [...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0 && i.src.includes('/assets/photos/')))()"))
+        check("book photo count on page", page.locator(".tile img.bird-photo").count() == 16,
+              str(page.locator(".tile img.bird-photo").count()))
+        PHOTO_SHOTS.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(SHOTS / "06-book-page2.png"))
+        page.screenshot(path=str(PHOTO_SHOTS / "02-book.png"))
 
         # ---- Detail with facts ----
         page.evaluate("detail('penguin_emperor')")
@@ -199,9 +207,25 @@ def main():
         check("detail name ja", "コウテイペンギン" in detail)
         check("detail facts", all(k in detail for k in ("大きさ", "翼を広げると", "すみか", "食べもの")))
         check("detail length", "110 cm" in detail)
-        check("detail illustration", page.evaluate(
-            "(() => { const i=document.querySelector('main .bird-art'); return i && i.complete && i.naturalWidth>0; })()"))
+        check("detail photograph", page.evaluate(
+            "(() => { const i=document.querySelector('main .bird-photo'); return i && i.complete && i.naturalWidth>0 && i.src.includes('/assets/photos/'); })()"))
+        check("detail credit line", page.locator(".photo-credit").count() == 1, str(page.locator(".photo-credit").count()))
+        check("detail real-photo note", "実際の野鳥写真" in detail)
         page.screenshot(path=str(SHOTS / "07-detail.png"))
+        page.screenshot(path=str(PHOTO_SHOTS / "03-detail.png"))
+
+        # ---- Photo credits screen: all 100 species with a licence ----
+        page.evaluate("go('photos')")
+        page.wait_for_timeout(300)
+        credits_text = page.inner_text("main")
+        check("credits title", "写真クレジット" in credits_text)
+        check("credits 100 links", page.locator(".credit-list a").count() == 100,
+              str(page.locator(".credit-list a").count()))
+        check("credits licences shown", "CC0" in credits_text and "CC BY" in credits_text)
+        check("credits links out", page.evaluate(
+            "(() => [...document.querySelectorAll('.credit-list a')].every(a => a.href.startsWith('https://')))()"))
+        page.screenshot(path=str(PHOTO_SHOTS / "01-credits.png"))
+        page.screenshot(path=str(SHOTS / "07b-credits.png"))
 
         # ---- Settings + restore ----
         page.evaluate("go('settings')")
@@ -273,6 +297,36 @@ def main():
         page.wait_for_timeout(150)
         check("PRO survives reload", page.evaluate("save.pro") is True)
         check("plan panel PRO", "PRO" in page.inner_text("main"))
+
+        missing = [k for k, v in photo_status.items() if v != 200]
+        check("every photo request is 200", not missing, " | ".join(missing[:5]))
+        bad = page.evaluate("""async () => {
+            const ids = Object.keys(window.PHOTO_CREDITS || {});
+            const bad = [];
+            for (const id of ids) {
+                const r = await fetch('assets/photos/' + id + '.webp', { method: 'HEAD' });
+                if (!r.ok) bad.push(id + ':' + r.status);
+            }
+            return bad;
+        }""")
+        check("all 100 photo files reachable", bad == [], " | ".join(bad[:5]))
+        # ---- All seven book pages: photographs paint, no broken tile ----
+        page.evaluate("go('book')")
+        page.wait_for_timeout(200)
+        broken_pages = []
+        for i in range(7):
+            page.evaluate(f"setListPage({i})")
+            page.evaluate("document.querySelectorAll('.tile img').forEach(i => i.loading = 'eager')")
+            page.wait_for_timeout(350)
+            ok = page.evaluate(
+                "(() => { const imgs = [...document.querySelectorAll('.tile img.bird-photo')];"
+                " return imgs.length >= 4 && imgs.every(i => i.complete && i.naturalWidth > 0); })()")
+            if not ok:
+                broken_pages.append(i + 1)
+        check("all 7 book pages show their photographs", not broken_pages, str(broken_pages))
+        page.evaluate("setListPage(0)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(PHOTO_SHOTS / "02-book.png"))
 
         check("no JS errors", not errors, " | ".join(errors[:3]))
         browser.close()
