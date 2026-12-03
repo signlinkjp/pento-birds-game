@@ -312,10 +312,72 @@ function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;ret
 function makeStage(v,l){let rows=v.shape.split('/'),scale=[1,1.25,1.5,1.75,2][l],w=Math.ceil(Math.max(...rows.map(x=>x.length))*scale),h=Math.ceil(rows.length*scale),mask=new Map();for(let y=0;y<h;y++)for(let x=0;x<w;x++){let ink=rows[Math.floor(y/scale)]?.[Math.floor(x/scale)];if(COLORS[ink])mask.set(K(x,y),ink);}
 // Fill any disconnected component's gap via shortest Manhattan route. This preserves a single puzzle silhouette.
 let seen=new Set();const flood=()=>{seen.clear();let q=[[...mask.keys()][0]];while(q.length){let k=q.pop();if(seen.has(k))continue;seen.add(k);let [x,y]=xy(k);for(let [a,b] of dirs){let n=K(x+a,y+b);if(mask.has(n)&&!seen.has(n))q.push(n);}}};flood();while(seen.size<mask.size){let best=null;for(let a of seen)for(let b of mask.keys())if(!seen.has(b)){let [x,y]=xy(a),[u,t]=xy(b),d=Math.abs(x-u)+Math.abs(y-t);if(!best||d<best.d)best={x,y,u,t,d};}let {x,y,u,t}=best;while(x!==u){x+=Math.sign(u-x);if(!mask.has(K(x,y)))mask.set(K(x,y),'o');}while(y!==t){y+=Math.sign(t-y);if(!mask.has(K(x,y)))mask.set(K(x,y),'o');}flood();}
-let rand=rng(v.id.split('').reduce((s,c)=>s*31+c.charCodeAt(0),l+11)>>>0),remaining=new Set(mask.keys()),parts=[];
-while(remaining.size){let target=l===0?Math.max(4,Math.ceil(mask.size/5)):5;target=Math.min(target,remaining.size);let chosen=null;for(let attempt=0;attempt<80&&!chosen;attempt++){let arr=[...remaining],group=new Set([arr[Math.floor(rand()*arr.length)]]);while(group.size<target){let fringe=[...new Set([...group].flatMap(k=>{let [x,y]=xy(k);return dirs.map(([a,b])=>K(x+a,y+b));}))].filter(k=>remaining.has(k)&&!group.has(k));if(!fringe.length)break;group.add(fringe[Math.floor(rand()*fringe.length)]);}if(group.size===target&&connected(new Set([...remaining].filter(k=>!group.has(k)))))chosen=group;}
-if(!chosen){let leaf=[...remaining].find(k=>connected(new Set([...remaining].filter(x=>x!==k))));chosen=new Set([leaf]);}for(let k of chosen)remaining.delete(k);let abs=[...chosen].map(xy),at=[Math.min(...abs.map(x=>x[0])),Math.min(...abs.map(x=>x[1]))];parts.push({at,cells:norm(abs)});}
-return {id:v.id+'-'+l,v,l,w,h,mask,parts};}
+let rand=rng(v.id.split('').reduce((s,c)=>s*31+c.charCodeAt(0),l+11)>>>0);
+return {id:v.id+'-'+l,v,l,w,h,mask,parts:splitBoard(mask,pieceTarget(mask.size,l),rand)};}
+
+/* ---- Piece design ------------------------------------------------------------
+   A single app tops out at 15 pieces; harder boards (16 pieces and up) are held
+   back for T-maks Game Box. Each level owns a piece-count band, and a board takes
+   the band value nearest to one piece per CELLS_PER_PIECE cells, so a larger
+   silhouette earns more pieces without ever passing the band's top. The board
+   size still grows with the level, which keeps the pieces big enough to grab
+   while the count climbs from EASY to MASTER.                                   */
+const PENTO_MAX=15,PIECE_BANDS=[[3,5],[6,8],[9,11],[12,14],[15,15]],CELLS_PER_PIECE=16;
+function pieceTarget(cells,l){let [lo,hi]=PIECE_BANDS[l]||PIECE_BANDS[PIECE_BANDS.length-1];return Math.max(lo,Math.min(hi,PENTO_MAX,Math.round(cells/CELLS_PER_PIECE)));}
+// Cuts the silhouette into `n` connected pieces of near-equal area. Each piece is
+// peeled from the sharpest free point of what is left, so the rest of the bird
+// never splits; when a gap can only be left by pinching off a lobe (a thin neck or
+// leg), the piece takes that lobe instead of cutting it loose.
+function splitBoard(mask,n,rand){
+  const adj=new Map();for(let k of mask.keys()){let [x,y]=xy(k);adj.set(k,dirs.map(([a,b])=>K(x+a,y+b)).filter(nb=>mask.has(nb)));}
+  const reach=(set,from)=>{let seen=new Set([from]),q=[from];while(q.length){let k=q.pop();for(let nb of adj.get(k))if(set.has(nb)&&!seen.has(nb)){seen.add(nb);q.push(nb);}}return seen;};
+  const whole=set=>!set.size||reach(set,set.values().next().value).size===set.size;
+  const lobes=set=>{let out=[],seen=new Set();for(let c of set){if(seen.has(c))continue;let comp=reach(set,c);for(let k of comp)seen.add(k);out.push(comp);}return out;};
+  const partOf=set=>{let abs=[...set].map(xy),at=[Math.min(...abs.map(x=>x[0])),Math.min(...abs.map(x=>x[1]))];return {at,cells:norm(abs)};};
+  const degree=set=>{let d=new Map();for(let k of set){let c=0;for(let nb of adj.get(k))if(set.has(nb))c++;d.set(k,c);}return d;};
+  // Absorbing every lobe but the largest is the only way out of a cell that
+  // pinches the rest in two; returns the cells the piece has to take with it.
+  const lobesTaken=k=>{rest.delete(k);let pieces=lobes(rest),keep=pieces.reduce((a,b)=>a.size>b.size?a:b),take=new Set();for(let c of pieces)if(c!==keep)for(let x of c)take.add(x);rest.add(k);return {k,take};};
+  let rest=new Set(mask.keys()),parts=[];
+  for(let left=n;left>1&&rest.size;left--){
+    let target=Math.max(2,Math.round(rest.size/left));
+    // Start where the silhouette is sharpest, as long as that keeps the rest whole.
+    let deg=degree(rest),group=null;
+    let order=[...rest].sort((a,b)=>deg.get(a)-deg.get(b)||(rand()<.5?-1:1));
+    for(let k of order.slice(0,48)){
+      rest.delete(k);
+      if(whole(rest)){group=new Set([k]);break;}
+      rest.add(k);
+    }
+    if(!group){
+      let pick=null;
+      for(let k of order.slice(0,24)){let p=lobesTaken(k);if(!pick||p.take.size<pick.take.size)pick=p;}
+      group=new Set([pick.k]);rest.delete(pick.k);
+      for(let k of pick.take){group.add(k);rest.delete(k);}
+    }
+    while(group.size<target){
+      let fringe=[...new Set([...group].flatMap(k=>adj.get(k)))].filter(k=>rest.has(k));
+      if(!fringe.length)break;
+      let scored=fringe.map(k=>{let same=0,out=0;for(let nb of adj.get(k)){if(group.has(nb))same++;else if(rest.has(nb))out++;}return {k,same,out,r:rand()};}).sort((a,b)=>b.same-a.same||a.out-b.out||a.r-b.r);
+      let added=false;
+      for(let {k} of scored){
+        let deg=0;for(let nb of adj.get(k))if(rest.has(nb))deg++;rest.delete(k);
+        if(deg<=1||whole(rest)){group.add(k);added=true;break;}
+        rest.add(k);
+      }
+      if(added)continue;
+      // Absorb every lobe but the largest, so what is left stays in one piece.
+      let pick=null;
+      for(let {k} of scored){let p=lobesTaken(k);if(!pick||p.take.size<pick.take.size)pick=p;}
+      if(!pick)break;
+      group.add(pick.k);rest.delete(pick.k);
+      for(let k of pick.take){group.add(k);rest.delete(k);}
+    }
+    parts.push(partOf(group));
+  }
+  if(rest.size)parts.push(partOf(rest));
+  return parts;
+}
 function occupied(pieces,skip=-1){let s=new Set();pieces.forEach((p,i)=>{if(i!==skip&&p.at)p.cells.forEach(([x,y])=>s.add(K(x+p.at[0],y+p.at[1])));});return s;}
 function valid(stage,pieces,i,at){let used=occupied(pieces,i);return pieces[i].cells.every(([x,y])=>{let k=K(x+at[0],y+at[1]);return stage.mask.has(k)&&!used.has(k);});}
 function solved(stage,pieces){return pieces.every(p=>p.at)&&pieces.reduce((s,p)=>s+p.cells.length,0)===stage.mask.size&&occupied(pieces).size===stage.mask.size&&[...occupied(pieces)].every(k=>stage.mask.has(k));}
@@ -403,6 +465,7 @@ Use F, I, L, P, N, T, U, V, W, X, Y and Z once each. Alternative tilings count.|
 cells|格|格|칸|casillas|casas|cases|Felder|caselle|ช่อง|kotak
 pieces|块|塊|조각|piezas|peças|pièces|Teile|pezzi|ชิ้น|keping
 Choose your difficulty.|选择难度。|選擇難度。|난이도를 선택하세요.|Elige la dificultad.|Escolha a dificuldade.|Choisissez la difficulté.|Wähle die Schwierigkeit.|Scegli la difficoltà.|เลือกความยาก|Pilih tingkat kesulitan.
+Each board has at most 15 pieces, and more pieces make it harder.|每关最多 15 块，块数越多越难。|每關最多 15 塊，塊數越多越難。|한 문제는 최대 15조각이고, 조각이 많을수록 어려워집니다.|Cada tablero tiene como máximo 15 piezas, y más piezas significa más dificultad.|Cada tabuleiro tem no máximo 15 peças, e mais peças significam mais dificuldade.|Chaque plateau compte au maximum 15 pièces, et plus de pièces signifie plus de difficulté.|Jedes Brett hat höchstens 15 Teile, und mehr Teile bedeuten mehr Schwierigkeit.|Ogni tavola ha al massimo 15 pezzi, e più pezzi significano più difficoltà.|แต่ละกระดานมีไม่เกิน 15 ชิ้น และยิ่งมีชิ้นมากยิ่งยาก|Setiap papan paling banyak 15 keping, dan makin banyak keping makin sulit.
 Photo unlock|照片解锁条件|照片解鎖條件|사진 해금 조건|Desbloqueo de foto|Liberação de foto|Déblocage de photo|Foto-Freischaltung|Sblocco foto|เงื่อนไขปลดล็อกภาพ|Syarat buka foto
 Enlarge image|放大图片|放大圖片|이미지 확대|Ampliar imagen|Ampliar imagem|Agrandir l’image|Bild vergrößern|Ingrandisci immagine|ขยายภาพ|Perbesar gambar
 Puzzles completed|已完成拼图|已完成拼圖|완료한 퍼즐|Puzles completados|Quebra-cabeças concluídos|Puzzles terminés|Gelöste Puzzles|Puzzle completati|ปริศนาที่ผ่านแล้ว|Teka-teki selesai
@@ -1149,7 +1212,7 @@ else if(page==='town'){renderPark();}
 else if(page==='achievements'){let badges=[[tr('最初の一羽','First bird'),total()>=1],[tr('5面クリア','Five stages'),total()>=5],[tr('図鑑カードを獲得','Bird card collector'),collectedTotal()>=1],[tr('5種類を集める','Five birds'),BIRDS.filter(v=>count(v)).length>=5],[tr('クイズで5問正解','Quiz expert'),save.quizCorrect>=5]];main.innerHTML=`<section class="panel"><h1>${tr('実績・バッジ','Achievements and badges')}</h1><div class="badge-list">${badges.map(([label,won])=>`<div class="badge-card ${won?'won':''}"><b>${won?'★':'☆'}</b><span>${label}</span><small>${won?tr('達成','Unlocked'):tr('未達成','Locked')}</small></div>`).join('')}</div></section>`;}
 else if(['play','book','collection'].includes(page)){main.innerHTML=`<section class="panel"><h1>${page==='play'?tr('鳥を選ぶ','Choose a bird'):page==='book'?tr('バード図鑑','Bird encyclopedia'):tr('コレクション','Collection')}</h1>${filters()}${cards(page)}${page==='play'?button(tr('純ペントミノ15面へ','15 pure pentomino puzzles'),'go("pure")','primary'):''}${page==='book'?button(tr('写真クレジット','Photo credits'),"go('photos')"):''}</section>`;}
 else if(page==='pure'){main.innerHTML=`<section class="panel"><h1>${tr('純ペントミノ・15面','Pure pentomino · 15 puzzles')}</h1><p>${tr('F・I・L・P・N・T・U・V・W・X・Y・Zの12種類を各1個使用。別解も正解です。','Use F, I, L, P, N, T, U, V, W, X, Y and Z once each. Alternative tilings count.')}</p><div class="grid">${PURE_BIRDS.map(v=>`<button class="tile" onclick="start('${v.id}',0)">${puzzleArt(v)}<strong>${name(v)} ${save.clears[v.id+'-0']?'✓':''}</strong><small>60 ${tr('マス','cells')} · 12 ${tr('ピース','pieces')}</small></button>`).join('')}</div></section>`;}
-else if(page==='choose'){const bp=beginnerCount(chosen);main.innerHTML=`<section class="panel detail"><h1>${name(chosen)}</h1>${puzzleArt(chosen)}<p>${tr('難易度を選んでください。','Choose your difficulty.')}</p><p class="note">${tr('初級は無料。両方クリアで中級が無料解放。上級はPROです。','Beginner stages are free. Clear both Beginner stages of a bird to open its Intermediate stages for free.')}</p><div class="difficulty-list">${levels.map((l,i)=>{const tier=tierOfLevel(i),open=levelOpen(chosen,i),done=save.clears[chosen.id+'-'+i]===true;return `<button class="difficulty-card tier-${tier} ${open?'':'locked'}" onclick="start('${chosen.id}',${i})"><span class="tier-dot t${tier}"></span>${puzzleArt(chosen,i,!open)}<span><strong>${l}${done?' ✓':''}</strong><small class="tier-name">${tierName(tier)}</small>${open?(i===HARD_INDEX?`<small>${tr('カード獲得条件','Card unlock')}</small>`:''):`<small class="lock-text">🔒 ${tier===1?tr('初級クリアで解放','Unlocked by clearing Beginner'):tr('PROのみ','PRO only')}</small>`}</span></button>`;}).join('')}</div><p class="note">${tr('初級の進捗','Beginner progress')}: ${bp}/2 · ${bp===2?tr('中級解放','Intermediate unlocked'):tr('ふたつクリアで中級解放。','Clear both Beginner stages.')}</p></section>`;}
+else if(page==='choose'){const bp=beginnerCount(chosen);main.innerHTML=`<section class="panel detail"><h1>${name(chosen)}</h1>${puzzleArt(chosen)}<p>${tr('難易度を選んでください。','Choose your difficulty.')}</p><p class="note">${tr('初級は無料。両方クリアで中級が無料解放。上級はPROです。','Beginner stages are free. Clear both Beginner stages of a bird to open its Intermediate stages for free.')}</p><p class="note">${tr('1面あたり最大15ピース。ピースが多いほど難しくなります。','Each board has at most 15 pieces, and more pieces make it harder.')}</p><div class="difficulty-list">${levels.map((l,i)=>{const tier=tierOfLevel(i),open=levelOpen(chosen,i),done=save.clears[chosen.id+'-'+i]===true;return `<button class="difficulty-card tier-${tier} ${open?'':'locked'}" onclick="start('${chosen.id}',${i})"><span class="tier-dot t${tier}"></span>${puzzleArt(chosen,i,!open)}<span><strong>${l}${done?' ✓':''}</strong><small class="tier-name">${tierName(tier)} · ${stage(chosen,i).parts.length} ${tr('ピース','pieces')}</small>${open?(i===HARD_INDEX?`<small>${tr('カード獲得条件','Card unlock')}</small>`:''):`<small class="lock-text">🔒 ${tier===1?tr('初級クリアで解放','Unlocked by clearing Beginner'):tr('PROのみ','PRO only')}</small>`}</span></button>`;}).join('')}</div><p class="note">${tr('初級の進捗','Beginner progress')}: ${bp}/2 · ${bp===2?tr('中級解放','Intermediate unlocked'):tr('ふたつクリアで中級解放。','Clear both Beginner stages.')}</p></section>`;}
 else if(page==='detail'){main.innerHTML=`<section class="panel detail"><span class="badge">${cat(chosen.category)}</span><h1>${name(chosen)}</h1><button class="photo-button" onclick="zoomPhoto()" aria-label="${tr('写真を拡大','Enlarge photo')}">${photo(chosen)}</button>${creditLine(chosen)}<p>${tr(chosen.descJa,chosen.descEn)}</p><div class="bird-facts"><div><small>${tr('大きさ','Length')}</small><strong>${chosen.length} cm</strong></div><div><small>${tr('翼を広げると','Wingspan')}</small><strong>${chosen.span?chosen.span+' cm':'—'}</strong></div><div><small>${tr('すみか','Habitat')}</small><strong>${tr(chosen.habitatJa,chosen.habitatEn)}</strong></div><div><small>${tr('食べもの','Food')}</small><strong>${tr(chosen.foodJa,chosen.foodEn)}</strong></div></div><p>${tr('パズル達成','Puzzles completed')} ${count(chosen)}/5</p><p class="note">${tr('実際の野鳥写真です。遊ぶモードの絵はこのアプリのために描いたオリジナルイラストです。','A real photograph of the bird. The puzzle art is an original illustration drawn for this app.')}</p>${button(save.favorites[chosen.id]?'★ '+tr('お気に入り','Favorite'):'☆ '+tr('お気に入りに追加','Add favorite'),'favorite()')} ${button(tr('この鳥で遊ぶ','Play this bird'),`choose('${chosen.id}')`,'primary')}</section>`;}
 else if(page==='photos'){let rows=BIRDS.filter(v=>!v.pure).map(v=>{let c=credit(v)||{};return `<li><a href="${c.source||'#'}" target="_blank" rel="noopener"><strong>${name(v)}</strong><span>${c.author||''}${c.license?' · '+c.license:''}</span></a></li>`;}).join('');main.innerHTML=`<section class="panel"><h1>${tr('写真クレジット','Photo credits')}</h1><p class="note">${tr('図鑑の写真はCC0・パブリックドメイン、またはCC BY／CC BY-SAの実写です。撮影者とライセンスは下のとおりです。','The encyclopedia uses real photographs under CC0, public domain, CC BY or CC BY-SA. Photographers and licences are listed below.')}</p><ul class="credit-list">${rows}</ul></section>`;}
 else if(page==='pro'){renderPro();}

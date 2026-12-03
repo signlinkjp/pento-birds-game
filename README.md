@@ -6,6 +6,8 @@ T-MAKS（Sign Link）の PENTO シリーズ第5弾。`PENTO ATLAS` / `PENTO DOGS
 
 - 収録：**世界の鳥 100種**（海15・水辺17・森13・草原16・山14・南国16・夜10）／盤面 **515**
   （100種 × EASY / NORMAL / HARD / EXPERT / MASTER = 500 ＋ 純ペントミノ15面）
+- 難易度：**1面あたり最大15ピース**。EASY 3〜5 → NORMAL 6〜8 → HARD 9〜11 → EXPERT 12〜14 → MASTER 15ピース。
+  盤面は拡大率（1.0 / 1.25 / 1.5 / 1.75 / 2.0）で大きくなり、ピース数と大きさの両方で段階を付ける（`engine.js`）
 - 言語：**12言語**（日本語・英語・簡体中文・繁體中文・한국어・Español・Português・Français・Deutsch・Italiano・ไทย・Bahasa Indonesia）
 - 課金：買い切りの **PENTO BIRDS PRO（¥200・非消耗型 / `jp.signlink.PentoBirds.pro`）**。
   初級は無料、初級クリアで中級も無料、上級100面が PRO。図鑑は無料で閲覧でき、HARD／上級クリアでカードとパークが充実。購入・復元は StoreKit 2
@@ -58,7 +60,7 @@ T-MAKS（Sign Link）の PENTO シリーズ第5弾。`PENTO ATLAS` / `PENTO DOGS
 npm ci
 npm run www            # www/ を作る
 npm run serve          # http://localhost:8080/ でブラウザ確認
-npm test               # 100種・515盤面・無料/PRO境界・12言語・画像の存在
+npm test               # 100種・515盤面・最大15ピース・無料/PRO境界・12言語・画像の存在
 python3 build.py       # 単体HTML（イラスト・写真・クレジットを埋め込み）を書き出す
 LD_LIBRARY_PATH=/workspace/.runtime/libs python3 tools/test_web.py   # Playwright E2E
 npx cap sync ios       # www/ を ios/App/App/public へ

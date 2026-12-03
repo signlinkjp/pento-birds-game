@@ -65,6 +65,39 @@ expect('board errors', boardReport.errorCount === 0, boardReport.errors.join(', 
 expect('100 birds', boardReport.birds === 100);
 expect('515 boards', boardReport.birdBoards + boardReport.pureBoards === 515);
 
+/* ---------- 1b. every level stays inside the 15-piece ceiling ---------- */
+const design = vm.runInContext(`
+(() => {
+  const out = { bands: PIECE_BANDS, max: 0, minPiece: 999, maxRatio: 0, perLevel: [], problems: [] };
+  for (let l = 0; l < 5; l++) out.perLevel.push({ low: 99, high: 0 });
+  for (const v of BIRDS) {
+    for (let l = 0; l < 5; l++) {
+      const s = makeStage(v, l), n = s.parts.length, cells = s.mask.size;
+      out.max = Math.max(out.max, n);
+      out.perLevel[l].low = Math.min(out.perLevel[l].low, n);
+      out.perLevel[l].high = Math.max(out.perLevel[l].high, n);
+      if (n !== pieceTarget(cells, l)) out.problems.push('target ' + s.id + ' ' + n);
+      if (n < PIECE_BANDS[l][0] || n > PIECE_BANDS[l][1]) out.problems.push('band ' + s.id + ' ' + n);
+      const average = cells / n;
+      for (const p of s.parts) {
+        out.minPiece = Math.min(out.minPiece, p.cells.length);
+        out.maxRatio = Math.max(out.maxRatio, p.cells.length / average);
+      }
+    }
+  }
+  for (const v of PURE_BIRDS) out.max = Math.max(out.max, makePureStage(v).parts.length);
+  return out;
+})()
+`, context);
+console.log(JSON.stringify({ bands: design.bands, perLevel: design.perLevel, hardest: design.max }));
+expect('hardest board is 15 pieces or fewer', design.max <= 15, String(design.max));
+expect('MASTER is exactly 15 pieces', design.perLevel[4].high === 15, JSON.stringify(design.perLevel[4]));
+expect('level piece ranges', JSON.stringify(design.perLevel.map(p => [p.low, p.high])) ===
+  JSON.stringify(design.bands), JSON.stringify(design.perLevel));
+expect('piece count follows the level target', design.problems.length === 0, design.problems.slice(0, 6).join(', '));
+expect('no sliver pieces', design.minPiece >= 4, String(design.minPiece));
+expect('pieces are within 2x of the board average', design.maxRatio <= 2, design.maxRatio.toFixed(2));
+
 /* ---------- 2. species table ---------- */
 const species = vm.runInContext(`
 (() => {

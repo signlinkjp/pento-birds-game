@@ -2,6 +2,10 @@
 
 - **100 birds** across 7 habitats (sea 15, wetland 17, forest 13, meadow 16, mountain 14, tropics 16, night 10) and **515 boards**:
   500 bird boards (five levels each) plus 15 pure-pentomino boards of 60 cells (12 pieces, each used once).
+- **Difficulty is measured in pieces, and one app stops at 15.** EASY 3-5, NORMAL 6-8, HARD 9-11, EXPERT 12-14,
+  MASTER 15 pieces; the silhouette still grows with the level (scale 1.0-2.0), so pieces stay big enough to grab while
+  the count climbs. `engine.js` peels each board from its sharpest free point so the rest of the bird never splits, and
+  gives every piece near-equal area. Boards of 16 pieces and up are kept for T-maks Game Box.
 - **Every silhouette is the bird.** `tools/birds_specs.py` holds the drawing recipe for each species; `tools/birds_art.py`
   renders the illustration and rasterises the same drawing into the pentomino mask, so a board is exactly that bird's shape.
   All 100 illustrations are original work created for this app — no third-party photos or art are included.

@@ -105,6 +105,27 @@ def main():
         locked = page.locator(".difficulty-card.locked")
         check("intermediate and advanced locked", locked.count() == 3, str(locked.count()))
         check("tier labels", "初級" in page.inner_text("main") and "上級" in page.inner_text("main"))
+        # ---- 15-piece design: counts on the cards and the band per level ----
+        card_counts = page.evaluate(
+            "(() => [0,1,2,3,4].map(l => stage(chosen, l).parts.length))()")
+        check("EASY 3-5 pieces, MASTER 15", card_counts[0] in (3, 4, 5) and card_counts[4] == 15, str(card_counts))
+        check("piece counts climb with the level",
+              card_counts == sorted(card_counts) and len(set(card_counts)) == 5, str(card_counts))
+        check("cards print the piece count", page.locator(".difficulty-card").first.inner_text().count("ピース") >= 1,
+              page.locator(".difficulty-card").first.inner_text().replace("\n", " / "))
+        check("15-piece note", "最大15ピース" in page.inner_text("main"))
+        ceiling = page.evaluate("""() => {
+            let max = 0, worst = null, perLevel = [0,0,0,0,0];
+            for (const v of BIRDS) for (let l = 0; l < 5; l++) {
+                const n = makeStage(v, l).parts.length;
+                perLevel[l] = Math.max(perLevel[l], n);
+                if (n > max) { max = n; worst = v.id + '-' + l; }
+            }
+            for (const v of PURE_BIRDS) max = Math.max(max, makePureStage(v).parts.length);
+            return { max, worst, perLevel };
+        }""")
+        check("no board above 15 pieces", ceiling["max"] <= 15, str(ceiling))
+        check("level ceilings 5/8/11/14/15", ceiling["perLevel"] == [5, 8, 11, 14, 15], str(ceiling["perLevel"]))
         page.screenshot(path=str(SHOTS / "01-choose-locked.png"))
 
         page.evaluate("start('penguin_emperor',2)")
@@ -168,6 +189,21 @@ def main():
         page.evaluate("start('penguin_emperor',4)")
         page.wait_for_timeout(200)
         check("MASTER playable", page.locator("#board .cell").count() > 0)
+        tray = page.locator("#tray .piece")
+        check("MASTER tray has 15 pieces", tray.count() == 15, str(tray.count()))
+        check("MASTER header counts 15", "/15" in page.inner_text("main"),
+              page.inner_text(".board-toolbar").replace("\n", " / "))
+        page.screenshot(path=str(SHOTS / "09-master-tray.png"))
+        solve_current(page)
+        page.wait_for_timeout(300)
+        check("MASTER 15-piece board is solvable", "完成" in page.inner_text("main"))
+        page.evaluate("start('kakapo',3)")
+        page.wait_for_timeout(200)
+        check("EXPERT tray 12-14 pieces", 12 <= page.locator("#tray .piece").count() <= 14,
+              str(page.locator("#tray .piece").count()))
+        solve_current(page)
+        page.wait_for_timeout(250)
+        check("EXPERT board is solvable", "完成" in page.inner_text("main"))
 
         # ---- Collection (PRO) ----
         page.evaluate("go('collection')")

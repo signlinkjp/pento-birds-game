@@ -77,6 +77,7 @@ Use F, I, L, P, N, T, U, V, W, X, Y and Z once each. Alternative tilings count.|
 cells|格|格|칸|casillas|casas|cases|Felder|caselle|ช่อง|kotak
 pieces|块|塊|조각|piezas|peças|pièces|Teile|pezzi|ชิ้น|keping
 Choose your difficulty.|选择难度。|選擇難度。|난이도를 선택하세요.|Elige la dificultad.|Escolha a dificuldade.|Choisissez la difficulté.|Wähle die Schwierigkeit.|Scegli la difficoltà.|เลือกความยาก|Pilih tingkat kesulitan.
+Each board has at most 15 pieces, and more pieces make it harder.|每关最多 15 块，块数越多越难。|每關最多 15 塊，塊數越多越難。|한 문제는 최대 15조각이고, 조각이 많을수록 어려워집니다.|Cada tablero tiene como máximo 15 piezas, y más piezas significa más dificultad.|Cada tabuleiro tem no máximo 15 peças, e mais peças significam mais dificuldade.|Chaque plateau compte au maximum 15 pièces, et plus de pièces signifie plus de difficulté.|Jedes Brett hat höchstens 15 Teile, und mehr Teile bedeuten mehr Schwierigkeit.|Ogni tavola ha al massimo 15 pezzi, e più pezzi significano più difficoltà.|แต่ละกระดานมีไม่เกิน 15 ชิ้น และยิ่งมีชิ้นมากยิ่งยาก|Setiap papan paling banyak 15 keping, dan makin banyak keping makin sulit.
 Photo unlock|照片解锁条件|照片解鎖條件|사진 해금 조건|Desbloqueo de foto|Liberação de foto|Déblocage de photo|Foto-Freischaltung|Sblocco foto|เงื่อนไขปลดล็อกภาพ|Syarat buka foto
 Enlarge image|放大图片|放大圖片|이미지 확대|Ampliar imagen|Ampliar imagem|Agrandir l’image|Bild vergrößern|Ingrandisci immagine|ขยายภาพ|Perbesar gambar
 Puzzles completed|已完成拼图|已完成拼圖|완료한 퍼즐|Puzles completados|Quebra-cabeças concluídos|Puzzles terminés|Gelöste Puzzles|Puzzle completati|ปริศนาที่ผ่านแล้ว|Teka-teki selesai
