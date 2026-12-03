@@ -202,7 +202,17 @@ for (const v of vm.runInContext('BIRDS', context)) {
 expect('100 illustrations + 100 cut-outs', missingArt.length === 0, missingArt.slice(0, 5).join(', '));
 expect('park background', fs.existsSync(path.join(__dirname, 'assets/park/bird-park.webp')));
 
-/* ---------- 10. price and PRO text in all languages ---------- */
+/* ---------- 10. the service worker pre-caches exactly the shipped birds ---------- */
+const swSrc = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+const swBirds = [...swSrc.matchAll(/'\.\/assets\/birds\/([a-z0-9_]+)\.webp'/g)].map(m => m[1]);
+const swCuts = [...swSrc.matchAll(/'\.\/assets\/cutouts\/([a-z0-9_]+)\.webp'/g)].map(m => m[1]);
+const allIds = vm.runInContext('BIRDS.map(v => v.id)', context);
+expect('service worker lists every bird', allIds.every(id => swBirds.includes(id) && swCuts.includes(id)),
+  allIds.filter(id => !swBirds.includes(id)).slice(0, 5).join(', '));
+expect('service worker lists no extra bird', swBirds.every(id => allIds.includes(id)) && swCuts.every(id => allIds.includes(id)),
+  swBirds.filter(id => !allIds.includes(id)).slice(0, 5).join(', '));
+
+/* ---------- 11. price and PRO text in all languages ---------- */
 for (const lang of langs.slice(2)) {
   expect('price text ' + lang, locales[lang]['Price'] && locales[lang]['PRO benefits']);
 }
