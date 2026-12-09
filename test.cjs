@@ -136,12 +136,13 @@ const rules = vm.runInContext(`
     const beginner = { [v.id + '-0']: true, [v.id + '-1']: true };
     out.push({
       id: v.id,
-      free: [0,1,2,3,4].map(l => levelUnlocked(empty, v.id, l, false)),
-      half: [0,1,2,3,4].map(l => levelUnlocked(half, v.id, l, false)),
-      beginner: [0,1,2,3,4].map(l => levelUnlocked(beginner, v.id, l, false)),
-      pro: [0,1,2,3,4].map(l => levelUnlocked(empty, v.id, l, true)),
-      cardFree: cardUnlocked({ [v.id + '-2']: true }, v.id, false),
-      cardPro: cardUnlocked(empty, v.id, true),
+      free: [0,1,2,3,4].map(l => levelUnlocked(empty, v.id, l)),
+      half: [0,1,2,3,4].map(l => levelUnlocked(half, v.id, l)),
+      beginner: [0,1,2,3,4].map(l => levelUnlocked(beginner, v.id, l)),
+      higher: [0,1,2,3,4].map(l => levelUnlocked(empty, v.id, l)),
+      cardFree: cardUnlocked({ [v.id + '-2']: true }, v.id),
+      cardHigher: cardUnlocked({ [v.id + '-4']: true }, v.id),
+      cardPro: cardUnlocked(empty, v.id),
       tier: [0,1,2,3,4].map(tierOfLevel)
     });
   }
@@ -151,26 +152,25 @@ const rules = vm.runInContext(`
 expect('100 rule rows', rules.length === 100);
 let ruleErrors = [];
 for (const r of rules) {
-  if (JSON.stringify(r.free) !== JSON.stringify([true, true, false, false, false])) ruleErrors.push('free ' + r.id);
-  if (JSON.stringify(r.half) !== JSON.stringify([true, true, false, false, false])) ruleErrors.push('half ' + r.id);
-  if (JSON.stringify(r.beginner) !== JSON.stringify([true, true, true, true, false])) ruleErrors.push('beginner ' + r.id);
-  if (JSON.stringify(r.pro) !== JSON.stringify([true, true, true, true, true])) ruleErrors.push('pro ' + r.id);
+  if (JSON.stringify(r.free) !== JSON.stringify([true, true, true, true, true])) ruleErrors.push('free ' + r.id);
+  if (JSON.stringify(r.half) !== JSON.stringify(r.free)) ruleErrors.push('half ' + r.id);
+  if (JSON.stringify(r.beginner) !== JSON.stringify(r.free)) ruleErrors.push('beginner ' + r.id);
+  if (JSON.stringify(r.higher) !== JSON.stringify(r.free)) ruleErrors.push('higher ' + r.id);
   if (JSON.stringify(r.tier) !== JSON.stringify([0, 0, 1, 1, 2])) ruleErrors.push('tier ' + r.id);
   if (!r.cardFree) ruleErrors.push('card ' + r.id);
-  if (!r.cardPro) ruleErrors.push('card pro ' + r.id);
+  if (!r.cardHigher) ruleErrors.push('card higher ' + r.id);
+  if (r.cardPro) ruleErrors.push('card pro ' + r.id);
 }
-expect('free/PRO boundary', ruleErrors.length === 0, ruleErrors.slice(0, 5).join(', '));
-expect('card needs HARD or PRO',
-  vm.runInContext("cardUnlocked({}, 'swan_mute', false) === false && cardUnlocked({ 'swan_mute-2': true }, 'swan_mute', false) === true", context));
+expect('every board is free', ruleErrors.length === 0, ruleErrors.slice(0, 5).join(', '));
+expect('card needs a real clear (PRO does not hand out cards)',
+  vm.runInContext("cardUnlocked({}, 'swan_mute') === false && cardUnlocked({ 'swan_mute-1': true }, 'swan_mute') === false && cardUnlocked({ 'swan_mute-2': true }, 'swan_mute') === true && cardUnlocked({ 'swan_mute-4': true }, 'swan_mute') === true", context));
 
-/* ---------- 4. StoreKit product and ¥200 price table ---------- */
-expect('PRO product id', vm.runInContext('PRO_PRODUCT_ID', context) === 'jp.signlink.PentoBirds.pro');
-expect('Japan price is ¥200', vm.runInContext("priceFallback('ja')", context) === '¥200');
-const langs = vm.runInContext('LANGUAGE_KEYS', context);
-expect('12 languages', langs.length === 12 && new Set(langs).size === 12, langs.join(','));
-for (const lang of langs) {
-  expect('price fallback ' + lang, Boolean(vm.runInContext(`priceFallback(${JSON.stringify(lang)})`, context)));
-}
+/* ---------- 4. the app is free: no product, no price table ---------- */
+const LANG_KEYS = vm.runInContext('LANGUAGE_KEYS', context);
+expect('12 languages', LANG_KEYS.length === 12 && new Set(LANG_KEYS).size === 12, LANG_KEYS.join(','));
+const appSource = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+expect('no in-app purchase in the app', !/StoreKit|PentoPro|buyPro|PRO_PRODUCT_ID|proPriceText/.test(appSource));
+expect('no purchase screen ships', !fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes('pro.js'));
 
 /* ---------- 5. every tr() key exists in all ten translated languages ---------- */
 const locales = vm.runInContext('LOCALES', context);
@@ -180,26 +180,30 @@ const re = /tr\('((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\)/g;
 let m;
 while ((m = re.exec(appSrc))) trKeys.add(m[2]);
 let i18nErrors = [];
-for (const lang of langs.slice(2)) {
+for (const lang of LANG_KEYS.slice(2)) {
   for (const key of trKeys) {
     const value = locales[lang] ? locales[lang][key] : null;
     if (!value || !value.trim()) i18nErrors.push(lang + ':' + key);
   }
 }
 expect('all tr() keys translated', i18nErrors.length === 0, i18nErrors.slice(0, 6).join(' | '));
-const keySets = langs.slice(2).map((lang) => Object.keys(locales[lang]).sort().join('\n'));
+const keySets = LANG_KEYS.slice(2).map((lang) => Object.keys(locales[lang]).sort().join('\n'));
 expect('same key set in every language', new Set(keySets).size === 1);
 
-/* ---------- 6. PRO copy matches what the app actually does ---------- */
-const PRO_COPY = [
-  '上級（MASTER）ステージ100面',
-  'ハード／上級クリアで図鑑カード解放＆パークが賑やかに！',
-  '中級ステージもPROですぐに解放',
-  '広告なし・追加課金なし',
+/* ---------- 6. copy matches what the app actually does ---------- */
+const FREE_COPY = [
+  'すべての面を無料で遊べます。難易度はピースの数で決まります。',
+  '完全無料・全515面が遊べます。',
+  'HARD以上をクリアすると、その鳥のカードがコレクションに加わり、パークに登場します。',
 ];
-for (const line of PRO_COPY) expect('PRO copy: ' + line, appSrc.includes(line));
-expect('no whole-book PRO claim', !appSrc.includes('図鑑のカード100枚すべて') && !appSrc.includes('図鑑のすべてを解放') && !appSrc.includes('図鑑が解放'));
-expect('book stays free', appSrc.includes("mode==='collection'&&!collected(v)") && appSrc.includes('function collected(v){return proOn()'));
+for (const line of FREE_COPY) expect('free copy: ' + line, appSource.includes(line));
+expect('no PRO copy left', !/PRO|買い切り/.test(appSource));
+expect('book stays free', appSource.includes("mode==='collection'&&!collected(v)"));
+expect('collection ignores purchases', appSource.includes('function collected(v){return [HARD_INDEX,3,4].some(l=>save.clears[v.id+\'-\'+l]===true);}'));
+expect('park uses the same collection rule', appSource.includes('const owned=BIRDS.filter(collected);'));
+expect('3D park ships three.js and park3d.js',
+  fs.existsSync(path.join(__dirname, 'assets/vendor/three.min.js')) && fs.existsSync(path.join(__dirname, 'park3d.js')) &&
+  fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes('park3d.js'));
 
 /* ---------- 7. book pagination is 12-16 per page ---------- */
 expect('book pages 12-16 per page', /list\.length\/16/.test(appSrc) && /slice\(listPage\*16/.test(appSrc));
@@ -274,7 +278,7 @@ expect('service worker lists no extra bird', swBirds.every(id => allIds.includes
 expect('service worker ships the credits file', swSrc.includes("'./photo-credits.js'"));
 
 /* ---------- 11. price and PRO text in all languages ---------- */
-for (const lang of langs.slice(2)) {
+for (const lang of LANG_KEYS.slice(2)) {
   expect('price text ' + lang, locales[lang]['Price'] && locales[lang]['PRO benefits']);
 }
 

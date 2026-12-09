@@ -1,35 +1,17 @@
-/* PENTO BIRDS — free/PRO boundary, shared by the app and the unit tests.
+/* PENTO BIRDS — progression rules, shared by the app and the unit tests.
  *
- * Each vehicle has five boards, grouped into three tiers:
- *   Beginner     EASY, NORMAL      free from the start
- *   Intermediate HARD, EXPERT      free once both Beginner boards of that vehicle are cleared
- *   Advanced     MASTER            PRO (one-time purchase jp.signlink.PentoBirds.pro)
+ * v1.1: PENTO BIRDS is completely free. Every bird has five boards and all 515
+ * boards (500 bird boards + 15 pure pentomino boards) are open from the start;
+ * "difficulty" is only how many pieces a board uses.
  *
- * PRO also opens every bird card in the book and every Intermediate
- * board, and it never adds ads or further charges. The functions below are pure
- * so `node test.cjs` can check every rule without a browser.
+ * A bird's collection card, its photograph and its place in the 3D park follow
+ * a real clear of that bird: HARD, EXPERT or MASTER. No purchase, preview flag
+ * or other shortcut stands in for playing the stage. The functions below are
+ * pure so `node test.cjs` can check every rule without a browser.
  */
-const PRO_PRODUCT_ID = 'jp.signlink.PentoBirds.pro';
 const TIER_KEYS = ['beginner', 'intermediate', 'advanced'];
 const TIER_OF_LEVEL = [0, 0, 1, 1, 2];
 const LEVELS_PER_VEHICLE = 5;
-
-/* Display price only when StoreKit has not answered yet (StoreKit's own
-   localized price always wins in the app). Japan is the base territory. */
-const PRO_PRICE_FALLBACK = {
-  ja: '¥200',
-  en: '$1.99',
-  'zh-Hans': '¥12',
-  'zh-Hant': 'NT$60',
-  ko: '₩2,800',
-  es: '1,99 €',
-  pt: '1,99 €',
-  fr: '1,99 €',
-  de: '1,99 €',
-  it: '1,99 €',
-  th: '฿69',
-  id: 'Rp 33.000',
-};
 
 function tierOfLevel(level) {
   const tier = TIER_OF_LEVEL[level];
@@ -45,40 +27,31 @@ function beginnerProgress(clears, vehicleId) {
   return (clears[vehicleId + '-0'] === true ? 1 : 0) + (clears[vehicleId + '-1'] === true ? 1 : 0);
 }
 
-/* tier: 0 beginner, 1 intermediate, 2 advanced */
-function tierUnlocked(clears, vehicleId, tier, proOwned) {
-  if (tier <= 0) return true;
-  if (proOwned === true) return true;
-  if (tier === 1) return beginnerCleared(clears, vehicleId);
-  return false;
+/* Every stage is open: the free app never gates a board. */
+function tierUnlocked() {
+  return true;
 }
 
-function levelUnlocked(clears, vehicleId, level, proOwned) {
-  return tierUnlocked(clears, vehicleId, tierOfLevel(level), proOwned);
+function levelUnlocked() {
+  return true;
 }
 
-/* A bird card follows HARD; PRO opens every card at once. */
-function cardUnlocked(clears, vehicleId, proOwned) {
-  return proOwned === true || Boolean(clears && clears[vehicleId + '-2'] === true);
-}
-
-function priceFallback(language) {
-  return PRO_PRICE_FALLBACK[language] || PRO_PRICE_FALLBACK.en;
+/* A bird card follows a real clear of that bird: HARD or higher. */
+function cardUnlocked(clears, vehicleId) {
+  if (!clears) return false;
+  return clears[vehicleId + '-2'] === true || clears[vehicleId + '-3'] === true || clears[vehicleId + '-4'] === true;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    PRO_PRODUCT_ID,
     TIER_KEYS,
     TIER_OF_LEVEL,
     LEVELS_PER_VEHICLE,
-    PRO_PRICE_FALLBACK,
     tierOfLevel,
     beginnerCleared,
     beginnerProgress,
     tierUnlocked,
     levelUnlocked,
     cardUnlocked,
-    priceFallback,
   };
 }
