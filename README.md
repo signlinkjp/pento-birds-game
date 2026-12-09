@@ -9,10 +9,11 @@ T-MAKS（Sign Link）の PENTO シリーズ第5弾。`PENTO ATLAS` / `PENTO DOGS
 - 難易度：**1面あたり最大15ピース**。EASY 3〜5 → NORMAL 6〜8 → HARD 9〜11 → EXPERT 12〜14 → MASTER 15ピース。
   盤面は拡大率（1.0 / 1.25 / 1.5 / 1.75 / 2.0）で大きくなり、ピース数と大きさの両方で段階を付ける（`engine.js`）
 - 言語：**12言語**（日本語・英語・簡体中文・繁體中文・한국어・Español・Português・Français・Deutsch・Italiano・ไทย・Bahasa Indonesia）
-- 課金：買い切りの **PENTO BIRDS PRO（¥200・非消耗型 / `jp.signlink.PentoBirds.pro`）**。
-  初級は無料、初級クリアで中級も無料、上級100面が PRO。図鑑は無料で閲覧でき、HARD／上級クリアでカードとパークが充実。購入・復元は StoreKit 2
-- バードパーク：集めた鳥が7つの環境（海と島・水辺・森・草原・山・南国・夜の森）で暮らす全画面マップ。
-  ドラッグ／ピンチで移動・拡大、ミニマップ、切り抜き透過画像で配置
+- 課金：**なし（完全無料）**。全515面を最初から遊べる。コレクションとパークだけは、その鳥の HARD以上を
+  実際にクリアしたときに解放される（図鑑は全種無料で閲覧可）
+- バードパーク：**Three.js の立体島**。7つの環境（海と島・水辺・森・草原・山・南国・夜の森）を
+  地形・水面・植生・雪・ヤシ・岩・空・光・影で構成し、解放済みの鳥が切り抜きのまま暮らす。
+  1本指で回転、2本指で移動とズーム、環境チップでカメラが飛ぶ
 - 図鑑：**1ページ16種**のページ送り。**実在の野鳥写真**（CC0等）と大きさ・翼長・すみか・食べもの付き。
   写真の撮影者・ライセンスは「写真クレジット」に100種ぶん表示
 - 通信：なし。進行状況は端末内（localStorage キー `pento-birds-prototype-v1`）に保存
@@ -29,14 +30,14 @@ T-MAKS（Sign Link）の PENTO シリーズ第5弾。`PENTO ATLAS` / `PENTO DOGS
 | `engine.js` | 盤面生成（シルエットの拡大・ピース分割）・回転・反転・判定 |
 | `pure.js` | 純ペントミノ15面（12種を各1個・60マス）の正解配置 |
 | `locales.js` | 12言語のUI文言カタログ（英語キー → 10言語） |
-| `progression.js` | 無料/PROの境界ルール（初級・中級・上級、カード、価格フォールバック） |
-| `pro.js` | StoreKit 2 ブリッジ（getProducts / entitlement / purchase / restore、Webはプレビュー） |
-| `app.js` | 画面遷移・ドラッグ＆タップ配置・保存・クイズ・図鑑・パーク・オープニング・PRO画面 |
+| `progression.js` | 進行ルール（全盤面無料・カード／パークの解放条件） |
+| `park3d.js` | 3Dバードパーク（Three.js の島・地形・水面・植生・鳥・カメラ操作） |
+| `assets/vendor/three.min.js` | Three.js r149（MIT・オフライン同梱） |
+| `app.js` | 画面遷移・ドラッグ＆タップ配置・保存・クイズ・図鑑・パーク・オープニング |
 | `assets/photos/*.webp` | 図鑑用の実写写真100枚（CC0等・640×480 WebP） |
 | `photo-credits.js` | 写真100枚の撮影者・ライセンス・出典（図鑑の「写真クレジット」） |
 | `assets/birds/*.webp` | 鳥ごとのオリジナルイラスト100枚（透過） |
 | `assets/cutouts/*.webp` | パーク用の透過切り抜き100枚（同じ原画から生成） |
-| `assets/park/bird-park.webp` | バードパークの背景（7環境のイラスト地図） |
 | `assets/fonts/mplus-rounded-*.woff2` | 丸ゴシック M PLUS Rounded 1c のサブセット（SIL OFL） |
 | `assets/audio/town-theme.wav` | パークのBGM（ループ・音量16%） |
 | `assets/icon/` | アプリアイコン原画（1024）とスプラッシュ |
@@ -60,7 +61,7 @@ T-MAKS（Sign Link）の PENTO シリーズ第5弾。`PENTO ATLAS` / `PENTO DOGS
 npm ci
 npm run www            # www/ を作る
 npm run serve          # http://localhost:8080/ でブラウザ確認
-npm test               # 100種・515盤面・最大15ピース・無料/PRO境界・12言語・画像の存在
+npm test               # 100種・515盤面・最大15ピース・全盤面無料・カード条件・12言語・3Dパーク同梱
 python3 build.py       # 単体HTML（イラスト・写真・クレジットを埋め込み）を書き出す
 LD_LIBRARY_PATH=/workspace/.runtime/libs python3 tools/test_web.py   # Playwright E2E
 npx cap sync ios       # www/ を ios/App/App/public へ
@@ -120,12 +121,13 @@ python3 tools/make-icons.py <原画.png>
 
 下部ナビの「パーク」で開く全画面の森。ヘッダーとナビは隠れ、地図が画面の高さいっぱいに広がります。
 
-- 1本指ドラッグで移動（慣性あり）、ピンチ／ダブルタップ／＋−ボタンで拡大（0.18〜2.6倍）、ホイールでも可
-- 7つの環境ピンと下部チップ（海と島・水辺・森・草原・山・南国・夜の森）でジャンプ、下部のミニマップに現在範囲を表示
-- 鳥は `assets/cutouts/` の透過画像を地図に直接配置。タップで暮らしの吹き出しとアニメーション
-- HARDクリアした鳥だけが登場（PROなら全種）。詳細は `PARK_DESIGN.md`
+- 1本指ドラッグで回転、2本指で移動・ピンチズーム、＋−ボタン／ホイール／ダブルタップでもズーム
+- 下部チップ（海と島・水辺・森・草原・山・南国・夜の森）でその環境へカメラが飛ぶ、⤢で島全体へ
+- 鳥は `assets/cutouts/` の透過画像を3D空間に配置。タップで暮らしの吹き出しとカード
+- HARD以上をクリアした鳥だけが登場（コレクションと同じ条件）。詳細は `PARK_DESIGN.md`
 
 ## 現在地（v1.0.0）
 
-`STATUS.md` のとおり、**100種・515盤面・図鑑16種/ページ・パーク7環境・PRO境界**は実装済み（自動検証済み）。
-残りは TestFlight 実機での PRO 購入テストと、App Store 用スクリーンショット・メタデータです。
+`STATUS.md` のとおり、**100種・515盤面・図鑑16種/ページ・3Dパーク7環境・コレクション条件**は実装済み
+（`node test.cjs` と Playwright で確認）。残りは実機（TestFlight）での確認と、App Store 用スクリーンショット・
+メタデータです。

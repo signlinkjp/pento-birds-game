@@ -11,7 +11,7 @@ const www = path.join(root, 'www');
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(www, { recursive: true });
 
-for (const file of ['index.html', 'manifest.webmanifest', 'style.css', 'data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'pro.js', 'photo-credits.js', 'app.js', 'sw.js', 'privacy.html', 'icon-192.png', 'icon-512.png', 'icon-180.png']) {
+for (const file of ['index.html', 'manifest.webmanifest', 'style.css', 'data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'photo-credits.js', 'park3d.js', 'app.js', 'sw.js', 'privacy.html', 'icon-192.png', 'icon-512.png', 'icon-180.png']) {
   fs.copyFileSync(path.join(root, file), path.join(www, file));
 }
 fs.cpSync(path.join(root, 'assets', 'birds'), path.join(www, 'assets', 'birds'), { recursive: true });
@@ -21,6 +21,7 @@ fs.cpSync(path.join(root, 'assets', 'park'), path.join(www, 'assets', 'park'), {
 fs.cpSync(path.join(root, 'assets', 'cutouts'), path.join(www, 'assets', 'cutouts'), { recursive: true });
 fs.cpSync(path.join(root, 'assets', 'fonts'), path.join(www, 'assets', 'fonts'), { recursive: true });
 fs.cpSync(path.join(root, 'assets', 'audio'), path.join(www, 'assets', 'audio'), { recursive: true });
+fs.cpSync(path.join(root, 'assets', 'vendor'), path.join(www, 'assets', 'vendor'), { recursive: true });
 
 const count = (p) =>
   fs.statSync(p).isDirectory()
