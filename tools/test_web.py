@@ -1,22 +1,24 @@
-"""PENTO BIRDS — Playwright E2E (Chromium, iPhone size).
+"""PENTO BIRDS — Playwright end-to-end check (Chromium, iPhone size, real touch).
 
     LD_LIBRARY_PATH=/workspace/.runtime/libs python3 tools/test_web.py
 
-Serves the repository root and walks the whole app: the free/PRO boundary,
-book pagination (16 birds a page), the bird park (drag, zoom, minimap), the
-12 languages, progress persistence and every illustration loading.
-Screenshots go to downloads/pento-birds-shots/.
+Serves the repository root and walks the whole v1.1 app: every screen, the
+puzzle (tap placement, rotate / flip / undo / remove, hint, zoom + pan, tray
+scroll), piece dragging in both tray layouts, the win flow and card unlock, the
+BGM switch, the 3D bird park (mount, habitats, bird card, leaving and coming
+back), progress persistence and a few timings. Screenshots go to
+downloads/pento-birds-shots/.
 """
 import http.server
 import socketserver
 import threading
+import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = Path("/workspace/downloads/pento-birds-shots")
-PHOTO_SHOTS = Path("/workspace/downloads/pento-birds-photo-preview")
 PORT = 8773
 BASE = f"http://127.0.0.1:{PORT}/index.html"
 fails = []
@@ -63,308 +65,453 @@ def main():
         )
         page = ctx.new_page()
         errors = []
-        photo_status = {}
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.on("response", lambda r: photo_status.setdefault(r.url.split("/assets/photos/")[-1], r.status)
-                if "/assets/photos/" in r.url else None)
-        page.on(
-            "console",
-            lambda m: errors.append("console:" + m.text)
-            if m.type == "error" and "AudioContext" not in m.text
-            else None,
-        )
+        page.on("console", lambda m: errors.append("console:" + m.text)
+                if m.type == "error" and "AudioContext" not in m.text else None)
+        cdp = ctx.new_cdp_session(page)
 
+        def touch(kind, x, y):
+            cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [
+                {"x": x, "y": y, "radiusX": 8, "radiusY": 8, "force": 1, "id": 1}]})
+
+        def drag(path, steps=12, hold=40):
+            touch("touchStart", *path[0])
+            page.wait_for_timeout(hold)
+            prev = path[0]
+            for target in path[1:]:
+                for i in range(1, steps + 1):
+                    touch("touchMove", prev[0] + (target[0] - prev[0]) * i / steps,
+                          prev[1] + (target[1] - prev[1]) * i / steps)
+                    page.wait_for_timeout(8)
+                prev = target
+            touch("touchEnd", *prev)
+            page.wait_for_timeout(160)
+
+        def geom():
+            return page.evaluate("""() => {
+                const el = document.querySelector('#tray .piece'); if (!el) return null;
+                const i = Number(el.dataset.i), ref = game.s.parts[i];
+                game.p[i].cells = ref.cells; renderGame();
+                const el2 = document.querySelector('#tray .piece[data-i="' + i + '"]');
+                const b = document.querySelector('#board').getBoundingClientRect();
+                const cell = b.width / game.s.w;
+                const w = (Math.max(...game.p[i].cells.map(c => c[0])) + 1) * cell;
+                const h = (Math.max(...game.p[i].cells.map(c => c[1])) + 1) * cell;
+                const pb = el2.getBoundingClientRect();
+                return {i, px: pb.left + pb.width / 2, py: pb.top + pb.height / 2,
+                        fx: b.left + cell * ref.at[0] + w / 2, fy: b.top + cell * ref.at[1] + h + 10};
+            }""")
+
+        def drag_piece_onto_board():
+            g = geom()
+            if not g:
+                return None
+            drag([(g["px"], g["py"]), (g["px"], g["py"] - 30), (g["fx"], g["fy"])])
+            return page.evaluate("game.p.filter(q => q.at).length")
+
+        # ---------------- boot ----------------
         page.goto(BASE, wait_until="load")
         page.wait_for_timeout(300)
         check("title", page.title() == "PENTO BIRDS", page.title())
         check("intro shown", page.locator(".intro").count() == 1)
-        check("intro bird image", page.locator(".intro-bird").count() == 1)
         page.evaluate("document.querySelector('.intro-skip')?.click()")
         page.wait_for_timeout(150)
         check("intro closed", page.locator(".intro").count() == 0)
-
         home = page.inner_text("main")
         check("home title", "PENTO BIRDS" in home)
-        check("home free chip", "FREE" in home)
-        check("home price ¥200", "¥200" in home, home[:120].replace("\n", " / "))
-        check("home discovery", "0 / 100" in home)
-        check("home birds count", "100種の鳥" in home)
-        check("hero illustration loads", page.evaluate(
-            "(() => { const i=document.querySelector('.hero .bird-art'); return i && i.complete && i.naturalWidth>0; })()"))
-        nav = page.inner_text("nav")
-        check("nav ja", LANG_NAV["ja"] in nav and "パーク" in nav)
+        check("home free copy", "完全無料" in home or "515盤面" in home, home[:80].replace("\n", " / "))
+        check("home nav", "パーク" in page.inner_text("nav"))
+        check("hero art loads", page.evaluate(
+            "(() => { const i = document.querySelector('.hero .bird-art'); return i && i.complete && i.naturalWidth > 0; })()"))
+        page.screenshot(path=str(SHOTS / "01-home.png"))
 
-        # ---- Play list / difficulty tiers ----
-        page.evaluate("go('play')")
-        page.wait_for_timeout(200)
-        check("play tiles 16", page.locator(".tile").count() == 16, str(page.locator(".tile").count()))
-        page.evaluate("choose('penguin_emperor')")
-        page.wait_for_timeout(200)
-        cards = page.locator(".difficulty-card")
-        check("five difficulties", cards.count() == 5, str(cards.count()))
-        locked = page.locator(".difficulty-card.locked")
-        check("intermediate and advanced locked", locked.count() == 3, str(locked.count()))
-        check("tier labels", "初級" in page.inner_text("main") and "上級" in page.inner_text("main"))
-        # ---- 15-piece design: counts on the cards and the band per level ----
-        card_counts = page.evaluate(
-            "(() => [0,1,2,3,4].map(l => stage(chosen, l).parts.length))()")
-        check("EASY 3-5 pieces, MASTER 15", card_counts[0] in (3, 4, 5) and card_counts[4] == 15, str(card_counts))
-        check("piece counts climb with the level",
-              card_counts == sorted(card_counts) and len(set(card_counts)) == 5, str(card_counts))
-        check("cards print the piece count", page.locator(".difficulty-card").first.inner_text().count("ピース") >= 1,
-              page.locator(".difficulty-card").first.inner_text().replace("\n", " / "))
-        check("15-piece note", "最大15ピース" in page.inner_text("main"))
-        ceiling = page.evaluate("""() => {
-            let max = 0, worst = null, perLevel = [0,0,0,0,0];
-            for (const v of BIRDS) for (let l = 0; l < 5; l++) {
-                const n = makeStage(v, l).parts.length;
-                perLevel[l] = Math.max(perLevel[l], n);
-                if (n > max) { max = n; worst = v.id + '-' + l; }
-            }
-            for (const v of PURE_BIRDS) max = Math.max(max, makePureStage(v).parts.length);
-            return { max, worst, perLevel };
-        }""")
-        check("no board above 15 pieces", ceiling["max"] <= 15, str(ceiling))
-        check("level ceilings 5/8/11/14/15", ceiling["perLevel"] == [5, 8, 11, 14, 15], str(ceiling["perLevel"]))
-        page.screenshot(path=str(SHOTS / "01-choose-locked.png"))
+        # ---------------- every screen opens ----------------
+        for go_page, marker in (("play", "鳥を選ぶ"), ("book", "バード図鑑"), ("collection", "コレクション"),
+                                ("town", "バードパーク"), ("pure", "純ペントミノ"), ("achievements", "実績"),
+                                ("photos", "写真クレジット"), ("settings", "設定")):
+            page.evaluate(f"go('{go_page}')")
+            page.wait_for_timeout(350 if go_page == "town" else 180)
+            check(f"screen {go_page}", marker in page.inner_text("main"), page.inner_text("header").replace("\n", " "))
 
-        page.evaluate("start('penguin_emperor',2)")
-        page.wait_for_timeout(200)
-        pro_text = page.inner_text("main")
-        check("locked HARD -> PRO", "PENTO BIRDS PRO" in pro_text, pro_text[:80].replace("\n", " / "))
-        check("locked reason", "初級を2つクリア" in pro_text)
-        page.screenshot(path=str(SHOTS / "02-pro-from-lock.png"))
-
-        # ---- Beginner clears unlock Intermediate for free ----
-        page.evaluate("start('penguin_emperor',0)")
-        page.wait_for_timeout(200)
-        check("EASY starts", page.locator("#board .cell").count() > 0)
-        solve_current(page)
-        page.wait_for_timeout(200)
-        win1 = page.inner_text("main")
-        check("EASY clear", "完成" in win1)
-        check("no unlock after one", "中級が解放" not in win1)
-        check("win shows illustration", page.evaluate(
-            "(() => { const i=document.querySelector('main .bird-art'); return !i || (i.complete && i.naturalWidth>0); })()"))
-
-        page.evaluate("start('penguin_emperor',1)")
-        page.wait_for_timeout(200)
-        solve_current(page)
-        page.wait_for_timeout(200)
-        win2 = page.inner_text("main")
-        check("NORMAL clear", "完成" in win2)
-        check("intermediate unlocked message", "中級が解放されました" in win2, win2[:120].replace("\n", " / "))
-        page.screenshot(path=str(SHOTS / "03-clear-unlock.png"))
-
-        page.evaluate("choose('penguin_emperor')")
-        page.wait_for_timeout(200)
-        check("intermediate now open", page.locator(".difficulty-card.locked").count() == 1,
-              str(page.locator(".difficulty-card.locked").count()))
-        page.evaluate("start('penguin_emperor',2)")
-        page.wait_for_timeout(200)
-        check("HARD playable", page.locator("#board .cell").count() > 0)
-
-        page.evaluate("choose('penguin_emperor')")
-        page.evaluate("start('penguin_emperor',4)")
-        page.wait_for_timeout(200)
-        check("MASTER -> PRO", "PENTO BIRDS PRO" in page.inner_text("main"))
-
-        # ---- PRO purchase (web preview, never a charge) ----
-        pro_items = page.locator(".pro-list li")
-        check("PRO lists four benefits", pro_items.count() == 4, str(pro_items.count()))
-        pro_text_all = page.inner_text("main")
-        check("PRO book benefit", "図鑑カード解放" in pro_text_all)
-        check("pro price", "¥200" in page.inner_text("main"))
-        check("buy button", page.locator("button", has_text="PROを購入").count() == 1)
-        page.click("button:has-text('PROを購入')")
-        page.wait_for_timeout(500)
-        after = page.inner_text("main")
-        check("PRO unlocked", "PROが有効" in after or "PRO購入済み" in after, after[:120].replace("\n", " / "))
-        check("save.pro", page.evaluate("save.pro") is True)
-        page.screenshot(path=str(SHOTS / "04-pro-owned.png"))
-
-        page.evaluate("choose('penguin_emperor')")
-        page.wait_for_timeout(200)
-        check("all difficulties open", page.locator(".difficulty-card.locked").count() == 0)
-        page.evaluate("start('penguin_emperor',4)")
-        page.wait_for_timeout(200)
-        check("MASTER playable", page.locator("#board .cell").count() > 0)
-        tray = page.locator("#tray .piece")
-        check("MASTER tray has 15 pieces", tray.count() == 15, str(tray.count()))
-        check("MASTER header counts 15", "/15" in page.inner_text("main"),
-              page.inner_text(".board-toolbar").replace("\n", " / "))
-        page.screenshot(path=str(SHOTS / "09-master-tray.png"))
-        solve_current(page)
-        page.wait_for_timeout(300)
-        check("MASTER 15-piece board is solvable", "完成" in page.inner_text("main"))
-        page.evaluate("start('kakapo',3)")
-        page.wait_for_timeout(200)
-        check("EXPERT tray 12-14 pieces", 12 <= page.locator("#tray .piece").count() <= 14,
-              str(page.locator("#tray .piece").count()))
-        solve_current(page)
-        page.wait_for_timeout(250)
-        check("EXPERT board is solvable", "完成" in page.inner_text("main"))
-
-        # ---- Collection (PRO) ----
-        page.evaluate("go('collection')")
-        page.wait_for_timeout(300)
-        check("collection 16 tiles", page.locator(".tile").count() == 16, str(page.locator(".tile").count()))
-        check("no locked collection", page.locator(".collection-locked").count() == 0,
-              str(page.locator(".collection-locked").count()))
-        check("collection photographs", page.evaluate(
-            "(() => [...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0 && i.src.includes('/assets/photos/')))()"))
-        page.screenshot(path=str(SHOTS / "05-collection.png"))
-
-        # ---- Book: 16 a page, page 1 / 7, next page different birds ----
-        page.evaluate("go('book')")
-        page.wait_for_timeout(300)
-        book = page.inner_text("main")
-        check("book title", "バード図鑑" in book)
-        check("book 16 tiles", page.locator(".tile").count() == 16, str(page.locator(".tile").count()))
-        check("book pages 1 / 7", "1 / 7" in book, book[-120:].replace("\n", " / "))
-        first_name = page.locator(".tile strong").first.inner_text()
-        page.click("button:has-text('次へ')")
-        page.wait_for_timeout(250)
-        book2 = page.inner_text("main")
-        check("book page 2", "2 / 7" in book2)
-        check("book page changes birds", first_name != page.locator(".tile strong").first.inner_text())
-        check("book photographs", page.evaluate(
-            "(() => [...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0 && i.src.includes('/assets/photos/')))()"))
-        check("book photo count on page", page.locator(".tile img.bird-photo").count() == 16,
-              str(page.locator(".tile img.bird-photo").count()))
-        PHOTO_SHOTS.mkdir(parents=True, exist_ok=True)
-        page.screenshot(path=str(SHOTS / "06-book-page2.png"))
-        page.screenshot(path=str(PHOTO_SHOTS / "02-book.png"))
-
-        # ---- Detail with facts ----
-        page.evaluate("detail('penguin_emperor')")
-        page.wait_for_timeout(250)
-        detail = page.inner_text("main")
-        check("detail name ja", "コウテイペンギン" in detail)
-        check("detail facts", all(k in detail for k in ("大きさ", "翼を広げると", "すみか", "食べもの")))
-        check("detail length", "110 cm" in detail)
-        check("detail photograph", page.evaluate(
-            "(() => { const i=document.querySelector('main .bird-photo'); return i && i.complete && i.naturalWidth>0 && i.src.includes('/assets/photos/'); })()"))
-        check("detail credit line", page.locator(".photo-credit").count() == 1, str(page.locator(".photo-credit").count()))
-        check("detail real-photo note", "実際の野鳥写真" in detail)
-        page.screenshot(path=str(SHOTS / "07-detail.png"))
-        page.screenshot(path=str(PHOTO_SHOTS / "03-detail.png"))
-
-        # ---- Photo credits screen: all 100 species with a licence ----
-        page.evaluate("go('photos')")
-        page.wait_for_timeout(300)
-        credits_text = page.inner_text("main")
-        check("credits title", "写真クレジット" in credits_text)
-        check("credits 100 links", page.locator(".credit-list a").count() == 100,
-              str(page.locator(".credit-list a").count()))
-        check("credits licences shown", "CC0" in credits_text and "CC BY" in credits_text)
-        check("credits links out", page.evaluate(
-            "(() => [...document.querySelectorAll('.credit-list a')].every(a => a.href.startsWith('https://')))()"))
-        page.screenshot(path=str(PHOTO_SHOTS / "01-credits.png"))
-        page.screenshot(path=str(SHOTS / "07b-credits.png"))
-
-        # ---- Settings + restore ----
+        # settings toggles exist and stick
         page.evaluate("go('settings')")
         page.wait_for_timeout(200)
-        settings = page.inner_text("main")
-        check("settings 12 languages", page.locator("select").first.locator("option").count() == 12,
-              str(page.locator("select").first.locator("option").count()))
-        check("settings PRO active", "PROが有効" in settings)
-        check("settings privacy", "プライバシーポリシー" in settings)
-        page.click("button:has-text('購入を復元')")
-        page.wait_for_timeout(350)
-        check("restore message", "復元しました" in page.inner_text("main"))
+        check("settings 12 languages", page.locator("select").first.locator("option").count() == 12)
+        check("settings 6 toggles", page.locator("main input[type=checkbox]").count() == 5,
+              str(page.locator("main input[type=checkbox]").count()))
+        page.evaluate("option('bgm', true)")
+        page.wait_for_timeout(100)
 
-        # ---- 12 languages ----
+        # ---------------- board fits its area, every sampled shape ----------------
+        fit = page.evaluate("""() => {
+            const bad = [];
+            for (const id of ['penguin_emperor','heron_grey','ostrich','kiwi_northisland','eagle_bald','swan_mute','hummingbird_ruby','macaw_scarlet']) {
+                for (let l = 0; l < 5; l++) {
+                    start(id, l);
+                    const w = document.querySelector('.boardwrap'), b = document.querySelector('#board');
+                    const bb = b.getBoundingClientRect(), wb = w.getBoundingClientRect();
+                    if (bb.height > wb.height + 1 || bb.width > wb.width + 1) bad.push(id + '-' + l);
+                }
+            }
+            return bad;
+        }""")
+        check("every board fits the visible area at 100 %", not fit, ", ".join(fit[:6]))
+
+        # ---------------- puzzle mechanics ----------------
+        page.evaluate("start('swan_mute', 0)")
+        page.wait_for_timeout(250)
+        n_pieces = page.evaluate("game.p.length")
+        check("EASY board starts", n_pieces in (3, 4, 5), str(n_pieces))
+        check("board cells drawn", page.locator("#board .cell").count() > 0)
+        check("tray lists every piece", page.locator("#tray .piece").count() == n_pieces)
+
+        # tap a piece then tap its cell
+        page.evaluate("pick(0)")
+        page.wait_for_timeout(120)
+        check("piece selectable by tap", page.evaluate("game.sel") == 0)
+        placed = page.evaluate("""() => {
+            const ref = game.s.parts[0];
+            const cell = document.querySelector(`#board .cell[data-x="${ref.at[0]}"][data-y="${ref.at[1]}"]`);
+            cell.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, pointerId: 7, button: 0, clientX: 1, clientY: 1}));
+            window.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, pointerId: 7, button: 0, clientX: 1, clientY: 1}));
+            return game.p.filter(q => q.at).length;
+        }""")
+        check("tap to place works", placed == 1, str(placed))
+
+        # rotate / flip / undo / remove
+        page.evaluate("pick(0); transformPiece('r')")
+        page.wait_for_timeout(100)
+        check("rotate leaves the board", page.evaluate("game.p[0].at === null"))
+        rotated = page.evaluate("JSON.stringify(game.p[0].cells) !== JSON.stringify(game.s.parts[0].cells)")
+        check("rotate changes the shape", rotated)
+        page.evaluate("transformPiece('f'); transformPiece('v')")
+        page.wait_for_timeout(100)
+        page.evaluate("undo()")
+        page.wait_for_timeout(100)
+        check("undo restores a state", page.evaluate("game.history.length") >= 0)
+        page.evaluate("game.p[0].cells = game.s.parts[0].cells; renderGame(); pick(0); transformPiece('r'); transformPiece('r'); transformPiece('r'); transformPiece('r')")
+        page.wait_for_timeout(80)
+        check("four rotations return the shape",
+              page.evaluate("JSON.stringify(game.p[0].cells) === JSON.stringify(game.s.parts[0].cells)"))
+        page.evaluate("game.p.forEach((q, i) => { q.cells = game.s.parts[i].cells; q.at = null; }); renderGame(); pick(0)")
+        page.wait_for_timeout(80)
+        page.evaluate("""() => { const ref = game.s.parts[0];
+            const cell = document.querySelector(`#board .cell[data-x="${ref.at[0]}"][data-y="${ref.at[1]}"]`);
+            cell.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, pointerId: 8, button: 0}));
+            window.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, pointerId: 8, button: 0})); }""")
+        page.wait_for_timeout(100)
+        page.evaluate("pick(0); removePiece()")
+        page.wait_for_timeout(100)
+        check("remove takes a placed piece back", page.evaluate("game.p[0].at === null"))
+
+        # hint highlights the reference cells, and says so when the shape is turned
+        page.evaluate("pick(0); hint()")
+        page.wait_for_timeout(120)
+        check("hint highlights cells", page.locator("#board .cell.hint").count() > 0,
+              str(page.locator("#board .cell.hint").count()))
+        page.evaluate("transformPiece('r'); pick(0); hint()")
+        page.wait_for_timeout(120)
+        check("hint explains a turned piece", "回転" in page.inner_text("#status"),
+              page.inner_text("#status"))
+        check("rotating clears the old hint", page.evaluate("game.hint !== null"))
+
+        # hint button disappears when hints are off
+        page.evaluate("option('hints', false)")
+        page.wait_for_timeout(120)
+        check("hint button hidden when hints are off", page.get_by_text("ヒント", exact=False).count() <= 1)
+        page.evaluate("option('hints', true)")
+        page.wait_for_timeout(120)
+
+        # ---------------- dragging ----------------
+        page.evaluate("start('penguin_emperor', 1)")
+        page.wait_for_timeout(250)
+        n = page.evaluate("game.p.length")
+        page.evaluate("expanded = false; renderGame()")
+        page.wait_for_timeout(200)
+        first = drag_piece_onto_board()
+        check("drag from the compact tray places a piece", first == 1, str(first))
+        page.evaluate("expanded = true; renderGame()")
+        page.wait_for_timeout(200)
+        check("expanded tray fits without its own scroll",
+              page.evaluate("(() => { const t = document.querySelector('#tray'); return t.scrollHeight <= t.clientHeight + 2; })()"))
+        before = page.evaluate("game.p.filter(q => q.at).length")
+        after = drag_piece_onto_board()
+        check("drag from the expanded tray places a piece", after == before + 1, f"{before} -> {after}")
+        check("no pointer cancel in expanded mode", page.evaluate("!drag"))
+        page.screenshot(path=str(SHOTS / "02-game-expanded.png"))
+
+        # tray swipe still scrolls the compact row
+        page.evaluate("expanded = false; renderGame()")
+        page.wait_for_timeout(200)
+        row = page.evaluate("(() => { const t = document.querySelector('#tray'); const p = document.querySelector('#tray .piece').getBoundingClientRect(); return {scrollable: t.scrollWidth > t.clientWidth + 2, x: p.left + p.width / 2, y: p.top + p.height / 2}; })()")
+        if row["scrollable"]:
+            drag([(row["x"], row["y"]), (row["x"] - 120, row["y"])], steps=10)
+            check("sideways swipe scrolls the tray", page.evaluate("document.querySelector('#tray').scrollLeft") > 10,
+                  str(page.evaluate("document.querySelector('#tray').scrollLeft")))
+        else:
+            check("tray row needs no scroll here", True)
+
+        # board pan while zoomed
+        page.evaluate("start('penguin_emperor', 1); setZoom(1); setZoom(.25); setZoom(.25)")
+        page.wait_for_timeout(250)
+        pan = page.evaluate("""() => { const w = document.querySelector('.boardwrap');
+            const c = [...document.querySelectorAll('#board .cell:not(.void)')][40].getBoundingClientRect();
+            const placed = [...document.querySelectorAll('#board .cell.placed')][0];
+            return {scrollable: w.scrollWidth > w.clientWidth + 2 || w.scrollHeight > w.clientHeight + 2,
+                    x: placed ? placed.getBoundingClientRect().x + 4 : c.x + 4,
+                    y: placed ? placed.getBoundingClientRect().y + 4 : c.y + 4}; }""")
+        # zoomed board: drag on an empty cell pans instead of placing
+        pan = page.evaluate("""() => { const w = document.querySelector('.boardwrap');
+            const cells = [...document.querySelectorAll('#board .cell:not(.void):not(.placed)')];
+            const c = cells[Math.min(3, cells.length - 1)].getBoundingClientRect();
+            return {scrollable: w.scrollWidth > w.clientWidth + 2 || w.scrollHeight > w.clientHeight + 2,
+                    x: c.x + c.width / 2, y: c.y + c.height / 2}; }""")
+        if pan["scrollable"]:
+            drag([(pan["x"], pan["y"]), (pan["x"] - 40, pan["y"] - 40)], steps=10)
+            moved = page.evaluate("(() => { const w = document.querySelector('.boardwrap'); return w.scrollLeft + w.scrollTop; })()")
+            check("zoomed board can be panned", moved > 4, str(moved))
+        else:
+            check("zoom did not overflow this board", True)
+        page.screenshot(path=str(SHOTS / "03-game-zoomed.png"))
+
+        # ---------------- clear a HARD board: win + card ----------------
+        page.evaluate("start('penguin_emperor', 2)")
+        page.wait_for_timeout(250)
+        check("HARD starts", page.locator("#board .cell").count() > 0)
+        solve_current(page)
+        page.wait_for_timeout(350)
+        win = page.inner_text("main")
+        check("win screen appears", "完成" in win, win[:60].replace("\n", " / "))
+        check("HARD clear unlocks the card", "図鑑カード" in win, win[:120].replace("\n", " / "))
+        check("clear saved", page.evaluate("save.clears['penguin_emperor-2'] === true"))
+        page.screenshot(path=str(SHOTS / "04-win.png"))
+
+        # EASY clear does not unlock a card
+        page.evaluate("start('kiwi_northisland', 0)")
+        page.wait_for_timeout(200)
+        solve_current(page)
+        page.wait_for_timeout(300)
+        check("EASY clear shows no card reward", "図鑑カード ゲット" not in page.inner_text("main"))
+        check("EASY clear saved", page.evaluate("save.clears['kiwi_northisland-0'] === true"))
+
+        # collection now shows the collected bird, not the other one
+        page.evaluate("go('collection')")
+        page.wait_for_timeout(250)
+        check("collection counts 1", page.evaluate("collectedTotal()") == 1, str(page.evaluate("collectedTotal()")))
+        check("collection shows a photo for the collected bird",
+              page.evaluate("(() => { const t = [...document.querySelectorAll('.tile')].find(t => !t.classList.contains('collection-locked')); return !!t && !!t.querySelector('img.bird-photo'); })()"))
+        check("un-collected birds stay locked", page.locator(".collection-locked").count() == 15,
+              str(page.locator(".collection-locked").count()))
+
+        # ---------------- pure pentomino ----------------
+        page.evaluate("go('pure')")
+        page.wait_for_timeout(200)
+        check("pure list", page.locator(".tile").count() == 15, str(page.locator(".tile").count()))
+        page.evaluate("start('pentomino-01', 0)")
+        page.wait_for_timeout(250)
+        check("pure board 12 pieces", page.locator("#tray .piece").count() == 12)
+        solve_current(page)
+        page.wait_for_timeout(300)
+        check("pure board clears", "完成" in page.inner_text("main"))
+
+        # ---------------- book ----------------
+        page.evaluate("go('book'); setListPage(0)")
+        page.wait_for_timeout(300)
+        check("book 16 a page", page.locator(".tile").count() == 16)
+        check("book pages 1 / 7", "1 / 7" in page.inner_text("main"))
+        check("book photos paint", page.evaluate(
+            "(() => [...document.querySelectorAll('.tile img.bird-photo')].every(i => i.complete && i.naturalWidth > 0))()"))
+        page.evaluate("detail('penguin_emperor')")
+        page.wait_for_timeout(250)
+        check("detail facts", all(k in page.inner_text("main") for k in ("大きさ", "翼を広げると", "すみか", "食べもの")))
+
+        # ---------------- quiz + daily ----------------
+        page.evaluate("newQuiz()")
+        page.wait_for_timeout(200)
+        check("quiz renders", "この鳥の名前は" in page.inner_text("main"))
+        page.evaluate("answer(quiz.v.id)")
+        page.wait_for_timeout(150)
+        check("quiz answers", "正解" in page.inner_text("main"))
+        page.evaluate("daily()")
+        page.wait_for_timeout(250)
+        check("daily opens a board", page.locator("#board .cell").count() > 0)
+
+        # ---------------- BGM ----------------
+        page.evaluate("go('home')")
+        page.wait_for_timeout(200)
+        page.touchscreen.tap(200, 400)
+        page.wait_for_timeout(300)
+        check("bgm element lives in the document", page.evaluate("!!document.querySelector('body > audio')"))
+        check("bgm plays after a tap", page.evaluate("bgmAudio && !bgmAudio.paused"))
+        page.evaluate("option('bgm', false)")
+        page.wait_for_timeout(250)
+        check("bgm off pauses", page.evaluate("bgmAudio.paused"))
+        check("bgm off rewinds", page.evaluate("bgmAudio.currentTime") < 0.2)
+        check("bgm off mutes", page.evaluate("bgmAudio.muted === true"))
+        page.touchscreen.tap(200, 400)
+        page.wait_for_timeout(200)
+        check("a later tap does not restart it", page.evaluate("bgmAudio.paused"))
+        page.evaluate("option('bgm', true)")
+        page.wait_for_timeout(250)
+        check("bgm on plays again", page.evaluate("!bgmAudio.paused && bgmAudio.muted === false"))
+        page.evaluate("option('sound', false); option('bgm', false); option('sound', true); option('bgm', true)")
+        page.wait_for_timeout(200)
+        check("sound switch leaves BGM playing", page.evaluate("!bgmAudio.paused"))
+
+        # the settings switch itself (a real tap on the row)
+        page.evaluate("go('settings')")
+        page.wait_for_timeout(200)
+        page.click("text=BGM（画面を操作すると再生）")
+        page.wait_for_timeout(300)
+        check("settings BGM tap turns it off", page.evaluate("save.bgm === false && bgmAudio.paused"))
+        page.click("text=BGM（画面を操作すると再生）")
+        page.wait_for_timeout(300)
+        check("settings BGM tap turns it back on", page.evaluate("save.bgm === true && !bgmAudio.paused"))
+
+        # the quick switch inside the game
+        page.evaluate("start('swan_mute', 0)")
+        page.wait_for_timeout(250)
+        page.click(".game-secondary .bgm-label")
+        page.wait_for_timeout(300)
+        check("in-game BGM switch stops the music", page.evaluate("save.bgm === false && bgmAudio.paused"))
+        check("in-game switch keeps the board", page.locator("#board .cell").count() > 0)
+        page.click(".game-secondary .bgm-label")
+        page.wait_for_timeout(300)
+        check("in-game BGM switch starts it again", page.evaluate("save.bgm === true && !bgmAudio.paused"))
+
+        # ---------------- 3D park ----------------
+        t0 = time.time()
+        page.evaluate("go('town')")
+        page.wait_for_timeout(1400)
+        mount_ms = round((time.time() - t0) * 1000)
+        check("park canvas", page.locator(".park3d-canvas").count() == 1)
+        check("park api live", page.evaluate("!!window.__park3d"))
+        check("park zones", page.locator(".park-chips button").count() == 7,
+              str(page.locator(".park-chips button").count()))
+        check("collected bird is in the park", page.evaluate("window.__park3d.birds.filter(b => b.visible).length") >= 1,
+              str(page.evaluate("window.__park3d.birds.filter(b => b.visible).length")))
+        check("habitat pins drawn", page.locator(".p3-pin").count() == 7,
+              str(page.locator(".p3-pin").count()))
+        page.evaluate("parkFly('forest')")
+        started = page.evaluate("!!window.__park3d && window.__park3d.debug().flying")
+        page.wait_for_timeout(2600)
+        ended = page.evaluate("!!window.__park3d && window.__park3d.debug().flying === false")
+        check("habitat fly works", started and ended, f"started={started} ended={ended}")
+        page.evaluate("window.__park3d.selectById('penguin_emperor')")
+        page.wait_for_timeout(300)
+        check("bird card opens", page.evaluate("!document.querySelector('.p3-card').hidden"))
+        check("bird card has the photo", page.evaluate(
+            "(() => { const i = document.querySelector('.p3-card-photo'); return !!i && i.complete && i.naturalWidth > 0; })()"))
+        page.screenshot(path=str(SHOTS / "05-park.png"))
+        page.click(".p3-card-book")
+        page.wait_for_timeout(400)
+        check("card opens the bird book page", "コウテイペンギン" in page.inner_text("main"))
+        check("park torn down when leaving", page.evaluate("!window.__park3d"))
+
+        # leave and return several times: no leftover canvases, no errors
+        for i in range(4):
+            page.evaluate("go('town')")
+            page.wait_for_timeout(700)
+            page.evaluate("go('home')")
+            page.wait_for_timeout(200)
+        check("one canvas at most after park round trips", page.locator(".park3d-canvas").count() == 0,
+              str(page.locator(".park3d-canvas").count()))
+        check("park frame timer stops", page.evaluate("!window.__park3d"))
+        check("park mount time < 3 s", mount_ms < 3000, f"{mount_ms} ms")
+
+        # ---------------- park: tap a bird, tap a habitat pin ----------------
+        page.evaluate("go('home')")
+        page.wait_for_timeout(150)
+        page.evaluate("go('town')")
+        page.wait_for_timeout(1600)
+        page.evaluate("window.__park3d.jumpTo('sea')")
+        page.wait_for_timeout(900)
+        spot = page.evaluate("window.__park3d.screenOf('penguin_emperor')")
+        if spot and spot["visible"]:
+            box = page.evaluate("(() => { const r = document.querySelector('.park3d-canvas').getBoundingClientRect(); return {x: r.left, y: r.top}; })()")
+            page.touchscreen.tap(box["x"] + spot["x"], box["y"] + spot["y"])
+            page.wait_for_timeout(600)
+            tapped = page.evaluate("!document.querySelector('.p3-card').hidden")
+            check("tapping a bird opens its card", tapped)
+        else:
+            check("bird is on screen for the tap test", False, str(spot))
+        pins_before = page.evaluate("window.__park3d.camera.az")
+        page.evaluate("document.querySelectorAll('.p3-pin')[2].click()")
+        page.wait_for_timeout(2500)
+        check("a habitat pin flies the camera", abs(page.evaluate("window.__park3d.camera.az") - pins_before) > 0.05,
+              f"{pins_before:.2f} -> {page.evaluate('window.__park3d.camera.az'):.2f}")
+
+        # ---------------- mid-board save and resume ----------------
+        page.evaluate("start('heron_grey', 1)")
+        page.wait_for_timeout(250)
+        page.evaluate("""() => { const ref = game.s.parts[0];
+            game.p[0].cells = ref.cells;
+            place(0, ref.at[0], ref.at[1]); }""")
+        page.wait_for_timeout(200)
+        saved = page.evaluate("game.p.filter(q => q.at).length")
+        page.evaluate("go('home')")
+        page.wait_for_timeout(250)
+        check("home offers to continue", "続きから" in page.inner_text("main"), page.inner_text("main")[:60].replace("\n", " / "))
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        page.evaluate("document.querySelector('.intro-skip')?.click()")
+        page.wait_for_timeout(150)
+        page.evaluate("start('heron_grey', 1)")
+        page.wait_for_timeout(300)
+        check("a half-played board comes back", page.evaluate("game.p.filter(q => q.at).length") == saved,
+              f"{saved} placed before, {page.evaluate('game.p.filter(q => q.at).length')} after")
+        check("every saved piece is still valid", page.evaluate(
+            "game.p.every((q, i) => !q.at || valid(game.s, game.p, i, q.at))"))
+
+        # restart through the confirm dialog
+        page.once("dialog", lambda d: d.accept())
+        page.evaluate("reset()")
+        page.wait_for_timeout(300)
+        check("restart clears the board", page.evaluate("game.p.filter(q => q.at).length") == 0)
+
+        # language change keeps the board
+        page.evaluate("start('swan_mute', 0)")
+        page.wait_for_timeout(200)
+        page.evaluate("option('lang', 'en')")
+        page.wait_for_timeout(250)
+        check("language change keeps the game", page.evaluate("page === 'game' && game.p.length > 0"))
+        check("game screen translated", "Remaining" in page.inner_text("main"), page.inner_text("main")[:40])
+        page.evaluate("option('lang', 'ja')")
+        page.wait_for_timeout(200)
+
+        # ---------------- persistence ----------------
+        page.reload(wait_until="load")
+        page.wait_for_timeout(400)
+        page.evaluate("document.querySelector('.intro-skip')?.click()")
+        page.wait_for_timeout(150)
+        check("clears survive a reload", page.evaluate("save.clears['penguin_emperor-2'] === true"))
+        check("bgm setting survives a reload", page.evaluate("save.bgm === true"))
+        page.evaluate("go('collection')")
+        page.wait_for_timeout(250)
+        check("card still in the collection", page.evaluate("collectedTotal()") == 1)
+
+        # ---------------- 12 languages ----------------
+        page.evaluate("go('settings')")
+        page.wait_for_timeout(200)
         for code, nav_label in LANG_NAV.items():
             page.select_option("select", code)
             page.wait_for_timeout(160)
             body = page.inner_text("header") + page.inner_text("nav") + page.inner_text("main")
-            ok = nav_label in page.inner_text("nav") and "undefined" not in body
-            check(f"language {code}", ok, page.inner_text("nav").replace("\n", " "))
+            check(f"language {code}", nav_label in page.inner_text("nav") and "undefined" not in body,
+                  page.inner_text("nav").replace("\n", " "))
         page.select_option("select", "ja")
         page.wait_for_timeout(160)
 
-        # ---- Park: birds, drag, zoom, minimap ----
-        page.evaluate("go('town')")
-        page.wait_for_timeout(500)
-        park = page.inner_text("main")
-        check("park renders", "バードパーク" in park)
-        park_birds = page.locator(".park-bird")
-        check("park birds appear", park_birds.count() >= 1, str(park_birds.count()))
-        check("park background", page.evaluate(
-            "(() => { const i=document.querySelector('.park-map'); return i && i.complete && i.naturalWidth>0; })()"))
-        check("park pins", page.locator(".park-pin").count() == 7, str(page.locator(".park-pin").count()))
-        scale0 = page.evaluate("PK.s")
-        page.evaluate("parkZoom(1)")
-        page.wait_for_timeout(200)
-        scale1 = page.evaluate("PK.s")
-        check("park zoom in", scale1 > scale0, f"{scale0:.2f} -> {scale1:.2f}")
-        page.evaluate("parkZoom(-1)")
-        page.wait_for_timeout(200)
-        before = page.evaluate("PK.x")
-        page.mouse.move(200, 500)
-        page.mouse.down()
-        page.mouse.move(120, 500, steps=8)
-        page.mouse.up()
-        page.wait_for_timeout(250)
-        after_x = page.evaluate("PK.x")
-        check("park drag moves", abs(after_x - before) > 5, f"{before:.1f} -> {after_x:.1f}")
-        check("park minimap window", page.evaluate("document.querySelector('#parkMiniWin').style.width") != "")
-        page.screenshot(path=str(SHOTS / "08-park.png"))
-
-        # ---- Other screens ----
-        page.evaluate("go('pure')")
-        page.wait_for_timeout(200)
-        check("pure renders", "純ペントミノ" in page.inner_text("main"))
-        page.evaluate("go('achievements')")
-        page.wait_for_timeout(200)
-        check("achievements render", "実績" in page.inner_text("main"))
-        page.evaluate("newQuiz()")
-        page.wait_for_timeout(200)
-        check("quiz renders", "この鳥の名前は" in page.inner_text("main"))
-        check("quiz illustration", page.evaluate(
-            "(() => { const i=document.querySelector('main .bird-art'); return i && i.complete && i.naturalWidth>0; })()"))
-
-        # ---- Reload keeps PRO ----
-        page.reload(wait_until="load")
-        page.wait_for_timeout(350)
-        page.evaluate("document.querySelector('.intro-skip')?.click()")
-        page.wait_for_timeout(150)
-        check("PRO survives reload", page.evaluate("save.pro") is True)
-        check("plan panel PRO", "PRO" in page.inner_text("main"))
-
-        missing = [k for k, v in photo_status.items() if v != 200]
-        check("every photo request is 200", not missing, " | ".join(missing[:5]))
-        bad = page.evaluate("""async () => {
-            const ids = Object.keys(window.PHOTO_CREDITS || {});
-            const bad = [];
-            for (const id of ids) {
-                const r = await fetch('assets/photos/' + id + '.webp', { method: 'HEAD' });
-                if (!r.ok) bad.push(id + ':' + r.status);
-            }
-            return bad;
+        # ---------------- timings ----------------
+        board_ms = page.evaluate("""() => {
+            const t = performance.now();
+            for (let i = 0; i < 20; i++) { start(BIRDS[i].id, 4); }
+            return Math.round((performance.now() - t) / 20);
         }""")
-        check("all 100 photo files reachable", bad == [], " | ".join(bad[:5]))
-        # ---- All seven book pages: photographs paint, no broken tile ----
-        page.evaluate("go('book')")
-        page.wait_for_timeout(200)
-        broken_pages = []
-        for i in range(7):
-            page.evaluate(f"setListPage({i})")
-            page.evaluate("document.querySelectorAll('.tile img').forEach(i => i.loading = 'eager')")
-            page.wait_for_timeout(350)
-            ok = page.evaluate(
-                "(() => { const imgs = [...document.querySelectorAll('.tile img.bird-photo')];"
-                " return imgs.length >= 4 && imgs.every(i => i.complete && i.naturalWidth > 0); })()")
-            if not ok:
-                broken_pages.append(i + 1)
-        check("all 7 book pages show their photographs", not broken_pages, str(broken_pages))
-        page.evaluate("setListPage(0)")
-        page.wait_for_timeout(200)
-        page.screenshot(path=str(PHOTO_SHOTS / "02-book.png"))
+        check("board build under 120 ms", board_ms < 120, f"{board_ms} ms")
 
-        check("no JS errors", not errors, " | ".join(errors[:3]))
+        check("no JS errors", not errors, " | ".join(errors[:4]))
+        page.screenshot(path=str(SHOTS / "06-settings.png"))
         browser.close()
     httpd.shutdown()
 

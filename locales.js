@@ -120,10 +120,14 @@ Rotate|旋转|旋轉|회전|Girar|Girar|Tourner|Drehen|Ruota|หมุน|Putar
 Flip H|左右翻转|左右翻轉|좌우 반전|Voltear H|Inverter H|Retourner H|Spiegeln H|Rifletti H|พลิกซ้ายขวา|Balik H
 Flip V|上下翻转|上下翻轉|상하 반전|Voltear V|Inverter V|Retourner V|Spiegeln V|Rifletti V|พลิกบนล่าง|Balik V
 Remove|取下|取下|빼기|Quitar|Remover|Retirer|Entfernen|Rimuovi|นำออก|Lepas
+Undo|撤销|復原|되돌리기|Deshacer|Desfazer|Annuler|Rückgängig|Annulla|ย้อนกลับ|Urungkan
+Swipe the piece tray sideways.|拼块栏可以左右滑动。|拼塊列可以左右滑動。|조각 목록은 옆으로 밀어 볼 수 있습니다.|Desliza la fila de piezas hacia los lados.|Deslize a fileira de peças para os lados.|Faites glisser la rangée de pièces sur le côté.|Wische die Teile-Leiste seitlich.|Scorri la fila dei pezzi di lato.|ปัดแถวชิ้นส่วนไปด้านข้างได้|Geser deretan keping ke samping.
+Drag a piece onto the board, or tap a piece and then a cell.|把拼块拖到棋盘上。也可以先点拼块，再点格子。|把拼塊拖到盤面上。也可以先點拼塊，再點格子。|조각을 끌어서 판에 놓으세요. 조각을 고른 뒤 칸을 눌러도 됩니다.|Arrastra una pieza al tablero, o toca una pieza y luego una casilla.|Arraste uma peça para o tabuleiro, ou toque na peça e na casa.|Faites glisser une pièce sur le plateau, ou touchez la pièce puis une case.|Ziehe ein Teil aufs Brett oder tippe erst das Teil und dann ein Feld an.|Trascina un pezzo sulla tavola, oppure tocca il pezzo e poi una casella.|ลากชิ้นส่วนลงบนกระดาน หรือแตะชิ้นส่วนแล้วแตะช่อง|Seret keping ke papan, atau ketuk keping lalu ketuk kotak.
 Hint|提示|提示|힌트|Pista|Dica|Indice|Hinweis|Suggerimento|คำใบ้|Petunjuk
 Restart|重新开始|重新開始|다시 시작|Reiniciar|Reiniciar|Recommencer|Neu starten|Riavvia|เริ่มใหม่|Mulai ulang
 Hints on|提示开启|提示開啟|힌트 켜기|Pistas activas|Dicas ativas|Indices activés|Hinweise an|Suggerimenti attivi|เปิดคำใบ้|Petunjuk aktif
 Cannot place here.|这里放不下。|這裡放不下。|여기에는 놓을 수 없습니다.|No cabe aquí.|Não cabe aqui.|Impossible de placer ici.|Passt hier nicht.|Non entra qui.|วางตรงนี้ไม่ได้|Tidak bisa diletakkan di sini.
+Not in this orientation. Rotate the piece to fit.|这个方向放不下。旋转拼块来贴合。|這個方向放不下。旋轉拼塊來貼合。|이 방향으로는 놓을 수 없습니다. 조각을 돌려 모양을 맞추세요.|No encaja en esta orientación. Gira la pieza.|Não encaixa nesta orientação. Gire a peça.|Ne rentre pas dans cette orientation. Faites pivoter la pièce.|Passt in dieser Ausrichtung nicht. Dreh das Teil.|Non entra in questa orientazione. Ruota il pezzo.|วางไม่ได้ในท่านี้ หมุนชิ้นส่วนให้พอดี|Tidak muat pada posisi ini. Putar potongannya.
 Today’s vehicle: |今天的交通工具：|今天的交通工具：|오늘의 탈것: |Vehículo de hoy: |Veículo de hoje: |Véhicule du jour : |Fahrzeug von heute: |Veicolo di oggi: |ยานพาหนะวันนี้: |Kendaraan hari ini: 
 Start!|出发！|出發！|출발!|¡Vamos!|Vamos!|C’est parti !|Los!|Via!|ไปเลย!|Mulai!
 Skip|跳过|跳過|건너뛰기|Saltar|Pular|Passer|Überspringen|Salta|ข้าม|Lewati

@@ -13,6 +13,9 @@ for f in (p / 'assets/fonts').glob('*.woff2'):
 s = s.replace('<script src="assets/vendor/three.min.js"></script>', '<script>' + (p / 'assets/vendor/three.min.js').read_text() + '</script>')
 for n in ('data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'park3d.js', 'app.js'):
     s = s.replace(f'<script src="{n}"></script>', '<script>' + (p / n).read_text() + '</script>')
+# the town theme is inlined as well, so the single file carries its own BGM
+for f in (p / 'assets/audio').glob('*.wav'):
+    s = s.replace(f'assets/audio/{f.name}', 'data:audio/wav;base64,' + base64.b64encode(f.read_bytes()).decode())
 start = s.index('<script>if("serviceWorker"')
 s = s[:start] + s[start:].replace('if("serviceWorker" in navigator && location.protocol.startsWith("http"))', 'if("serviceWorker" in navigator && !location.protocol.startsWith("file") && !location.href.includes("PENTO-BIRDS-v"))')
 (p / OUT).write_text(s)
