@@ -114,7 +114,7 @@ python3 tools/make-icons.py <原画.png>
 - **手動実行のみ**（`workflow_dispatch`）。`main` への push では走らないので、fail メールは飛びません。
 - `runs-on: macos-26` / 署名は既定 `manual`（既存の Apple Distribution 証明書 `9NQH4S4YRU`）/
   `upload=no` で IPA 検証、`upload=yes` で TestFlight へ。
-- ビルド番号は `run_number + 100`（`1.0.0` 固定、更新はタグで）。
+- ビルド番号は `run_number + 100`。マーケティングバージョンは `ios-testflight.yml` の `1.1.0`（1.0.0 は公開済みのため 1.1.0 で上げた）。
 - 必要な Secrets（7件）と App Store Connect 側の準備は `docs/ios-setup.md` を参照。
 
 ## バードパーク
@@ -126,7 +126,7 @@ python3 tools/make-icons.py <原画.png>
 - 鳥は `assets/cutouts/` の透過画像を3D空間に配置。タップで暮らしの吹き出しとカード
 - HARD以上をクリアした鳥だけが登場（コレクションと同じ条件）。詳細は `PARK_DESIGN.md`
 
-## 現在地（v1.0.0）
+## 現在地（v1.1.0）
 
 `STATUS.md` のとおり、**100種・515盤面・図鑑16種/ページ・3Dパーク7環境・コレクション条件**は実装済み
 （`node test.cjs` と Playwright で確認）。残りは実機（TestFlight）での確認と、App Store 用スクリーンショット・

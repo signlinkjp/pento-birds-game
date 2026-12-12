@@ -45,8 +45,8 @@ const NATIONAL_BIRDS = [
     id: "uk", code: "GB", country: { ja: "イギリス", en: "United Kingdom" },
     bird: { ja: "ヨーロッパコマドリ", en: "European robin" }, sci: "Erithacus rubecula",
     official: false,
-    since: { ja: "2015年（国民投票）", en: "2015 (public vote)" },
-    by: { ja: "国民投票", en: "a public vote" },
+    since: { ja: "2015年", en: "2015" },
+    by: { ja: "デイヴィッド・リンド氏の呼びかけによる国民投票", en: "a public vote organised by David Lindo" },
     reason: {
       ja: "イギリスには法律で定めた国鳥はありません。2015年に行われた国民投票でコマドリが1位になり、以来「国の鳥」として親しまれています。庭にやってくる人なつこい姿と、冬に鳴くオレンジ色の胸が愛されています。",
       en: "Britain has no national bird in law. In a 2015 public vote the robin came first, and it has been treated as the national bird ever since — loved for its tame ways in gardens and its orange breast singing through winter."
@@ -466,7 +466,7 @@ const NATIONAL_BIRDS = [
     bird: { ja: "オオハクチョウ", en: "Whooper swan" }, sci: "Cygnus cygnus",
     birdId: "swan_whooper", official: false,
     since: { ja: "1981年", en: "1981" },
-    by: { ja: "国民投票", en: "a public vote" },
+    by: { ja: "国民投票（鳥類保護団体の呼びかけ）", en: "a public vote organised by bird protection groups" },
     reason: {
       ja: "1981年に国の鳥に選ばれました。湖と森の国フィンランドを象徴し、春に「ホー」と鳴きながら渡ってくる姿が、長い冬の終わりを告げます。",
       en: "Chosen as Finland's national bird in 1981, it stands for a land of lakes and forests; its whooping spring arrival announces the end of the long winter."
@@ -493,8 +493,8 @@ const NATIONAL_BIRDS = [
     id: "netherlands", code: "NL", country: { ja: "オランダ", en: "Netherlands" },
     bird: { ja: "オグロシギ", en: "Black-tailed godwit" }, sci: "Limosa limosa",
     official: true,
-    since: { ja: "国民投票", en: "a public vote" },
-    by: { ja: "国民投票", en: "a public vote" },
+    since: { ja: "国民投票で選出", en: "chosen by public vote" },
+    by: { ja: "自然保護団体の呼びかけ", en: "nature conservation organisations" },
     reason: {
       ja: "国民投票で選ばれたオランダの国鳥。長い脚とまっすぐな嘴で干潟を歩き、泥の中の虫を探す渡り鳥です。干潟や牧草地を守ることのシンボルになっています。",
       en: "Chosen by a public vote, the Netherlands' national bird wades the mudflats on long legs and a straight bill, probing for worms — a symbol for protecting wetland and meadow."
