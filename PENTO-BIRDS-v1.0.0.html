@@ -263,6 +263,44 @@ body.reduce-motion .park-bird,body.reduce-motion .park-bird.doing{animation:none
 body>audio{display:none}
 .game-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:400px){.game-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ===== 国鳥クイズ（日本と世界） ===== */
+.nat-hub{display:grid;gap:10px;margin-bottom:14px}
+.nat-hub-card{display:flex;align-items:center;gap:12px;text-align:left;padding:10px;border-radius:16px;background:#fff;box-shadow:0 3px 16px #163a5010;border:1px solid #d8e6ea}
+.nat-hub-card img{width:92px;height:70px;object-fit:cover;border-radius:12px;flex:none;background:#d7e2e8}
+.nat-hub-card span{display:grid;gap:2px;min-width:0}
+.nat-hub-card strong{font-size:17px}
+.nat-hub-card small{font-size:12.5px}
+.nat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.nat-card{display:grid;gap:3px;text-align:left;padding:8px;border-radius:14px;align-content:start;background:#fff;border:1px solid #d8e6ea}
+.nat-card img.nat-art{width:100%;height:84px;object-fit:cover;border-radius:10px;background:#d7e2e8;display:block;margin-bottom:2px}
+.nat-card .nat-code{height:84px;margin-bottom:2px}
+.nat-card strong{font-size:15px;line-height:1.25}
+.nat-card small{font-size:12px;line-height:1.25}
+.nat-code{display:grid;place-items:center;align-content:center;gap:1px;border-radius:10px;background:linear-gradient(145deg,#eaf5f1,#d3e6ee);color:#2b7a80}
+.nat-code svg{width:47px;height:47px;fill:currentColor;opacity:.62}
+.nat-code b{font-size:11px;font-weight:800;letter-spacing:.16em}
+.nat-code.big{height:170px;margin:12px 0}
+.nat-code.big svg{width:76px;height:76px;opacity:.42}
+.nat-code.big b{font-size:15px}
+.nat-tag{justify-self:start;font-size:11px;padding:2px 8px;border-radius:99px;background:#eef2f4;color:#5a7280;font-weight:700}
+.nat-tag.on{background:#e2f4f0;color:#147e82}
+.nat-quiz-art{display:block;width:100%;height:180px;object-fit:contain;background:#dce5e9;border-radius:14px;margin:10px 0}
+.nat-q{font-weight:800;font-size:18px;line-height:1.5;margin:12px 0}
+.nat-opts{display:grid;gap:8px}
+.nat-opts button{text-align:left;padding:13px 14px;border-radius:13px;font-weight:700;line-height:1.35}
+.nat-opts button:disabled{opacity:1;cursor:default}
+.nat-opts button.right{background:#d8f3e4;border-color:#3fa87c;color:#14603f}
+.nat-opts button.wrong{background:#ffe4e0;border-color:#d5735f;color:#7d2a1c}
+.nat-exp{margin-top:14px;padding:14px;border-radius:14px;background:#f2f8f6}
+.nat-exp h2{margin:0 0 6px}
+.nat-exp p{font-size:14px;line-height:1.65;margin:6px 0}
+.nat-answer{margin:0 0 6px}
+.nat-meta{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:#4d6a79;margin:4px 0 10px}
+.nat-facts{margin:8px 0 14px;padding-left:22px}
+.nat-facts li{margin:5px 0;line-height:1.55;font-size:14.5px}
+.detail .nat-detail-art{display:block;width:100%;height:220px;object-fit:contain;background:#dce5e9;border-radius:14px;margin:6px 0}
+@media(max-width:390px){.nat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nat-hub-card img{width:74px;height:58px}.nat-quiz-art{height:150px}}
 </style></head><body><header><button id="back" onclick="back()">← 戻る</button><b>PENTO BIRDS</b><button id="settings" onclick="go('settings')">設定</button></header><main></main><nav class="nav"><button onclick="go('home')">ホーム</button><button onclick="go('play')">遊ぶ</button><button onclick="go('book')">図鑑</button><button onclick="go('collection')">コレクション</button><button onclick="go('town')">パーク</button></nav><script>// PENTO BIRDS — 100 birds and 515 boards.
 // Every silhouette and every puzzle illustration is original work generated from
 // tools/birds_specs.py, so the shape strings are rasterised straight from the
@@ -736,6 +774,28 @@ Clear HARD or higher to add that bird’s card to the collection and bring it in
 Completely free — all 515 boards are open.|完全免费——全部515关都可游玩。|完全免費——全部515關都可遊玩。|완전 무료 — 515개 판 전부 열려 있습니다.|Completamente gratis: las 515 fases están abiertas.|Totalmente grátis: as 515 fases estão abertas.|Entièrement gratuit : les 515 plateaux sont ouverts.|Völlig kostenlos — alle 515 Bretter sind offen.|Completamente gratis: tutti i 515 tabelloni sono aperti.|ฟรีทั้งหมด — เปิดครบทั้ง 515 กระดาน|Sepenuhnya gratis — 515 papan terbuka.
 No in-app purchases. Your progress is saved on this device.|没有应用内购买。进度保存在本机。|沒有應用程式內購買。進度保存在本機。|앱 내 구매가 없습니다. 진행 상황은 이 기기에 저장됩니다.|Sin compras dentro de la app. El progreso se guarda en este dispositivo.|Sem compras no app. O progresso fica neste dispositivo.|Aucun achat intégré. Votre progression est enregistrée sur cet appareil.|Keine In-App-Käufe. Dein Fortschritt bleibt auf diesem Gerät.|Nessun acquisto in-app. I progressi restano su questo dispositivo.|ไม่มีการซื้อในแอป ความคืบหน้าบันทึกในเครื่องนี้|Tanpa pembelian dalam aplikasi. Progres tersimpan di perangkat ini.
 No charge. The photographs are CC0, public domain, CC BY or CC BY-SA.|完全免费。照片为CC0、公有领域或CC BY／CC BY-SA。|完全免費。照片為CC0、公有領域或CC BY／CC BY-SA。|요금은 없습니다. 사진은 CC0, 퍼블릭 도메인 또는 CC BY/CC BY-SA입니다.|Sin coste. Las fotos son CC0, dominio público o CC BY/CC BY-SA.|Sem custo. As fotos são CC0, domínio público ou CC BY/CC BY-SA.|Aucun frais. Les photos sont CC0, domaine public ou CC BY/CC BY-SA.|Keine Kosten. Die Fotos sind CC0, gemeinfrei oder CC BY/CC BY-SA.|Nessun costo. Le foto sono CC0, pubblico dominio o CC BY/CC BY-SA.|ไม่มีค่าใช้จ่าย ภาพถ่ายเป็น CC0 สาธารณสมบัติ หรือ CC BY/CC BY-SA|Tanpa biaya. Fotonya CC0, domain publik, atau CC BY/CC BY-SA.
+National bird quiz|国鸟问答|國鳥問答|국조 퀴즈|Quiz de aves nacionales|Quiz das aves nacionais|Quiz des oiseaux nationaux|Nationalvogel-Quiz|Quiz sugli uccelli nazionali|ควิซนกประจำชาติ|Kuis burung nasional
+National birds of the world|世界各国的国鸟|世界各國的國鳥|세계의 국조|Aves nacionales del mundo|Aves nacionais do mundo|Les oiseaux nationaux du monde|Nationalvögel der Welt|Gli uccelli nazionali del mondo|นกประจำชาติทั่วโลก|Burung nasional dunia
+Japan’s national bird|日本的国鸟|日本的國鳥|일본의 국조|El ave nacional de Japón|A ave nacional do Japão|L’oiseau national du Japon|Japans Nationalvogel|L’uccello nazionale del Giappone|นกประจำชาติญี่ปุ่น|Burung nasional Jepang
+National bird guide|国鸟图鉴|國鳥圖鑑|국조 도감|Guía de aves nacionales|Guia das aves nacionais|Guide des oiseaux nationaux|Nationalvogel-Führer|Guida agli uccelli nazionali|แนะนำนกประจำชาติ|Panduan burung nasional
+Official|官方|官方|공식|Oficial|Oficial|Officiel|Offiziell|Ufficiale|อย่างเป็นทางการ|Resmi
+Tradition|传统与习俗|傳統與習俗|전통|Tradicional|Tradicional|Traditionnel|Traditionell|Tradizionale|ตามประเพณี|Tradisi
+Japan’s national bird is the green pheasant|日本的国鸟是绿雉|日本的國鳥是綠雉|일본의 국조는 꿩|El ave nacional de Japón es el faisán verde|A ave nacional do Japão é o faisão-verde|L’oiseau national du Japon est le faisan versicolore|Japans Nationalvogel ist der Buntfasan|L’uccello nazionale del Giappone è il fagiano verde|นกประจำชาติญี่ปุ่นคือไก่ฟ้าเขียว|Burung nasional Jepang adalah pegar hijau
+questions|题|題|문제|preguntas|perguntas|questions|Fragen|domande|ข้อ|soal
+countries|个国家|個國家|개국|países|países|pays|Länder|paesi|ประเทศ|negara
+Question|问题|問題|문제|Pregunta|Pergunta|Question|Frage|Domanda|คำถาม|Pertanyaan
+Not quite|可惜|可惜|아쉬워요|Casi|Quase|Presque|Fast|Quasi|เกือบถูก|Hampir
+Play again|再玩一次|再玩一次|다시 하기|Jugar otra vez|Jogar de novo|Rejouer|Noch einmal|Gioca ancora|เล่นอีกครั้ง|Main lagi
+Chosen|选定|選定|선정|Elegido|Escolhido|Choisi|Gewählt|Scelto|เลือกเมื่อ|Dipilih
+Chosen by|选定者|選定者|선정 기관|Elegido por|Escolhido por|Choisi par|Gewählt von|Scelto da|เลือกโดย|Dipilih oleh
+Why this bird|选它的理由|選牠的理由|선정 이유|Por qué esta ave|Por que esta ave|Pourquoi cet oiseau|Warum dieser Vogel|Perché questo uccello|เหตุผลที่เลือกนกนี้|Alasan burung ini
+Did you know|小知识|小知識|알아두기|Sabías que|Sabia que|Le saviez-vous|Gut zu wissen|Lo sapevi|รู้ไหมว่า|Tahukah kamu
+National bird quiz: 5 correct|国鸟问答答对5题|國鳥問答答對5題|국조 퀴즈 5문제 정답|5 aciertos en el quiz de aves nacionales|5 acertos no quiz das aves nacionais|5 bonnes réponses au quiz des oiseaux nationaux|5 richtige im Nationalvogel-Quiz|5 risposte giuste al quiz degli uccelli nazionali|ตอบถูก 5 ข้อในควิซนกประจำชาติ|5 benar di kuis burung nasional
+A national bird stands for its country. Meet Japan’s and the world’s national birds in quizzes and a guide.|国鸟代表一个国家。用问答和图鉴认识日本与世界的国鸟。|國鳥代表一個國家。用問答和圖鑑認識日本與世界的國鳥。|국조는 나라를 대표하는 새입니다. 퀴즈와 도감으로 일본과 세계의 국조를 만나 보세요.|Un ave nacional representa a su país. Conoce las de Japón y el mundo con quizzes y una guía.|Uma ave nacional representa seu país. Conheça as do Japão e do mundo com quizzes e um guia.|Un oiseau national représente son pays. Découvrez ceux du Japon et du monde avec des quiz et un guide.|Ein Nationalvogel steht für sein Land. Lerne Japans und die Nationalvögel der Welt in Quiz und Führer kennen.|Un uccello nazionale rappresenta il suo paese. Scopri quelli del Giappone e del mondo con quiz e guida.|นกประจำชาติเป็นตัวแทนของแต่ละประเทศ มาทำความรู้จักนกประจำชาติของญี่ปุ่นและทั่วโลกด้วยควิซและคู่มือ|Burung nasional mewakili negaranya. Kenali burung nasional Jepang dan dunia lewat kuis dan panduan.
+Bird and reason, country by country|每个国家的鸟和选它的理由|每個國家的鳥和選牠的理由|나라별 새와 선정 이유|El ave y el motivo, país por país|A ave e o motivo, país por país|L’oiseau et la raison, pays par pays|Vogel und Begründung, Land für Land|L’uccello e il motivo, paese per paese|นกและเหตุผลของแต่ละประเทศ|Burung dan alasannya, negara demi negara
+Each country’s bird and the reason behind it — official designations apart from birds loved as symbols without a law.|每个国家的国鸟和选它的理由。正式指定的鸟，与没有法律规定但作为国家象征受喜爱的鸟分开介绍。|每個國家的國鳥和選牠的理由。正式指定的鳥，與沒有法律規定但作為國家象徵受喜愛的鳥分開介紹。|나라별 국조와 선정 이유입니다. 법으로 정한 새와, 법은 없지만 나라의 상징으로 사랑받는 새를 구분했습니다.|El ave de cada país y el motivo. Se distinguen las designadas oficialmente de las queridas como símbolo sin una ley.|A ave de cada país e o motivo. As designadas oficialmente são separadas das queridas como símbolo sem lei.|L’oiseau de chaque pays et la raison. Les désignations officielles sont distinguées des oiseaux aimés comme symboles sans loi.|Der Vogel jedes Landes und die Begründung. Offizielle Bestimmungen sind von Vögeln getrennt, die ohne Gesetz als Symbol geliebt werden.|L’uccello di ogni paese e il motivo. Le designazioni ufficiali sono distinte dagli uccelli amati come simbolo senza legge.|นกของแต่ละประเทศและเหตุผลที่เลือก แยกนกที่กำหนดอย่างเป็นทางการออกจากนกที่ได้รับความรักในฐานะสัญลักษณ์โดยไม่มีกฎหมาย|Burung tiap negara dan alasannya. Penetapan resmi dipisahkan dari burung yang dicintai sebagai simbol tanpa undang-undang.
+reason by country|按国家看理由|按國家看理由|나라별 이유|motivo por país|motivo por país|raison par pays|Begründung je Land|motivo per paese|เหตุผลรายประเทศ|alasan per negara
+The Ornithological Society of Japan chose it in 1947: a bird found only in Japan, and one that appears in the Kojiki and Momotaro. Try the Japan quiz for the whole story.|日本鳥学会が1947年に選びました。日本にしかいない鳥で、古事記や桃太郎にも登場します。くわしくは「日本の国鳥」のクイズで。|日本鳥學會於1947年選定。只生活在日本的鳥，也出現在古事記和桃太郎中。詳情請看「日本的國鳥」問答。|일본조류학회가 1947년에 선정했습니다. 일본에만 사는 새로, 고사기와 모모타로에도 등장합니다. 자세한 내용은 「일본의 국조」 퀴즈에서.|La eligió la Sociedad Ornitológica de Japón en 1947: un ave que solo vive en Japón y aparece en el Kojiki y en Momotaro. Prueba el quiz «El ave nacional de Japón».|Foi escolhida pela Sociedade Ornitológica do Japão em 1947: uma ave que só vive no Japão e aparece no Kojiki e em Momotaro. Veja o quiz «A ave nacional do Japão».|Choisi par la Société ornithologique du Japon en 1947 : un oiseau qui ne vit qu’au Japon et figure dans le Kojiki et Momotaro. Voir le quiz « L’oiseau national du Japon ».|1947 von der Ornithologischen Gesellschaft Japans gewählt: ein Vogel, der nur in Japan lebt und im Kojiki und in Momotaro vorkommt. Mehr im Quiz „Japans Nationalvogel“.|Scelto dalla Società ornitologica del Giappone nel 1947: un uccello che vive solo in Giappone e compare nel Kojiki e in Momotaro. Prova il quiz «L’uccello nazionale del Giappone».|สมาคมนกแห่งญี่ปุ่นเลือกเมื่อปี 1947 เป็นนกที่มีเฉพาะในญี่ปุ่น และปรากฏในโคจิกิและโมโมทาโร่ ดูเพิ่มในควิซ «นกประจำชาติญี่ปุ่น»|Dipilih Perhimpunan Ornitologi Jepang pada 1947: burung yang hanya hidup di Jepang dan muncul dalam Kojiki serta Momotaro. Coba kuis «Burung nasional Jepang».
 `;
 
 const LOCALES = {};
@@ -816,6 +876,834 @@ if (typeof module !== 'undefined' && module.exports) {
 // Every photo is CC0 / public domain, or CC BY / CC BY-SA with the photographer credited.
 const PHOTO_CREDITS={"penguin_emperor":{"ja":"コウテイペンギン","en":"Emperor penguin","file":"assets/photos/penguin_emperor.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/417326190","scientific":"Aptenodytes forsteri"},"penguin_gentoo":{"ja":"ジェンツーペンギン","en":"Gentoo penguin","file":"assets/photos/penguin_gentoo.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/251350932","scientific":"Pygoscelis papua"},"penguin_adelie":{"ja":"アデリーペンギン","en":"Adélie penguin","file":"assets/photos/penguin_adelie.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/199466077","scientific":"Pygoscelis adeliae"},"penguin_little":{"ja":"コガタペンギン","en":"Little penguin","file":"assets/photos/penguin_little.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stephenmatthews","source":"https://www.inaturalist.org/observations/38143831","scientific":"Eudyptula minor"},"puffin_atlantic":{"ja":"ニシツノメドリ","en":"Atlantic puffin","file":"assets/photos/puffin_atlantic.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/170344687","scientific":"Fratercula arctica"},"puffin_tufted":{"ja":"エトピリカ","en":"Tufted puffin","file":"assets/photos/puffin_tufted.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @ben142","source":"https://www.inaturalist.org/observations/397666774","scientific":"Fratercula cirrhata"},"gull_blacktailed":{"ja":"ウミネコ","en":"Black-tailed gull","file":"assets/photos/gull_blacktailed.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/108505054","scientific":"Larus crassirostris"},"gull_herring":{"ja":"セグロカモメ","en":"Herring gull","file":"assets/photos/gull_herring.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @charliefarrell2","source":"https://www.inaturalist.org/observations/105049959","scientific":"Larus argentatus"},"albatross_wandering":{"ja":"ワタリアホウドリ","en":"Wandering albatross","file":"assets/photos/albatross_wandering.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/107790162","scientific":"Diomedea exulans"},"frigatebird_great":{"ja":"オオグンカンドリ","en":"Great frigatebird","file":"assets/photos/frigatebird_great.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @pobrito","source":"https://www.inaturalist.org/observations/19155990","scientific":"Fregata minor"},"booby_brown":{"ja":"カツオドリ","en":"Brown booby","file":"assets/photos/booby_brown.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @don54","source":"https://www.inaturalist.org/observations/191732145","scientific":"Sula leucogaster"},"pelican_brown":{"ja":"カッショクペリカン","en":"Brown pelican","file":"assets/photos/pelican_brown.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @glmory","source":"https://www.inaturalist.org/observations/3068202","scientific":"Pelecanus occidentalis"},"guillemot_common":{"ja":"ウミガラス","en":"Common guillemot","file":"assets/photos/guillemot_common.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/172972324","scientific":"Uria aalge"},"oystercatcher":{"ja":"ミヤコドリ","en":"Eurasian oystercatcher","file":"assets/photos/oystercatcher.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @svetlanarussia","source":"https://www.inaturalist.org/observations/173230238","scientific":"Haematopus ostralegus"},"tern_arctic":{"ja":"キョクアジサシ","en":"Arctic tern","file":"assets/photos/tern_arctic.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @anna22","source":"https://www.inaturalist.org/observations/117267785","scientific":"Sterna paradisaea"},"swan_mute":{"ja":"コブハクチョウ","en":"Mute swan","file":"assets/photos/swan_mute.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @andywilson","source":"https://www.inaturalist.org/observations/254578182","scientific":"Cygnus olor"},"swan_whooper":{"ja":"オオハクチョウ","en":"Whooper swan","file":"assets/photos/swan_whooper.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @terolinjama","source":"https://www.inaturalist.org/observations/270152939","scientific":"Cygnus cygnus"},"goose_greylag":{"ja":"ハイイロガン","en":"Greylag goose","file":"assets/photos/goose_greylag.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @dagendresen","source":"https://www.inaturalist.org/observations/25500987","scientific":"Anser anser"},"goose_canada":{"ja":"カナダガン","en":"Canada goose","file":"assets/photos/goose_canada.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @sardinemachine","source":"https://www.inaturalist.org/observations/345326263","scientific":"Branta canadensis"},"mallard":{"ja":"マガモ","en":"Mallard","file":"assets/photos/mallard.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @diegocarau","source":"https://www.inaturalist.org/observations/21203884","scientific":"Anas platyrhynchos"},"mandarin_duck":{"ja":"オシドリ","en":"Mandarin duck","file":"assets/photos/mandarin_duck.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @funvill","source":"https://www.inaturalist.org/observations/82123105","scientific":"Aix galericulata"},"grebe_crested":{"ja":"カンムリカイツブリ","en":"Great crested grebe","file":"assets/photos/grebe_crested.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @wildeep","source":"https://www.inaturalist.org/observations/287506987","scientific":"Podiceps cristatus"},"heron_grey":{"ja":"アオサギ","en":"Grey heron","file":"assets/photos/heron_grey.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @sololeon","source":"https://www.inaturalist.org/observations/289779433","scientific":"Ardea cinerea"},"egret_great":{"ja":"ダイサギ","en":"Great egret","file":"assets/photos/egret_great.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @glennberry","source":"https://www.inaturalist.org/observations/56052836","scientific":"Ardea alba"},"egret_little":{"ja":"コサギ","en":"Little egret","file":"assets/photos/egret_little.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @khopkins63","source":"https://www.inaturalist.org/observations/231868119","scientific":"Egretta garzetta"},"stork_oriental":{"ja":"コウノトリ","en":"Oriental stork","file":"assets/photos/stork_oriental.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @leaf0605","source":"https://www.inaturalist.org/observations/67251661","scientific":"Ciconia boyciana"},"stork_white":{"ja":"シュバシコウ","en":"White stork","file":"assets/photos/stork_white.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/212293007","scientific":"Ciconia ciconia"},"ibis_crested":{"ja":"トキ","en":"Japanese crested ibis","file":"assets/photos/ibis_crested.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/291423539","scientific":"Nipponia nippon"},"spoonbill_blackface":{"ja":"クロツラヘラサギ","en":"Black-faced spoonbill","file":"assets/photos/spoonbill_blackface.webp","provider":"Wikimedia Commons","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","author":"TANAKA Juuyoh (田中十洋)","source":"https://commons.wikimedia.org/wiki/File:Black-faced_Spoonbill_Platalea_minor_1.jpg","scientific":null},"crane_redcrown":{"ja":"タンチョウ","en":"Red-crowned crane","file":"assets/photos/crane_redcrown.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/108487113","scientific":"Grus japonensis"},"flamingo_greater":{"ja":"オオフラミンゴ","en":"Greater flamingo","file":"assets/photos/flamingo_greater.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @aparrot1","source":"https://www.inaturalist.org/observations/394274362","scientific":"Phoenicopterus roseus"},"ostrich":{"ja":"ダチョウ","en":"Ostrich","file":"assets/photos/ostrich.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @baldcoot","source":"https://www.inaturalist.org/observations/61012743","scientific":"Struthio camelus"},"kingfisher_common":{"ja":"カワセミ","en":"Common kingfisher","file":"assets/photos/kingfisher_common.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @wouterkoch","source":"https://www.inaturalist.org/observations/3614281","scientific":"Alcedo atthis"},"jay_eurasian":{"ja":"カケス","en":"Eurasian jay","file":"assets/photos/jay_eurasian.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @liviu_c","source":"https://www.inaturalist.org/observations/334087579","scientific":"Garrulus glandarius"},"magpie_eurasian":{"ja":"カササギ","en":"Eurasian magpie","file":"assets/photos/magpie_eurasian.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @steve_mcwilliam","source":"https://www.inaturalist.org/observations/48374941","scientific":"Pica pica"},"crow_largebilled":{"ja":"ハシブトガラス","en":"Large-billed crow","file":"assets/photos/crow_largebilled.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @ahmeddomarr","source":"https://www.inaturalist.org/observations/285626316","scientific":"Corvus macrorhynchos"},"crow_carrion":{"ja":"ハシボソガラス","en":"Carrion crow","file":"assets/photos/crow_carrion.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @yuriy_noskov","source":"https://www.inaturalist.org/observations/146111489","scientific":"Corvus corone"},"raven_common":{"ja":"ワタリガラス","en":"Common raven","file":"assets/photos/raven_common.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @glmory","source":"https://www.inaturalist.org/observations/4949560","scientific":"Corvus corax"},"starling_common":{"ja":"ホシムクドリ","en":"Common starling","file":"assets/photos/starling_common.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @jmark","source":"https://www.inaturalist.org/observations/73659256","scientific":"Sturnus vulgaris"},"woodpecker_greatspotted":{"ja":"アカゲラ","en":"Great spotted woodpecker","file":"assets/photos/woodpecker_greatspotted.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @gjbest","source":"https://www.inaturalist.org/observations/395000029","scientific":"Dendrocopos major"},"nuthatch_eurasian":{"ja":"ゴジュウカラ","en":"Eurasian nuthatch","file":"assets/photos/nuthatch_eurasian.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @gjbest","source":"https://www.inaturalist.org/observations/394997877","scientific":"Sitta europaea"},"tit_great":{"ja":"シジュウカラ","en":"Great tit","file":"assets/photos/tit_great.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @reosarevok","source":"https://www.inaturalist.org/observations/49707808","scientific":"Parus major"},"warbler_bush":{"ja":"ウグイス","en":"Japanese bush warbler","file":"assets/photos/warbler_bush.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/376102218","scientific":"Horornis diphone"},"whiteeye_japanese":{"ja":"メジロ","en":"Japanese white-eye","file":"assets/photos/whiteeye_japanese.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @wouterkoch","source":"https://www.inaturalist.org/observations/239570920","scientific":"Zosterops japonicus"},"blackbird_common":{"ja":"クロウタドリ","en":"Common blackbird","file":"assets/photos/blackbird_common.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tobiasschnberg","source":"https://www.inaturalist.org/observations/71155599","scientific":"Turdus merula"},"dipper_white":{"ja":"カワガラス","en":"White-throated dipper","file":"assets/photos/dipper_white.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @scarlet_rifles","source":"https://www.inaturalist.org/observations/148882356","scientific":"Cinclus cinclus"},"kingfisher_crested":{"ja":"ヤマセミ","en":"Crested kingfisher","file":"assets/photos/kingfisher_crested.webp","provider":"Wikimedia Commons","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","author":"Kandukuru Nagarjun from Bangalore, India","source":"https://commons.wikimedia.org/wiki/File:Crested_kingfisher_(53503112275).jpg","scientific":"Megaceryle lugubris"},"sparrow_house":{"ja":"スズメ","en":"House sparrow","file":"assets/photos/sparrow_house.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @twsummer","source":"https://www.inaturalist.org/observations/74790477","scientific":"Passer domesticus"},"swallow_barn":{"ja":"ツバメ","en":"Barn swallow","file":"assets/photos/swallow_barn.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @robw","source":"https://www.inaturalist.org/observations/206750369","scientific":"Hirundo rustica"},"martin_sand":{"ja":"ショウドウツバメ","en":"Sand martin","file":"assets/photos/martin_sand.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/79117469","scientific":"Riparia riparia"},"wagtail_white":{"ja":"ハクセキレイ","en":"White wagtail","file":"assets/photos/wagtail_white.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @jubileej","source":"https://www.inaturalist.org/observations/273408713","scientific":"Motacilla alba"},"robin_japanese":{"ja":"コマドリ","en":"Japanese robin","file":"assets/photos/robin_japanese.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @benkeen","source":"https://www.inaturalist.org/observations/146520129","scientific":"Larvivora akahige"},"bluetail_redflanked":{"ja":"ルリビタキ","en":"Red-flanked bluetail","file":"assets/photos/bluetail_redflanked.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stephenmatthews","source":"https://www.inaturalist.org/observations/19127921","scientific":"Tarsiger cyanurus"},"flycatcher_narcissus":{"ja":"キビタキ","en":"Narcissus flycatcher","file":"assets/photos/flycatcher_narcissus.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/399235345","scientific":"Ficedula narcissina"},"flycatcher_bluewhite":{"ja":"オオルリ","en":"Blue-and-white flycatcher","file":"assets/photos/flycatcher_bluewhite.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/217213602","scientific":"Cyanoptila cyanomelana"},"greenfinch_oriental":{"ja":"カワラヒワ","en":"Oriental greenfinch","file":"assets/photos/greenfinch_oriental.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @observe-syz","source":"https://www.inaturalist.org/observations/298679330","scientific":"Chloris sinica"},"goldfinch_european":{"ja":"ゴシキヒワ","en":"European goldfinch","file":"assets/photos/goldfinch_european.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @bug_brain","source":"https://www.inaturalist.org/observations/137053885","scientific":"Carduelis carduelis"},"brambling":{"ja":"アトリ","en":"Brambling","file":"assets/photos/brambling.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @andrew_agafonoff","source":"https://www.inaturalist.org/observations/412210561","scientific":"Fringilla montifringilla"},"skylark_eurasian":{"ja":"ヒバリ","en":"Eurasian skylark","file":"assets/photos/skylark_eurasian.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/122637524","scientific":"Alauda arvensis"},"quail_japanese":{"ja":"ウズラ","en":"Japanese quail","file":"assets/photos/quail_japanese.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @loarie","source":"https://www.inaturalist.org/observations/144930392","scientific":"Coturnix japonica"},"pheasant_green":{"ja":"キジ","en":"Green pheasant","file":"assets/photos/pheasant_green.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @renshuchu","source":"https://www.inaturalist.org/observations/226382917","scientific":"Phasianus versicolor"},"turkey_wild":{"ja":"シチメンチョウ","en":"Wild turkey","file":"assets/photos/turkey_wild.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @aparrot1","source":"https://www.inaturalist.org/observations/189419166","scientific":"Meleagris gallopavo"},"eagle_bald":{"ja":"ハクトウワシ","en":"Bald eagle","file":"assets/photos/eagle_bald.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @rawcomposition","source":"https://www.inaturalist.org/observations/242913275","scientific":"Haliaeetus leucocephalus"},"eagle_golden":{"ja":"イヌワシ","en":"Golden eagle","file":"assets/photos/eagle_golden.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @bradenjudson","source":"https://www.inaturalist.org/observations/119615929","scientific":"Aquila chrysaetos"},"goshawk_northern":{"ja":"オオタカ","en":"Northern goshawk","file":"assets/photos/goshawk_northern.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/332277126","scientific":"Astur gentilis"},"falcon_peregrine":{"ja":"ハヤブサ","en":"Peregrine falcon","file":"assets/photos/falcon_peregrine.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @andywilson","source":"https://www.inaturalist.org/observations/262643537","scientific":"Falco peregrinus"},"kestrel_common":{"ja":"チョウゲンボウ","en":"Common kestrel","file":"assets/photos/kestrel_common.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @bidu","source":"https://www.inaturalist.org/observations/148613413","scientific":"Falco tinnunculus"},"kite_black":{"ja":"トビ","en":"Black kite","file":"assets/photos/kite_black.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @murielle3","source":"https://www.inaturalist.org/observations/221814975","scientific":"Milvus migrans"},"osprey":{"ja":"ミサゴ","en":"Osprey","file":"assets/photos/osprey.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @lyneisfilm","source":"https://www.inaturalist.org/observations/253487612","scientific":"Pandion haliaetus"},"vulture_griffon":{"ja":"シロエリハゲワシ","en":"Griffon vulture","file":"assets/photos/vulture_griffon.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @dominiquebayne","source":"https://www.inaturalist.org/observations/305847615","scientific":"Gyps fulvus"},"condor_andean":{"ja":"コンドル","en":"Andean condor","file":"assets/photos/condor_andean.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @stevestevens","source":"https://www.inaturalist.org/observations/254252458","scientific":"Vultur gryphus"},"secretarybird":{"ja":"ヘビクイワシ","en":"Secretarybird","file":"assets/photos/secretarybird.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @jeanpaulboerekamps","source":"https://www.inaturalist.org/observations/68263290","scientific":"Sagittarius serpentarius"},"ptarmigan_rock":{"ja":"ライチョウ","en":"Rock ptarmigan","file":"assets/photos/ptarmigan_rock.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/176076375","scientific":"Lagopus muta"},"accentor_alpine":{"ja":"イワヒバリ","en":"Alpine accentor","file":"assets/photos/accentor_alpine.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @pcaseirito","source":"https://www.inaturalist.org/observations/328794363","scientific":"Prunella collaris"},"macaw_scarlet":{"ja":"コンゴウインコ","en":"Scarlet macaw","file":"assets/photos/macaw_scarlet.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @ninawenoli","source":"https://www.inaturalist.org/observations/326791432","scientific":"Ara macao"},"macaw_blueyellow":{"ja":"ルリコンゴウインコ","en":"Blue-and-yellow macaw","file":"assets/photos/macaw_blueyellow.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @jose_balderrama","source":"https://www.inaturalist.org/observations/333209184","scientific":"Ara ararauna"},"parrot_grey":{"ja":"ヨウム","en":"African grey parrot","file":"assets/photos/parrot_grey.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @karimattouche","source":"https://www.inaturalist.org/observations/257707697","scientific":"Psittacus erithacus"},"cockatiel":{"ja":"オカメインコ","en":"Cockatiel","file":"assets/photos/cockatiel.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @vicki936","source":"https://www.inaturalist.org/observations/416171006","scientific":"Nymphicus hollandicus"},"budgerigar":{"ja":"セキセイインコ","en":"Budgerigar","file":"assets/photos/budgerigar.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @wilmotsenaratne","source":"https://www.inaturalist.org/observations/373164295","scientific":"Melopsittacus undulatus"},"cockatoo_sulphur":{"ja":"キバタン","en":"Sulphur-crested cockatoo","file":"assets/photos/cockatoo_sulphur.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @jeanpaulboerekamps","source":"https://www.inaturalist.org/observations/124212225","scientific":"Cacatua galerita"},"galah":{"ja":"モモイロインコ","en":"Galah","file":"assets/photos/galah.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @bbdown","source":"https://www.inaturalist.org/observations/159797059","scientific":"Eolophus roseicapilla"},"toucan_toco":{"ja":"オオハシ","en":"Toco toucan","file":"assets/photos/toucan_toco.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @mitidi","source":"https://www.inaturalist.org/observations/221086941","scientific":"Ramphastos toco"},"hornbill_great":{"ja":"サイチョウ","en":"Great hornbill","file":"assets/photos/hornbill_great.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @anna22","source":"https://www.inaturalist.org/observations/413506055","scientific":"Buceros bicornis"},"quetzal_resplendent":{"ja":"ケツァール","en":"Resplendent quetzal","file":"assets/photos/quetzal_resplendent.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @radrat","source":"https://www.inaturalist.org/observations/103586732","scientific":"Pharomachrus mocinno"},"birdofparadise_greater":{"ja":"オオフウチョウ","en":"Greater bird-of-paradise","file":"assets/photos/birdofparadise_greater.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @james_birdtourasia","source":"https://www.inaturalist.org/observations/413274742","scientific":"Paradisaea apoda"},"hummingbird_ruby":{"ja":"ルビーノドハチドリ","en":"Ruby-throated hummingbird","file":"assets/photos/hummingbird_ruby.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @carterdorscht","source":"https://www.inaturalist.org/observations/180695032","scientific":"Archilochus colubris"},"hummingbird_anna":{"ja":"アンナハチドリ","en":"Anna's hummingbird","file":"assets/photos/hummingbird_anna.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @radrat","source":"https://www.inaturalist.org/observations/71999354","scientific":"Calypte anna"},"hummingbird_swordbill":{"ja":"ケンバシハチドリ","en":"Sword-billed hummingbird","file":"assets/photos/hummingbird_swordbill.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @aparrot1","source":"https://www.inaturalist.org/observations/237512097","scientific":"Ensifera ensifera"},"beeeater_european":{"ja":"ヨーロッパハチクイ","en":"European bee-eater","file":"assets/photos/beeeater_european.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @gianluigi1951","source":"https://www.inaturalist.org/observations/77619750","scientific":"Merops apiaster"},"peacock_indian":{"ja":"インドクジャク","en":"Indian peafowl","file":"assets/photos/peacock_indian.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @beesbirdsbugs","source":"https://www.inaturalist.org/observations/51322771","scientific":"Pavo cristatus"},"owl_eagle":{"ja":"ワシミミズク","en":"Eurasian eagle-owl","file":"assets/photos/owl_eagle.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @steve_mcwilliam","source":"https://www.inaturalist.org/observations/86625437","scientific":"Bubo bubo"},"owl_barn":{"ja":"メンフクロウ","en":"Barn owl","file":"assets/photos/owl_barn.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @tcager","source":"https://www.inaturalist.org/observations/204358716","scientific":"Tyto alba"},"owl_fish":{"ja":"シマフクロウ","en":"Blakiston's fish owl","file":"assets/photos/owl_fish.webp","provider":"Wikimedia Commons","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/Commons:Public_domain","author":"Tokumi","source":"https://commons.wikimedia.org/wiki/File:Bubo_blakistoni.jpg","scientific":"Ketupa blakistoni"},"owl_hawkowl":{"ja":"アオバズク","en":"Brown hawk-owl","file":"assets/photos/owl_hawkowl.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @sturuss","source":"https://www.inaturalist.org/observations/253494356","scientific":"Ninox scutulata"},"owl_snowy":{"ja":"シロフクロウ","en":"Snowy owl","file":"assets/photos/owl_snowy.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @k-simpkins","source":"https://www.inaturalist.org/observations/343406485","scientific":"Bubo scandiacus"},"owl_burrowing":{"ja":"アナホリフクロウ","en":"Burrowing owl","file":"assets/photos/owl_burrowing.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @chrismcv","source":"https://www.inaturalist.org/observations/121948010","scientific":"Athene cunicularia"},"nightjar_japanese":{"ja":"ヨタカ","en":"Japanese nightjar","file":"assets/photos/nightjar_japanese.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @james_birdtourasia","source":"https://www.inaturalist.org/observations/196263156","scientific":"Caprimulgus jotaka"},"frogmouth_tawny":{"ja":"ガマグチヨタカ","en":"Tawny frogmouth","file":"assets/photos/frogmouth_tawny.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @bbdown","source":"https://www.inaturalist.org/observations/195877334","scientific":"Podargus strigoides"},"kiwi_northisland":{"ja":"キーウィ","en":"Kiwi","file":"assets/photos/kiwi_northisland.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @carey_knox_southern_scales","source":"https://www.inaturalist.org/observations/258806913","scientific":"Apteryx mantelli"},"kakapo":{"ja":"フクロウオウム","en":"Kakapo","file":"assets/photos/kakapo.webp","provider":"iNaturalist","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","author":"iNaturalist: @mark_fraser","source":"https://www.inaturalist.org/observations/218304049","scientific":"Strigops habroptilus"}};
 window.PHOTO_CREDITS=PHOTO_CREDITS;
+</script><script>/* PENTO BIRDS — 国鳥（ナショナルバード）
+ *
+ * 日本の国鳥はキジ。1947年（昭和22年）3月22日、日本鳥学会の第81回例会で
+ * 選ばれた（法律で定めたものではない）。世界の国鳥は、公式に定められた鳥と、
+ * 法律上の定めはないが国の象徴として親しまれている鳥の両方を載せ、
+ * official で区別する（出典：各国政府・日本鳥学会・Wikipedia「List of national birds」）。
+ *
+ * 鳥の名前と解説は既存の図鑑と同じく日本語と英語。UI の見出しは locales.js の
+ * 12言語を使う。birdId はこのアプリの図鑑に同じ種が収録されている場合だけ入れる。
+ * 国名は ja / en のみ（図鑑の鳥名と同じ扱い）。
+ */
+const NATIONAL_BIRDS = [
+  {
+    id: "japan", code: "JP", country: { ja: "日本", en: "Japan" },
+    bird: { ja: "キジ", en: "Green pheasant" }, sci: "Phasianus versicolor",
+    birdId: "pheasant_green", official: true,
+    since: { ja: "1947年3月22日", en: "22 March 1947" },
+    by: { ja: "日本鳥学会（第81回例会）", en: "Ornithological Society of Japan (81st regular meeting)" },
+    reason: {
+      ja: "1947年、日本鳥学会が集まって話し合い、多数決でキジを国鳥に選びました。日本固有の鳥で一年中人里近くにすむこと、オスの緑と赤の羽色が美しく飛び立つ姿が力強いこと、メスが巣のまわりが焼けても卵やヒナを守る強い母性愛をもつこと、古事記・日本書紀・万葉集や桃太郎など昔から文学や芸術に登場することが理由です。",
+      en: "In 1947 the Ornithological Society of Japan discussed the choice and voted for the green pheasant. It is a resident bird found only in Japan and lives close to villages all year; the male's green and red plumage is striking and his take-off powerful; the female guards her eggs and chicks even when the field around the nest burns; and the bird appears in the Kojiki, the Nihon Shoki, the Manyoshu and the folktale Momotaro."
+    },
+    facts: [
+      { ja: "国鳥は法律で決まったものではなく、鳥の専門家である日本鳥学会の選定。", en: "No law names it: the country's ornithologists chose it." },
+      { ja: "メスの母性愛は「焼け野の雉子、夜の鶴」ということわざに残る。", en: "The female's devotion survives in the proverb 'a pheasant in a burnt field, a crane at night'." },
+      { ja: "古くは「きぎす」と呼ばれ、桃太郎の家来としても知られる。", en: "Old Japanese called it kigisu; it is also Momotaro's companion." }
+    ]
+  },
+  {
+    id: "usa", code: "US", country: { ja: "アメリカ", en: "United States" },
+    bird: { ja: "ハクトウワシ", en: "Bald eagle" }, sci: "Haliaeetus leucocephalus",
+    birdId: "eagle_bald", official: true,
+    since: { ja: "1782年6月20日", en: "20 June 1782" },
+    by: { ja: "大陸会議（国の紋章グレートシール）", en: "the Continental Congress (Great Seal)" },
+    reason: {
+      ja: "1782年、独立したばかりのアメリカが国の紋章（グレートシール）に選びました。強さ・自由・長寿の象徴で、6年かけて獲物をとる力強い姿が新しい国にふさわしいとされました。",
+      en: "In 1782 the young United States put the bald eagle on its Great Seal. A symbol of strength, freedom and long life, the eagle was thought to suit a new nation."
+    },
+    facts: [
+      { ja: "ベンジャミン・フランクリンが七面鳥を褒めた手紙は実在するが、公式に提案した記録はない。", en: "Benjamin Franklin did write praising the turkey, but never formally proposed it." },
+      { ja: "1970年代には絶滅が心配されたが、保護で数を回復した。", en: "It came close to extinction in the 1970s and recovered under protection." }
+    ]
+  },
+  {
+    id: "uk", code: "GB", country: { ja: "イギリス", en: "United Kingdom" },
+    bird: { ja: "ヨーロッパコマドリ", en: "European robin" }, sci: "Erithacus rubecula",
+    official: false,
+    since: { ja: "2015年（国民投票）", en: "2015 (public vote)" },
+    by: { ja: "国民投票", en: "a public vote" },
+    reason: {
+      ja: "イギリスには法律で定めた国鳥はありません。2015年に行われた国民投票でコマドリが1位になり、以来「国の鳥」として親しまれています。庭にやってくる人なつこい姿と、冬に鳴くオレンジ色の胸が愛されています。",
+      en: "Britain has no national bird in law. In a 2015 public vote the robin came first, and it has been treated as the national bird ever since — loved for its tame ways in gardens and its orange breast singing through winter."
+    },
+    facts: [
+      { ja: "クリスマスカードに描かれる鳥としてもなじみ深い。", en: "It is the bird of countless Christmas cards." }
+    ]
+  },
+  {
+    id: "france", code: "FR", country: { ja: "フランス", en: "France" },
+    bird: { ja: "ガリアの雄鶏（ニワトリ）", en: "Gallic rooster" }, sci: "Gallus gallus domesticus",
+    official: false,
+    since: { ja: "中世から", en: "since the Middle Ages" },
+    by: { ja: "紋章・慣習", en: "heraldry and tradition" },
+    reason: {
+      ja: "フランスを表す「ガリアの雄鶏」。ラテン語の gallus が「雄鶏」と「ガリア人」の両方を意味したことから、中世に国の象徴として広まりました。法律で定めた国鳥ではありませんが、硬貨やスポーツのユニフォームにも描かれます。",
+      en: "The Gallic rooster stands for France. Latin gallus means both 'rooster' and 'Gaul', so the bird became a national emblem in the Middle Ages. It is not a national bird in law, yet it appears on coins and sports shirts."
+    },
+    facts: [
+      { ja: "「雄鶏」はフランス語で coq、コック（料理人）とは別の語。", en: "In French the bird is coq — not the same word as cook." }
+    ]
+  },
+  {
+    id: "germany", code: "DE", country: { ja: "ドイツ", en: "Germany" },
+    bird: { ja: "イヌワシ", en: "Golden eagle" }, sci: "Aquila chrysaetos",
+    birdId: "eagle_golden", official: false,
+    since: { ja: "中世から", en: "since the Middle Ages" },
+    by: { ja: "連邦の紋章（ブンデスアードラー）", en: "the federal coat of arms (Bundesadler)" },
+    reason: {
+      ja: "ドイツの国章に描かれる鷲（ブンデスアードラー）のモデルとされるのがイヌワシです。中世の帝国以来の紋章で、力と監視の象徴。法律で「国鳥」を定めた条文はありません。",
+      en: "The eagle of Germany's coat of arms, the Bundesadler, is modelled on the golden eagle — an emblem since the medieval empire, standing for strength and watchfulness. No law names a national bird."
+    },
+    facts: [
+      { ja: "ドイツの1ユーロ硬貨にも鷲が描かれている。", en: "The German one-euro coin carries the eagle too." }
+    ]
+  },
+  {
+    id: "india", code: "IN", country: { ja: "インド", en: "India" },
+    bird: { ja: "インドクジャク", en: "Indian peafowl" }, sci: "Pavo cristatus",
+    birdId: "peacock_indian", official: true,
+    since: { ja: "1963年", en: "1963" },
+    by: { ja: "インド政府", en: "the Government of India" },
+    reason: {
+      ja: "1963年に国鳥に制定されました。インド固有の鳥で、優雅さ・喜び・雨季の訪れを象徴します。ヒンドゥー教の神話にも深く結びつき、寺院や絵画に古くから描かれてきました。",
+      en: "Declared the national bird in 1963, the peafowl is native to India and stands for grace, joy and the coming of the monsoon. It is woven into Hindu myth and has been painted in temples for centuries."
+    },
+    facts: [
+      { ja: "オスの飾り羽は150枚ほどで、年に一度生えかわる。", en: "A male's train has about 150 feathers and regrows each year." }
+    ]
+  },
+  {
+    id: "china", code: "CN", country: { ja: "中国", en: "China" },
+    bird: { ja: "タンチョウ", en: "Red-crowned crane" }, sci: "Grus japonensis",
+    birdId: "crane_redcrown", official: false,
+    since: { ja: "2007年に提案", en: "proposed in 2007" },
+    by: { ja: "国家林業局（国務院の承認待ち）", en: "the State Forestry Administration (awaiting State Council approval)" },
+    reason: {
+      ja: "2007年に国鳥として提案されましたが、まだ正式には決まっていません。長寿と吉祥の象徴として、絵画や刺繍、磁器に古くから描かれ、中国の美しい鳥の代表とされてきました。",
+      en: "Proposed as the national bird in 2007, it has not been formally adopted. As a symbol of long life and good fortune it has been painted, embroidered and glazed on porcelain for centuries."
+    },
+    facts: [
+      { ja: "日本ではタンチョウ、中国では丹頂鶴（ダンディンハー）と呼ばれる。", en: "It is tancho in Japan and danding he in China." }
+    ]
+  },
+  {
+    id: "southkorea", code: "KR", country: { ja: "韓国", en: "South Korea" },
+    bird: { ja: "カササギ", en: "Korean magpie" }, sci: "Pica serica",
+    birdId: "magpie_eurasian", official: false,
+    since: { ja: "古くから", en: "long tradition" },
+    by: { ja: "慣習（法律上の定めなし）", en: "tradition (no law)" },
+    reason: {
+      ja: "法律で定めた国鳥ではありませんが、古くから吉報を運ぶ鳥として親しまれ、韓国の「国鳥」として広く紹介されています。正月や節句の絵にも登場し、北朝鮮も同じカササギを国鳥としています。",
+      en: "There is no law, but the magpie has long been loved as a bringer of good news and is widely called Korea's national bird. It appears in New Year paintings, and North Korea names the same bird."
+    },
+    facts: [
+      { ja: "日本では九州（佐賀など）にもすむ、白と黒のカラス科の鳥。", en: "A black-and-white crow relative that also lives in Kyushu, Japan." }
+    ]
+  },
+  {
+    id: "philippines", code: "PH", country: { ja: "フィリピン", en: "Philippines" },
+    bird: { ja: "フィリピンワシ", en: "Philippine eagle" }, sci: "Pithecophaga jefferyi",
+    official: true,
+    since: { ja: "1995年", en: "1995" },
+    by: { ja: "フィリピン政府", en: "the Philippine government" },
+    reason: {
+      ja: "1995年に国鳥に制定されました。世界最大級のワシで、フィリピンの森だけにすむ固有種です。サルや小動物を捕らえることから「猿食いワシ」とも呼ばれ、絶滅が心配されています。",
+      en: "Declared the national bird in 1995, it is one of the largest eagles and lives only in Philippine forests. A hunter of monkeys and small animals, it is also called the monkey-eating eagle and is endangered."
+    },
+    facts: [
+      { ja: "翼を広げると2mを超え、森の一番高い木に巣を作る。", en: "Its wingspan tops 2 m and it nests in the tallest trees." }
+    ]
+  },
+  {
+    id: "indonesia", code: "ID", country: { ja: "インドネシア", en: "Indonesia" },
+    bird: { ja: "ジャワクマタカ", en: "Javan hawk-eagle" }, sci: "Nisaetus bartelsi",
+    official: true,
+    since: { ja: "1993年", en: "1993" },
+    by: { ja: "インドネシア政府", en: "the Indonesian government" },
+    reason: {
+      ja: "1993年に国鳥に制定されました。ジャワ島の森にすむ固有種で、神話の鳥ガルーダのモデルの一つとされます。頭の後ろの長い冠羽が特徴です。",
+      en: "Named the national bird in 1993, it is endemic to the forests of Java and is one of the models for the mythical Garuda. Its long crest feathers are unmistakable."
+    },
+    facts: [
+      { ja: "インドネシアの国章にはガルーダが描かれている。", en: "Indonesia's coat of arms shows the Garuda." }
+    ]
+  },
+  {
+    id: "thailand", code: "TH", country: { ja: "タイ", en: "Thailand" },
+    bird: { ja: "ハナコシアカキジ", en: "Siamese fireback" }, sci: "Lophura diardi",
+    official: true,
+    since: { ja: "1985年", en: "1985" },
+    by: { ja: "タイ政府", en: "the Thai government" },
+    reason: {
+      ja: "1985年に国鳥に制定されました。タイの森にすむ固有のキジで、オスの赤い顔と銀色に輝く背中が特徴。東南アジアの照葉樹林を代表する鳥です。",
+      en: "Declared the national bird in 1985, this pheasant is native to Thailand. The male's red face and shining silver back make it a striking representative of Southeast Asian forests."
+    },
+    facts: [
+      { ja: "英名の fireback は、背中が炎のように光って見えることから。", en: "Its English name 'fireback' comes from the glowing back." }
+    ]
+  },
+  {
+    id: "malaysia", code: "MY", country: { ja: "マレーシア", en: "Malaysia" },
+    bird: { ja: "サイチョウ", en: "Rhinoceros hornbill" }, sci: "Buceros rhinoceros",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "マレーシア政府", en: "the Malaysian government" },
+    reason: {
+      ja: "マレーシアの国鳥で、サラワク州では州の象徴でもあります。大きな嘴の上の角（カスク）が特徴で、先住民の信仰や祭りに深く結びついてきました。",
+      en: "Malaysia's national bird and the emblem of Sarawak, it is recognised by the casque on its great bill and is deeply tied to indigenous belief and festivals."
+    },
+    facts: [
+      { ja: "木の穴にこもるメスに、オスが隙間から餌を運ぶ。", en: "The male feeds the female through a slit while she stays in a tree hole." }
+    ]
+  },
+  {
+    id: "nepal", code: "NP", country: { ja: "ネパール", en: "Nepal" },
+    bird: { ja: "ニジキジ", en: "Himalayan monal" }, sci: "Lophophorus impejanus",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ネパール政府", en: "the Nepali government" },
+    reason: {
+      ja: "ネパールの国鳥で、現地語では「ダンフェ」と呼ばれます。ヒマラヤの高山帯にすみ、オスは青・緑・銅色に輝く羽と、頭の長い冠羽をもちます。",
+      en: "Nepal's national bird, called danphe, lives in the high Himalaya. The male shines in blue, green and copper with a long crest."
+    },
+    facts: [
+      { ja: "ネパールの紙幣や切手にも描かれている。", en: "It appears on Nepali banknotes and stamps." }
+    ]
+  },
+  {
+    id: "bhutan", code: "BT", country: { ja: "ブータン", en: "Bhutan" },
+    bird: { ja: "ワタリガラス", en: "Common raven" }, sci: "Corvus corax",
+    birdId: "raven_common", official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ブータン政府", en: "the Bhutanese government" },
+    reason: {
+      ja: "ブータンの国鳥で、守護神マハーカーラが姿を変えた鳥と信じられています。王の冠にはカラスの頭が飾られ、国の守りを象徴しています。",
+      en: "Bhutan's national bird is believed to be the protector deity Mahakala in bird form. The royal crown carries a raven's head as a sign of protection."
+    },
+    facts: [
+      { ja: "黒くて大きなカラスで、飛ぶ技が巧み。", en: "A big black raven and a master of flight." }
+    ]
+  },
+  {
+    id: "srilanka", code: "LK", country: { ja: "スリランカ", en: "Sri Lanka" },
+    bird: { ja: "セイロンヤケイ", en: "Sri Lanka junglefowl" }, sci: "Gallus lafayettii",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "スリランカ政府", en: "the Sri Lankan government" },
+    reason: {
+      ja: "スリランカだけにすむヤケイで、国鳥です。ニワトリの祖先にあたる仲間で、オスの赤い肉垂と黄金色の首が目立ちます。切手や紙幣にも描かれています。",
+      en: "A junglefowl found only in Sri Lanka and the national bird. A relative of the domestic chicken, the male shows red wattles and a golden neck, and appears on stamps and notes."
+    },
+    facts: [
+      { ja: "セイロンはスリランカの旧称。", en: "Ceylon is the country's former name." }
+    ]
+  },
+  {
+    id: "bangladesh", code: "BD", country: { ja: "バングラデシュ", en: "Bangladesh" },
+    bird: { ja: "シキチョウ", en: "Oriental magpie-robin" }, sci: "Copsychus saularis",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "バングラデシュ政府", en: "the Bangladeshi government" },
+    reason: {
+      ja: "「ドエル」の名で親しまれる国鳥。国歌の一節にも歌われ、美しい声でさえずることから「歌う鳥」として愛されています。人里近くの庭や畑でよく見られます。",
+      en: "Known as the doyel, it is the national bird and is named in the national anthem. Loved as a singer, it lives in gardens and fields close to people."
+    },
+    facts: [
+      { ja: "2018年にバングラデシュの切手の図案にもなった。", en: "It has appeared on Bangladeshi stamps." }
+    ]
+  },
+  {
+    id: "pakistan", code: "PK", country: { ja: "パキスタン", en: "Pakistan" },
+    bird: { ja: "イワシャコ", en: "Chukar partridge" }, sci: "Alectoris chukar",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "パキスタン政府", en: "the Pakistani government" },
+    reason: {
+      ja: "パキスタンの国鳥。岩の多い乾いた山地にすむウズラの仲間で、つがいの愛情が深いこと、警戒心が強いことがたたえられています。",
+      en: "Pakistan's national bird is a partridge of dry rocky hills, praised for its devotion to its mate and its wariness."
+    },
+    facts: [
+      { ja: "「チャコール」という鳴き声が名前の由来。", en: "Its name comes from its chuckar call." }
+    ]
+  },
+  {
+    id: "mongolia", code: "MN", country: { ja: "モンゴル", en: "Mongolia" },
+    bird: { ja: "セーカーハヤブサ", en: "Saker falcon" }, sci: "Falco cherrug",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "モンゴル政府", en: "the Mongolian government" },
+    reason: {
+      ja: "モンゴルの国鳥。草原と岩山にすむ大型のハヤブサで、何世紀も続く鷹狩りの伝統と深く結びつき、力と速さの象徴とされています。冬には獲物を求めて草原を広く移動します。",
+      en: "Mongolia's national bird is a large falcon of steppe and crag, bound up with the falconry tradition and taken as a symbol of power and speed."
+    },
+    facts: [
+      { ja: "時速200kmを超える速さで獲物に迫ることがある。", en: "It can stoop on prey at over 200 km/h." }
+    ]
+  },
+  {
+    id: "uae", code: "AE", country: { ja: "アラブ首長国連邦", en: "United Arab Emirates" },
+    bird: { ja: "セーカーハヤブサ", en: "Saker falcon" }, sci: "Falco cherrug",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "UAE 政府", en: "the UAE government" },
+    reason: {
+      ja: "砂漠の鷹狩り文化を象徴する国鳥。国章にも鷹が描かれ、世代をこえて受けつがれてきた狩りの技と、砂漠の暮らしを表しています。",
+      en: "The national bird stands for the desert falconry culture; the emblem of the UAE shows a falcon, honouring a craft and a desert life passed down through generations."
+    },
+    facts: [
+      { ja: "鷹匠の技術はユネスコの無形文化遺産にも登録されている。", en: "Falconry is on UNESCO's intangible heritage list." }
+    ]
+  },
+  {
+    id: "newzealand", code: "NZ", country: { ja: "ニュージーランド", en: "New Zealand" },
+    bird: { ja: "キーウィ", en: "North Island brown kiwi" }, sci: "Apteryx mantelli",
+    birdId: "kiwi_northisland", official: false,
+    since: { ja: "20世紀はじめから", en: "since the early 20th century" },
+    by: { ja: "国民の慣習（法律上の定めなし）", en: "national tradition (no law)" },
+    reason: {
+      ja: "法律で定めた国鳥ではありませんが、ニュージーランドの象徴であり、国民の愛称にもなっています。飛べない固有種で、夜の森で長い嘴を土にさし、ミミズや昆虫を探します。",
+      en: "No law names it, but the kiwi is New Zealand's emblem and the nickname of its people. A flightless native, it probes the night forest floor for worms and insects."
+    },
+    facts: [
+      { ja: "卵は体の大きさに比べて非常に大きく、体重の2割ほどにもなる。", en: "Its egg is huge for its size — about a fifth of the bird's weight." }
+    ]
+  },
+  {
+    id: "australia", code: "AU", country: { ja: "オーストラリア", en: "Australia" },
+    bird: { ja: "エミュー", en: "Emu" }, sci: "Dromaius novaehollandiae",
+    official: false,
+    since: { ja: "1912年（国章）", en: "1912 (coat of arms)" },
+    by: { ja: "国章（公式の国鳥の定めはなし）", en: "the coat of arms (no official national bird)" },
+    reason: {
+      ja: "オーストラリアは公式の国鳥を定めていませんが、国章にカンガルーと並んでエミューが描かれ、事実上の国の鳥とされています。前へしか進めない鳥として、国の歩みを象徴しています。",
+      en: "Australia has never adopted an official national bird, yet the emu stands beside the kangaroo on the coat of arms and is accepted as one. A bird that cannot walk backwards, it stands for the nation moving forward."
+    },
+    facts: [
+      { ja: "ダチョウに次いで世界で2番目に大きい鳥。", en: "The second-tallest bird after the ostrich." }
+    ]
+  },
+  {
+    id: "canada", code: "CA", country: { ja: "カナダ", en: "Canada" },
+    bird: { ja: "ハイイロカケス", en: "Canada jay" }, sci: "Perisoreus canadensis",
+    official: false,
+    since: { ja: "2016年", en: "2016" },
+    by: { ja: "王立カナダ地理学会（政府は非公認）", en: "Royal Canadian Geographical Society (not recognised by the government)" },
+    reason: {
+      ja: "2016年、王立カナダ地理学会が専門家の選考と国民投票で国鳥に選びました。政府は正式には認めていません。北の森に一年中すみ、人なつこく、冬にも巣作りを始めるたくましい鳥です。",
+      en: "In 2016 the Royal Canadian Geographical Society chose the Canada jay through an expert panel and a public vote; the government does not recognise it. It lives in northern forest all year, tame and hardy, nesting even in winter."
+    },
+    facts: [
+      { ja: "別名「ウィスキージャック」。", en: "Also called whisky jack." }
+    ]
+  },
+  {
+    id: "mexico", code: "MX", country: { ja: "メキシコ", en: "Mexico" },
+    bird: { ja: "イヌワシ", en: "Golden eagle" }, sci: "Aquila chrysaetos",
+    birdId: "eagle_golden", official: true,
+    since: { ja: "国章", en: "the coat of arms" },
+    by: { ja: "メキシコ政府", en: "the Mexican government" },
+    reason: {
+      ja: "国旗と国章に描かれる国鳥。アステカの伝説で、蛇をくわえたワシがサボテンにとまる土地に都を築いたとされ、その光景がいまも国の紋章になっています。",
+      en: "The national bird of the flag and coat of arms. Aztec legend says the capital was founded where an eagle holding a snake landed on a cactus — the scene still on the emblem."
+    },
+    facts: [
+      { ja: "国章のワシは蛇をくわえ、サボテンにとまっている。", en: "The eagle grips a snake on a cactus." }
+    ]
+  },
+  {
+    id: "chile", code: "CL", country: { ja: "チリ", en: "Chile" },
+    bird: { ja: "アンデスコンドル", en: "Andean condor" }, sci: "Vultur gryphus",
+    birdId: "condor_andean", official: true,
+    since: { ja: "国章", en: "the coat of arms" },
+    by: { ja: "チリ政府", en: "the Chilean government" },
+    reason: {
+      ja: "国章に描かれる国鳥。アンデス山脈にすむ世界最大級の猛禽で、翼を広げると3mを超えます。空高く輪を描いて飛ぶ姿が、国の自由の象徴とされます。",
+      en: "The national bird of the coat of arms is one of the largest birds of prey, living in the Andes with a wingspan over 3 m. Circling high, it stands for freedom."
+    },
+    facts: [
+      { ja: "ほとんど羽ばたかず、上昇気流に乗って飛ぶ。", en: "It rides thermals instead of flapping." }
+    ]
+  },
+  {
+    id: "peru", code: "PE", country: { ja: "ペルー", en: "Peru" },
+    bird: { ja: "アンデスイワドリ", en: "Andean cock-of-the-rock" }, sci: "Rupicola peruvianus",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ペルー政府", en: "the Peruvian government" },
+    reason: {
+      ja: "ペルーの国鳥。アンデスの雲霧林にすみ、オスは鮮やかな赤橙色の羽と大きな冠羽をもちます。岩の多い場所に巣を作り、求愛のダンスを見せます。",
+      en: "Peru's national bird lives in Andean cloud forest. The male is brilliant orange-red with a big crest, nests among rocks and performs a courtship dance."
+    },
+    facts: [
+      { ja: "メスは地味な褐色で、巣は岩の窪みに作る。", en: "The female is dull brown and nests in rock hollows." }
+    ]
+  },
+  {
+    id: "guatemala", code: "GT", country: { ja: "グアテマラ", en: "Guatemala" },
+    bird: { ja: "ケツァール", en: "Resplendent quetzal" }, sci: "Pharomachrus mocinno",
+    birdId: "quetzal_resplendent", official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "グアテマラ政府", en: "the Guatemalan government" },
+    reason: {
+      ja: "グアテマラの国鳥で、通貨の名前にもなっています。マヤの神話では自由の象徴とされ、飼うと死ぬと信じられていました。オスの長い尾羽は1mに達します。",
+      en: "Guatemala's national bird and the name of its currency. In Maya myth it stood for freedom and was said to die in captivity. A male's tail streamers reach a metre."
+    },
+    facts: [
+      { ja: "緑に輝く羽は、角度によって色が変わる。", en: "Its green feathers shift colour with the angle of light." }
+    ]
+  },
+  {
+    id: "panama", code: "PA", country: { ja: "パナマ", en: "Panama" },
+    bird: { ja: "オウギワシ", en: "Harpy eagle" }, sci: "Harpia harpyja",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "パナマ政府", en: "the Panamanian government" },
+    reason: {
+      ja: "パナマの国鳥。世界でもっとも強いワシの一つで、熱帯雨林の高い樹冠にすみます。顔の羽が円盤状に広がり、遠くの音を聞き分けるのに役立ちます。",
+      en: "Panama's national bird is among the strongest eagles, living in the rainforest canopy. Its facial disc helps it hear the faintest sounds."
+    },
+    facts: [
+      { ja: "爪はクマの爪ほどもあるという。", en: "Its talons are said to be as big as a bear's claws." }
+    ]
+  },
+  {
+    id: "colombia", code: "CO", country: { ja: "コロンビア", en: "Colombia" },
+    bird: { ja: "アンデスコンドル", en: "Andean condor" }, sci: "Vultur gryphus",
+    birdId: "condor_andean", official: true,
+    since: { ja: "国章", en: "the coat of arms" },
+    by: { ja: "コロンビア政府", en: "the Colombian government" },
+    reason: {
+      ja: "国章に描かれる国鳥で、南米の空を象徴します。大きな翼でアンデスの谷を滑空し、死んだ動物を食べて森と草原を清めます。翼を広げると3mを超え、世界でも長く生きる鳥の一つです。",
+      en: "Colombia's national bird of the coat of arms stands for South American skies, gliding over Andean valleys and clearing the land by feeding on carrion."
+    },
+    facts: [
+      { ja: "世界で最も長く生きる鳥の一つで、50年以上生きる。", en: "One of the longest-lived birds, often over 50 years." }
+    ]
+  },
+  {
+    id: "southafrica", code: "ZA", country: { ja: "南アフリカ", en: "South Africa" },
+    bird: { ja: "ハゴロモヅル", en: "Blue crane" }, sci: "Grus paradisea",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "南アフリカ政府", en: "the South African government" },
+    reason: {
+      ja: "南アフリカの国鳥。南アフリカだけにすむツルで、青灰色の羽と長い風切り羽が特徴です。飾り羽がかつて王や戦士の冠に使われた歴史をもち、いまは保護活動の象徴になっています。",
+      en: "South Africa's national bird is a crane found only there, blue-grey with long wing feathers once used in the headdresses of chiefs and warriors; today it stands for its own conservation."
+    },
+    facts: [
+      { ja: "ツルの中で最も小さいグループに入る。", en: "It is among the smallest cranes." }
+    ]
+  },
+  {
+    id: "nigeria", code: "NG", country: { ja: "ナイジェリア", en: "Nigeria" },
+    bird: { ja: "カンムリヅル", en: "Black crowned crane" }, sci: "Balearica pavonina",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ナイジェリア政府", en: "the Nigerian government" },
+    reason: {
+      ja: "ナイジェリアの国鳥。金色の冠羽をもつツルで、湿地や草原にすみます。国の湿地を守ることの大切さを伝えるシンボルになっています。",
+      en: "Nigeria's national bird is the golden-crowned crane of wetlands and grassland, a symbol of the need to protect them."
+    },
+    facts: [
+      { ja: "冠羽は細かい羽毛が放射状に集まったもの。", en: "Its crown is a burst of stiff golden feathers." }
+    ]
+  },
+  {
+    id: "sweden", code: "SE", country: { ja: "スウェーデン", en: "Sweden" },
+    bird: { ja: "クロウタドリ", en: "Common blackbird" }, sci: "Turdus merula",
+    birdId: "blackbird_common", official: false,
+    since: { ja: "1962年（読者投票）", en: "1962 (reader poll)" },
+    by: { ja: "新聞の読者投票", en: "a newspaper reader poll" },
+    reason: {
+      ja: "1962年に新聞の読者投票で「国の鳥」に選ばれました。法律上の指定はありません。オスの黒い体に黄色いくちばし、夕暮れに美しく鳴く声が愛されています。",
+      en: "A newspaper reader poll made it Sweden's national bird in 1962; no law names it. People love the male's black body, yellow bill and song at dusk."
+    },
+    facts: [
+      { ja: "スウェーデン語では koltrast（炭のクロウタドリ）。", en: "Swedish calls it koltrast, 'charcoal blackbird'." }
+    ]
+  },
+  {
+    id: "denmark", code: "DK", country: { ja: "デンマーク", en: "Denmark" },
+    bird: { ja: "コブハクチョウ", en: "Mute swan" }, sci: "Cygnus olor",
+    birdId: "swan_mute", official: true,
+    since: { ja: "1984年", en: "1984" },
+    by: { ja: "デンマーク政府", en: "the Danish government" },
+    reason: {
+      ja: "1984年に国鳥に制定されました。それ以前はヒバリが親しまれていました。白い大きな体と、額の黒いコブが特徴で、湖や入り江でよく見られます。",
+      en: "Named the national bird in 1984, after the skylark had long been the favourite. Its white bulk and black bill-knob are familiar on lakes and inlets."
+    },
+    facts: [
+      { ja: "アンデルセンの「みにくいアヒルの子」は白鳥の話。", en: "Andersen's ugly duckling grows into a swan." }
+    ]
+  },
+  {
+    id: "finland", code: "FI", country: { ja: "フィンランド", en: "Finland" },
+    bird: { ja: "オオハクチョウ", en: "Whooper swan" }, sci: "Cygnus cygnus",
+    birdId: "swan_whooper", official: false,
+    since: { ja: "1981年", en: "1981" },
+    by: { ja: "国民投票", en: "a public vote" },
+    reason: {
+      ja: "1981年に国の鳥に選ばれました。湖と森の国フィンランドを象徴し、春に「ホー」と鳴きながら渡ってくる姿が、長い冬の終わりを告げます。",
+      en: "Chosen as Finland's national bird in 1981, it stands for a land of lakes and forests; its whooping spring arrival announces the end of the long winter."
+    },
+    facts: [
+      { ja: "フィンランドの50マルッカ硬貨に描かれた。", en: "It appeared on the Finnish 50-markka coin." }
+    ]
+  },
+  {
+    id: "poland", code: "PL", country: { ja: "ポーランド", en: "Poland" },
+    bird: { ja: "オジロワシ", en: "White-tailed eagle" }, sci: "Haliaeetus albicilla",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ポーランド政府", en: "the Polish government" },
+    reason: {
+      ja: "ポーランドの国鳥。湿地や湖の近くにすむ大きなワシで、白い尾と大きな嘴が特徴です。もう一羽の愛される鳥シュバシコウ（コウノトリ）は「幸運を運ぶ鳥」として、今も家の屋根に巣を作ります。",
+      en: "Poland's national bird is a big eagle of wetlands and lakes with a white tail and heavy bill. The white stork, the other beloved bird, still nests on roofs as a bringer of luck."
+    },
+    facts: [
+      { ja: "ポーランドはヨーロッパでも有数のオジロワシの生息地。", en: "Poland holds one of Europe's largest white-tailed eagle populations." }
+    ]
+  },
+  {
+    id: "netherlands", code: "NL", country: { ja: "オランダ", en: "Netherlands" },
+    bird: { ja: "オグロシギ", en: "Black-tailed godwit" }, sci: "Limosa limosa",
+    official: true,
+    since: { ja: "国民投票", en: "a public vote" },
+    by: { ja: "国民投票", en: "a public vote" },
+    reason: {
+      ja: "国民投票で選ばれたオランダの国鳥。長い脚とまっすぐな嘴で干潟を歩き、泥の中の虫を探す渡り鳥です。干潟や牧草地を守ることのシンボルになっています。",
+      en: "Chosen by a public vote, the Netherlands' national bird wades the mudflats on long legs and a straight bill, probing for worms — a symbol for protecting wetland and meadow."
+    },
+    facts: [
+      { ja: "オランダ語では grutto と呼ばれる。", en: "In Dutch it is the grutto." }
+    ]
+  },
+  {
+    id: "iceland", code: "IS", country: { ja: "アイスランド", en: "Iceland" },
+    bird: { ja: "シロハヤブサ", en: "Gyrfalcon" }, sci: "Falco rusticolus",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "アイスランド政府", en: "the Icelandic government" },
+    reason: {
+      ja: "アイスランドの国鳥。北極圏にすむ世界最大のハヤブサで、白から灰色まで羽色が変わります。かつて王や貴族の鷹狩りで最も珍重された鳥です。",
+      en: "Iceland's national bird is the largest falcon, an Arctic hunter ranging from white to grey, once the most prized bird of kings' falconries."
+    },
+    facts: [
+      { ja: "アイスランドの国章にも鷹が描かれている。", en: "A falcon also appears on Iceland's coat of arms." }
+    ]
+  },
+  {
+    id: "israel", code: "IL", country: { ja: "イスラエル", en: "Israel" },
+    bird: { ja: "ヤツガシラ", en: "Eurasian hoopoe" }, sci: "Upupa epops",
+    official: true,
+    since: { ja: "2008年", en: "2008" },
+    by: { ja: "建国60年記念の国民投票", en: "a public vote for the 60th anniversary" },
+    reason: {
+      ja: "2008年、建国60年を記念した国民投票で国鳥に選ばれました。頭の扇のような冠羽と、しま模様の羽が特徴。地面の虫を長いくちばしで探します。",
+      en: "Chosen in a 2008 public vote marking the 60th anniversary of the state, the hoopoe is recognised by its fan-like crest and barred wings, probing the ground for insects."
+    },
+    facts: [
+      { ja: "ひなの巣を清潔に保つため、特別な分泌物を使う。", en: "Chicks use a special secretion to keep the nest clean." }
+    ]
+  },
+  {
+    id: "egypt", code: "EG", country: { ja: "エジプト", en: "Egypt" },
+    bird: { ja: "ソウゲンワシ", en: "Steppe eagle" }, sci: "Aquila nipalensis",
+    official: true,
+    since: { ja: "国章", en: "the coat of arms" },
+    by: { ja: "エジプト政府", en: "the Egyptian government" },
+    reason: {
+      ja: "エジプトの国章「サラディンの鷲」のモデルとされる国鳥。草原や砂漠の上を渡りながら、バッタや小動物を捕らえます。サラディンの鷲は、アラブ諸国の紋章にも広く使われています。",
+      en: "Egypt's national bird is taken as the model for the Eagle of Saladin on its emblem. It migrates over steppe and desert hunting grasshoppers and small animals."
+    },
+    facts: [
+      { ja: "サラディンの鷲はアラブ諸国の紋章にも使われている。", en: "The Eagle of Saladin appears in several Arab emblems." }
+    ]
+  },
+  {
+    id: "estonia", code: "EE", country: { ja: "エストニア", en: "Estonia" },
+    bird: { ja: "ツバメ", en: "Barn swallow" }, sci: "Hirundo rustica",
+    birdId: "swallow_barn", official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "エストニア政府", en: "the Estonian government" },
+    reason: {
+      ja: "エストニアの国鳥。夏の訪れを告げる渡り鳥で、短いエストニアの夏を象徴します。人家の軒先に泥の巣を作り、空を低く飛んで虫を捕まえます。",
+      en: "Estonia's national bird announces summer in a country with a short one. It builds a mud nest under eaves and skims low for insects."
+    },
+    facts: [
+      { ja: "エストニアの民話では、ツバメを傷つけると家が焼けると言われる。", en: "Estonian folklore says harming a swallow burns the house." }
+    ]
+  },
+  {
+    id: "latvia", code: "LV", country: { ja: "ラトビア", en: "Latvia" },
+    bird: { ja: "ハクセキレイ", en: "White wagtail" }, sci: "Motacilla alba",
+    birdId: "wagtail_white", official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ラトビア政府", en: "the Latvian government" },
+    reason: {
+      ja: "ラトビアの国鳥。白黒の細い体で尾を上下に振りながら歩く姿が親しまれ、民謡にも多く歌われます。畑や水辺、町の道ばたでも見られます。",
+      en: "Latvia's national bird is loved for its slim black-and-white body and wagging tail, and is sung of in many folk songs. It walks fields, shores and town pavements."
+    },
+    facts: [
+      { ja: "ラトビア語名は cielava。", en: "Its Latvian name is cielava." }
+    ]
+  },
+  {
+    id: "lithuania", code: "LT", country: { ja: "リトアニア", en: "Lithuania" },
+    bird: { ja: "シュバシコウ", en: "White stork" }, sci: "Ciconia ciconia",
+    birdId: "stork_white", official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "リトアニア政府", en: "the Lithuanian government" },
+    reason: {
+      ja: "リトアニアの国鳥。家の屋根や電柱に大きな巣を作るコウノトリは、幸運と家族の和の象徴です。春に戻ってくる姿が、村の春の訪れを告げます。",
+      en: "Lithuania's national bird builds great nests on roofs and poles as a sign of luck and family peace; its spring return announces the season in every village."
+    },
+    facts: [
+      { ja: "リトアニアはコウノトリの密度がヨーロッパで最も高い国の一つ。", en: "Lithuania has one of Europe's densest stork populations." }
+    ]
+  },
+  {
+    id: "belgium", code: "BE", country: { ja: "ベルギー", en: "Belgium" },
+    bird: { ja: "チョウゲンボウ", en: "Common kestrel" }, sci: "Falco tinnunculus",
+    birdId: "kestrel_common", official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ベルギー政府", en: "the Belgian government" },
+    reason: {
+      ja: "ベルギーの国鳥。小さなハヤブサの仲間で、空に静止するようにホバリングして、地面のネズミや昆虫を探します。町のビルや教会の塔にも巣を作ります。",
+      en: "Belgium's national bird is a small falcon that hovers in mid-air scanning for mice and insects, and nests on town buildings and church towers."
+    },
+    facts: [
+      { ja: "風に向かって羽ばたき、その場にとどまる。", en: "It beats into the wind to hold its place in the sky." }
+    ]
+  },
+  {
+    id: "hungary", code: "HU", country: { ja: "ハンガリー", en: "Hungary" },
+    bird: { ja: "セーカーハヤブサ", en: "Saker falcon" }, sci: "Falco cherrug",
+    official: true,
+    since: { ja: "国鳥", en: "national bird" },
+    by: { ja: "ハンガリー政府", en: "the Hungarian government" },
+    reason: {
+      ja: "ハンガリーの国鳥。「トゥルル」の愛称で親しまれ、草原の暮らしと鷹狩りの伝統を象徴します。ハンガリーの民謡や伝説にもたびたび登場します。",
+      en: "Hungary's national bird, nicknamed turul, stands for the steppe and the falconry tradition and appears in folk songs and legends."
+    },
+    facts: [
+      { ja: "伝説の鳥トゥルルは、ハンガリー民族の始祖と結びつけられる。", en: "The mythical turul is linked to the origin of the Hungarian people." }
+    ]
+  }
+];
+
+/* ===== 日本の国鳥クイズ（8問） ===== */
+const NAT_JP_QUESTIONS = [
+  {
+    q: { ja: "日本の国鳥は、次のどれでしょう？", en: "Which bird is Japan's national bird?" },
+    opts: [{ ja: "キジ", en: "Green pheasant" }, { ja: "トキ", en: "Crested ibis" }, { ja: "タンチョウ", en: "Red-crowned crane" }, { ja: "ウグイス", en: "Japanese bush warbler" }],
+    a: 0,
+    exp: {
+      ja: "答えはキジ。1947年（昭和22年）3月22日、日本鳥学会の第81回例会で選ばれました。トキやタンチョウは国の保護を受ける貴重な鳥ですが、国鳥はキジです。",
+      en: "The green pheasant. It was chosen on 22 March 1947 at the 81st regular meeting of the Ornithological Society of Japan. The crested ibis and red-crowned crane are protected rarities, but the national bird is the pheasant."
+    }
+  },
+  {
+    q: { ja: "国鳥を選んだのは、どこでしょう？", en: "Who chose Japan's national bird?" },
+    opts: [{ ja: "日本鳥学会", en: "the Ornithological Society of Japan" }, { ja: "国会", en: "the National Diet" }, { ja: "環境省", en: "the Ministry of the Environment" }, { ja: "宮内庁", en: "the Imperial Household Agency" }],
+    a: 0,
+    exp: {
+      ja: "答えは日本鳥学会。法律や政令で決まったのではなく、鳥の専門家が集まって話し合い、多数決でキジを選びました。だからこそ、選んだ理由がくわしく残っています。",
+      en: "The Ornithological Society of Japan. No law or cabinet order named the bird: the country's bird specialists met, debated and voted. That is why the reasons behind the choice are so well recorded."
+    }
+  },
+  {
+    q: { ja: "キジが国鳥に選ばれたのは、いつでしょう？", en: "When was the pheasant chosen?" },
+    opts: [{ ja: "1947年（昭和22年）", en: "1947" }, { ja: "1900年（明治33年）", en: "1900" }, { ja: "1964年（昭和39年）", en: "1964" }, { ja: "2001年（平成13年）", en: "2001" }],
+    a: 0,
+    exp: {
+      ja: "答えは1947年。終戦から2年後の3月22日でした。同じ年の5月に日本国憲法が施行されており、新しい国づくりの時期に、日本の鳥をあらためて選び直したことになります。",
+      en: "1947, two years after the war ended, on 22 March. The new constitution took effect that May, so the country chose its bird while rebuilding itself."
+    }
+  },
+  {
+    q: { ja: "キジが選ばれた理由として、正しいものはどれ？", en: "Which is a real reason the pheasant was chosen?" },
+    opts: [
+      { ja: "日本固有の鳥で、一年中人里近くで見られる", en: "It is native to Japan and lives near villages all year" },
+      { ja: "世界でいちばん速く飛ぶ鳥だから", en: "It is the fastest bird in the world" },
+      { ja: "春だけ日本に渡ってくる鳥だから", en: "It visits Japan only in spring" },
+      { ja: "海にもぐって魚をとる鳥だから", en: "It dives for fish in the sea" }
+    ],
+    a: 0,
+    exp: {
+      ja: "キジは本州・四国・九州にすむ日本固有の留鳥で、人里近くでも姿を見られます。ほかに、オスの美しい羽色と力強い飛び立ち、メスの強い母性愛、昔話や文学への登場も理由に挙げられました。",
+      en: "The pheasant is a resident of Honshu, Shikoku and Kyushu, found only in Japan and often near villages. The male's beauty and powerful take-off, the female's devotion, and the bird's place in old stories and literature were also given as reasons."
+    }
+  },
+  {
+    q: { ja: "キジのメスの深い母性愛を表す、日本のことわざは？", en: "Which Japanese proverb describes the mother pheasant's devotion?" },
+    opts: [
+      { ja: "焼け野の雉子、夜の鶴", en: "A pheasant in a burnt field, a crane at night" },
+      { ja: "猿も木から落ちる", en: "Even monkeys fall from trees" },
+      { ja: "鶴の一声", en: "A single call from the crane" },
+      { ja: "立つ鳥跡を濁さず", en: "A departing bird leaves no mess" }
+    ],
+    a: 0,
+    exp: {
+      ja: "「焼け野の雉子、夜の鶴」は、親が子を思う気持ちの深さのたとえ。巣のまわりの野が焼けても、メスは卵やヒナを守って離れないと伝えられます。キジは飛ぶより走るのが得意で、危険が迫ると垂直に飛び上がります。",
+      en: "'A pheasant in a burnt field, a crane at night' describes a parent's love: even when the field around the nest burns, the hen is said to stay with her eggs and chicks. Pheasants run better than they fly, bursting almost straight up when danger comes."
+    }
+  },
+  {
+    q: { ja: "キジが家来として登場する、日本の昔話は？", en: "In which Japanese folktale does the pheasant appear as a companion?" },
+    opts: [{ ja: "桃太郎", en: "Momotaro" }, { ja: "金太郎", en: "Kintaro" }, { ja: "浦島太郎", en: "Urashima Taro" }, { ja: "かぐや姫", en: "The Tale of the Bamboo Cutter" }],
+    a: 0,
+    exp: {
+      ja: "答えは桃太郎。イヌとサル、そしてキジが家来になり、鬼ヶ島へ船で渡ります。空を飛べるキジは、鬼の様子を見に行く偵察の役目を任されます。",
+      en: "Momotaro. A dog, a monkey and a pheasant join him, and they sail to Ogre Island. The pheasant, the one that can fly, is sent ahead to scout the ogres."
+    }
+  },
+  {
+    q: { ja: "キジの名前が出てくる、古い日本の書物は？", en: "Which old Japanese books already mention the pheasant?" },
+    opts: [
+      { ja: "古事記・日本書紀・万葉集", en: "the Kojiki, Nihon Shoki and Manyoshu" },
+      { ja: "源氏物語だけ", en: "only The Tale of Genji" },
+      { ja: "平家物語だけ", en: "only The Tale of the Heike" },
+      { ja: "枕草子だけ", en: "only The Pillow Book" }
+    ],
+    a: 0,
+    exp: {
+      ja: "キジは古事記や日本書紀に名が出て、万葉集では6首に詠まれています。古い日本語では「きぎす」と呼ばれ、松尾芭蕉の句や「雉も鳴かずば撃たれまい」のようなことわざにも残っています。",
+      en: "The pheasant appears in the Kojiki and Nihon Shoki and is sung in six poems of the Manyoshu. Old Japanese called it kigisu, and it survives in verse by Matsuo Basho and in proverbs."
+    }
+  },
+  {
+    q: { ja: "キジは、どんな鳥でしょう？", en: "What kind of bird is the pheasant?" },
+    opts: [
+      { ja: "日本固有の留鳥で、主に地上でくらす", en: "A resident native to Japan that mostly lives on the ground" },
+      { ja: "冬だけ日本に来る渡り鳥", en: "A migrant that comes only in winter" },
+      { ja: "海の上を飛び続ける海鳥", en: "A seabird that stays over the ocean" },
+      { ja: "夜だけ活動する洞窟の鳥", en: "A cave bird active only at night" }
+    ],
+    a: 0,
+    exp: {
+      ja: "キジは本州・四国・九州に一年中すむ日本固有の鳥で、歩いて暮らし、危険を感じると短く垂直に飛び立ちます。オスは緑と赤の美しい羽、メスは茶色で目立たない羽をもちます。国鳥でありながら狩猟の対象でもある、世界でも珍しい鳥です。",
+      en: "The pheasant lives all year in Honshu, Shikoku and Kyushu, mostly walking, bursting upward when startled. The male is green and red, the female a quiet brown. A national bird that is also a game bird is a rarity in the world."
+    }
+  }
+];
+
+/* ===== 世界の国鳥クイズ（12問） ===== */
+const NAT_WORLD_QUESTIONS = [
+  {
+    q: { ja: "アメリカの国鳥は、次のどれでしょう？", en: "Which is the national bird of the United States?" },
+    opts: [{ ja: "ハクトウワシ", en: "Bald eagle" }, { ja: "イヌワシ", en: "Golden eagle" }, { ja: "シチメンチョウ", en: "Wild turkey" }, { ja: "ワタリガラス", en: "Common raven" }],
+    a: 0,
+    exp: {
+      ja: "答えはハクトウワシ。1782年、国の紋章（グレートシール）に選ばれました。強さ・自由・長寿の象徴です。七面鳥を推したというフランクリンの話は、手紙には残っていますが公式な提案ではありません。",
+      en: "The bald eagle, chosen for the Great Seal in 1782 as a symbol of strength, freedom and long life. Franklin's letter praising the turkey is real, but he never formally proposed it."
+    }
+  },
+  {
+    q: { ja: "インドの国鳥は、次のどれでしょう？", en: "Which is the national bird of India?" },
+    opts: [{ ja: "インドクジャク", en: "Indian peafowl" }, { ja: "インドサイ", en: "Indian rhinoceros" }, { ja: "セイロンヤケイ", en: "Sri Lanka junglefowl" }, { ja: "ハナコシアカキジ", en: "Siamese fireback" }],
+    a: 0,
+    exp: {
+      ja: "答えはインドクジャク。1963年に国鳥に制定されました。優雅さ・喜び・雨季の訪れを象徴し、ヒンドゥー教の神話にも深く結びついています。インドでは保護され、輸出も禁じられています。",
+      en: "The Indian peafowl, declared the national bird in 1963. It stands for grace, joy and the monsoon, is woven into Hindu myth, and is protected in India."
+    }
+  },
+  {
+    q: { ja: "ニュージーランドの国鳥は、次のどれでしょう？", en: "Which is the national bird of New Zealand?" },
+    opts: [{ ja: "キーウィ", en: "Kiwi" }, { ja: "フクロウオウム", en: "Kakapo" }, { ja: "エミュー", en: "Emu" }, { ja: "コガタペンギン", en: "Little penguin" }],
+    a: 0,
+    exp: {
+      ja: "答えはキーウィ。法律で定めた国鳥ではありませんが、国の象徴で、ニュージーランド人の愛称にもなっています。飛べない固有種で、夜の森で長い嘴を土にさして餌を探します。",
+      en: "The kiwi. No law names it, but it is the country's emblem and the nickname of New Zealanders — a flightless native that probes the night forest floor for food."
+    }
+  },
+  {
+    q: { ja: "オーストラリアの国章に、カンガルーと並んで描かれている鳥は？", en: "Which bird stands beside the kangaroo on Australia's coat of arms?" },
+    opts: [{ ja: "エミュー", en: "Emu" }, { ja: "ダチョウ", en: "Ostrich" }, { ja: "キーウィ", en: "Kiwi" }, { ja: "ワタリアホウドリ", en: "Wandering albatross" }],
+    a: 0,
+    exp: {
+      ja: "答えはエミュー。オーストラリアは公式の国鳥を定めていませんが、1912年から国章にカンガルーとエミューが描かれ、事実上の国の鳥とされています。前へしか進めない鳥として、国の歩みを象徴します。",
+      en: "The emu. Australia has no official national bird, but since 1912 the coat of arms has shown the kangaroo and emu, accepted as national symbols — a bird that cannot walk backwards, standing for a nation moving forward."
+    }
+  },
+  {
+    q: { ja: "フランスの国の象徴「ガリアの雄鶏」は、どの鳥でしょう？", en: "The 'Gallic rooster' of France is which bird?" },
+    opts: [{ ja: "ニワトリ", en: "Chicken" }, { ja: "ハト", en: "Pigeon" }, { ja: "ツバメ", en: "Swallow" }, { ja: "カラス", en: "Crow" }],
+    a: 0,
+    exp: {
+      ja: "答えはニワトリ（雄鶏）。ラテン語の gallus が「雄鶏」と「ガリア人」の両方を意味したことから、中世に国の象徴になりました。法律上の国鳥ではなく、硬貨やスポーツのユニフォームに描かれています。",
+      en: "The rooster. Latin gallus means both 'rooster' and 'Gaul', so the bird became a national emblem in the Middle Ages. It is not a national bird in law, but it appears on coins and sports shirts."
+    }
+  },
+  {
+    q: { ja: "南アフリカの国鳥は、次のどれでしょう？", en: "Which is the national bird of South Africa?" },
+    opts: [{ ja: "ハゴロモヅル", en: "Blue crane" }, { ja: "カンムリヅル", en: "Black crowned crane" }, { ja: "タンチョウ", en: "Red-crowned crane" }, { ja: "オオフラミンゴ", en: "Greater flamingo" }],
+    a: 0,
+    exp: {
+      ja: "答えはハゴロモヅル。南アフリカだけにすむツルで、青灰色の羽と長い風切り羽をもちます。この羽がかつて王や戦士の冠に使われた歴史があり、いまは保護活動の象徴になっています。",
+      en: "The blue crane, found only in South Africa, blue-grey with long wing feathers once worn in chiefs' headdresses. Today it stands for its own conservation."
+    }
+  },
+  {
+    q: { ja: "韓国の国鳥とされる鳥は、次のどれでしょう？", en: "Which bird is treated as Korea's national bird?" },
+    opts: [{ ja: "カササギ", en: "Korean magpie" }, { ja: "スズメ", en: "House sparrow" }, { ja: "ハシブトガラス", en: "Large-billed crow" }, { ja: "キジ", en: "Green pheasant" }],
+    a: 0,
+    exp: {
+      ja: "答えはカササギ。法律で定めた国鳥ではありませんが、吉報を運ぶ鳥として古くから親しまれ、韓国の「国鳥」として広く紹介されています。北朝鮮も同じカササギを国鳥としています。",
+      en: "The Korean magpie. There is no law, but it has long been loved as a bringer of good news and is widely called the national bird. North Korea names the same bird."
+    }
+  },
+  {
+    q: { ja: "中国で国鳥として提案されている鳥は、次のどれでしょう？", en: "Which bird has been proposed as China's national bird?" },
+    opts: [{ ja: "タンチョウ", en: "Red-crowned crane" }, { ja: "トキ", en: "Crested ibis" }, { ja: "キジ", en: "Green pheasant" }, { ja: "オシドリ", en: "Mandarin duck" }],
+    a: 0,
+    exp: {
+      ja: "答えはタンチョウ。2007年に国務院へ提案されましたが、まだ正式には決まっていません。長寿と吉祥の象徴として、絵画や磁器に古くから描かれてきました。中国では「丹頂鶴」と呼ばれます。",
+      en: "The red-crowned crane, proposed to the State Council in 2007 but not yet formally adopted. A symbol of long life and good fortune, it has long been painted and glazed on porcelain, and is called danding he in China."
+    }
+  },
+  {
+    q: { ja: "イスラエルの国鳥は、次のどれでしょう？", en: "Which is the national bird of Israel?" },
+    opts: [{ ja: "ヤツガシラ", en: "Eurasian hoopoe" }, { ja: "ワタリガラス", en: "Common raven" }, { ja: "シロハヤブサ", en: "Gyrfalcon" }, { ja: "カワセミ", en: "Common kingfisher" }],
+    a: 0,
+    exp: {
+      ja: "答えはヤツガシラ。2008年、建国60年を記念した国民投票で選ばれました。頭の扇のような冠羽が特徴で、長いくちばしで地面の虫を探します。",
+      en: "The hoopoe, chosen in a 2008 public vote for the state's 60th anniversary. Its fan-like crest and long bill for probing the ground make it unmistakable."
+    }
+  },
+  {
+    q: { ja: "フィンランドの国鳥は、次のどれでしょう？", en: "Which is the national bird of Finland?" },
+    opts: [{ ja: "オオハクチョウ", en: "Whooper swan" }, { ja: "コブハクチョウ", en: "Mute swan" }, { ja: "アオサギ", en: "Grey heron" }, { ja: "タンチョウ", en: "Red-crowned crane" }],
+    a: 0,
+    exp: {
+      ja: "答えはオオハクチョウ。1981年に国の鳥に選ばれました。湖と森の国フィンランドを象徴し、春に「ホー」と鳴きながら渡ってくる姿が、長い冬の終わりを告げます。",
+      en: "The whooper swan, chosen in 1981. It stands for a land of lakes and forests, and its whooping spring arrival announces the end of the long winter."
+    }
+  },
+  {
+    q: { ja: "この鳥が国鳥の国は、どこでしょう？", en: "This bird is the national bird of which country?" },
+    art: "condor_andean",
+    opts: [{ ja: "チリ", en: "Chile" }, { ja: "カナダ", en: "Canada" }, { ja: "タイ", en: "Thailand" }, { ja: "エジプト", en: "Egypt" }],
+    a: 0,
+    exp: {
+      ja: "答えはチリ。アンデスコンドルはチリの国章に描かれる国鳥で、翼を広げると3mを超える世界最大級の猛禽です。コロンビアやボリビア、エクアドルでも国鳥とされています。",
+      en: "Chile. The Andean condor is on Chile's coat of arms and is one of the largest birds of prey, with a wingspan over 3 m. It is also a national bird in Colombia, Bolivia and Ecuador."
+    }
+  },
+  {
+    q: { ja: "この鳥が国鳥の国は、どこでしょう？", en: "This bird is the national bird of which country?" },
+    art: "quetzal_resplendent",
+    opts: [{ ja: "グアテマラ", en: "Guatemala" }, { ja: "ペルー", en: "Peru" }, { ja: "インド", en: "India" }, { ja: "オーストラリア", en: "Australia" }],
+    a: 0,
+    exp: {
+      ja: "答えはグアテマラ。ケツァールは国鳥であり、通貨の名前にもなっています。マヤの神話では自由の象徴とされ、飼うと死ぬと信じられていました。オスの長い尾羽は1mに達します。",
+      en: "Guatemala. The quetzal is its national bird and the name of its currency. In Maya myth it stood for freedom and was said to die in captivity; a male's tail streamers reach a metre."
+    }
+  }
+];
 </script><script>/**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -2223,18 +3111,47 @@ function parkTap(){/* 3D park handles bird taps inside the canvas */}
 function parkPin(){}
 function parkCycle(){}
 
+/* ===== 国鳥クイズ（日本と世界） =========================================
+   Data lives in national-birds.js. The chrome is translated through tr() into
+   all twelve languages; bird names, country names and explanations ship in
+   Japanese and English, exactly like the bird book.                          */
+let nat={topic:'jp',order:[],i:0,answer:null},natChosen=null,natFilter='all';
+function natScores(){if(!save.natQuiz||!save.natQuiz.jp||!save.natQuiz.world)save.natQuiz={jp:{c:0,p:0},world:{c:0,p:0}};return save.natQuiz;}
+function natCorrect(){let s=natScores();return s.jp.c+s.world.c;}
+function natBank(t){return t==='jp'?NAT_JP_QUESTIONS:NAT_WORLD_QUESTIONS;}
+function natOrder(n){let order=[...Array(n).keys()];for(let i=n-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}return order;}
+function natStart(t){nat={topic:t,order:natOrder(natBank(t).length),i:0,answer:null};go('natplay');}
+function natQuestion(){return natBank(nat.topic)[nat.order[nat.i]];}
+function natPick(k){if(nat.answer!==null)return;let q=natQuestion();nat.answer=k;let s=natScores()[nat.topic];s.p++;if(k===q.a)s.c++;persist();tone(k===q.a);vibrate(k===q.a?12:40);render();}
+function natNext(){let t=nat.topic;if(nat.i+1<nat.order.length)nat={topic:t,order:nat.order,i:nat.i+1,answer:null};else nat={topic:t,order:natOrder(nat.order.length),i:0,answer:null};render();}
+function natDetail(id){natChosen=NATIONAL_BIRDS.find(b=>b.id===id)||NATIONAL_BIRDS[0];go('natbird');}
+function natSetFilter(f){natFilter=f;render();}
+function natStatus(b){return b.official?tr('公式','Official'):tr('慣習・非公式','Tradition');}
+function natVisual(b,cls){return b.birdId?`<img class="${cls}" src="assets/photos/${b.birdId}.webp" alt="" loading="lazy" draggable="false">`:`<span class="nat-code">${natGlyph()}<b>${b.code}</b></span>`;}
+function natGlyph(){return '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="25" cy="28" rx="13" ry="9"/><circle cx="35" cy="19" r="6"/><path d="M41 17l6 3-6 3z"/><path d="M13 24l-9-6 3 10z"/><path d="M21 36l-3 8 7-4z"/><path d="M29 36l4 8-7-4z"/></svg>';}
+function natCard(b){return `<button class="nat-card" onclick="natDetail('${b.id}')">${natVisual(b,'nat-art')}<strong>${tr(b.country.ja,b.country.en)}</strong><small>${tr(b.bird.ja,b.bird.en)}</small><span class="nat-tag ${b.official?'on':''}">${natStatus(b)}</span></button>`;}
+function natHubCard(birdImg,title,sub,call){return `<button class="nat-hub-card" onclick="${call}"><img src="assets/photos/${birdImg}.webp" alt="" loading="lazy" draggable="false"><span><strong>${title}</strong><small>${sub}</small></span></button>`;}
+function natHub(){let s=natScores(),jp=NAT_JP_QUESTIONS.length,w=NATIONAL_BIRDS.length;main.innerHTML=`<section class="panel"><h1>${tr('国鳥クイズ','National bird quiz')}</h1><p class="note">${tr('国鳥は、その国を代表する鳥。日本と世界の国鳥を、クイズとガイドで紹介します。','A national bird stands for its country. Meet Japan’s and the world’s national birds in quizzes and a guide.')}</p></section><div class="nat-hub">${natHubCard('pheasant_green',tr('日本の国鳥','Japan’s national bird'),`${jp} ${tr('問','questions')} · ${tr('正解','Correct')} ${s.jp.c}/${s.jp.p}`,`natStart('jp')`)}${natHubCard('quetzal_resplendent',tr('世界の国鳥','National birds of the world'),`${NAT_WORLD_QUESTIONS.length} ${tr('問','questions')} · ${tr('正解','Correct')} ${s.world.c}/${s.world.p}`,`natStart('world')`)}${natHubCard('peacock_indian',tr('国鳥ガイド','National bird guide'),`${w} ${tr('か国','countries')} · ${tr('国ごとに理由を見る','reason by country')}`,`go('natguide')`)}</div><section class="panel"><h2>${tr('日本の国鳥はキジ','Japan’s national bird is the green pheasant')}</h2><p>${tr('1947年、日本鳥学会が選びました。日本固有の鳥で、桃太郎や古事記にも登場します。くわしくは「日本の国鳥」のクイズで。','The Ornithological Society of Japan chose it in 1947: a bird found only in Japan, and one that appears in the Kojiki and Momotaro. Try the Japan quiz for the whole story.')}</p></section>`;}
+function natPlay(){let q=natQuestion(),s=natScores()[nat.topic],total=nat.order.length,done=nat.answer!==null,opts=q.opts,progress=(nat.i+(done?1:0))/total*100;main.innerHTML=`<section class="panel detail nat-quiz"><small>${tr('問題','Question')} ${nat.i+1} / ${total} · ${tr('正解','Correct')} ${s.c} / ${s.p}</small><h1>${nat.topic==='jp'?tr('日本の国鳥','Japan’s national bird'):tr('世界の国鳥','National birds of the world')}</h1><div class="progress"><span style="width:${progress}%"></span></div>${q.art?`<img class="nat-quiz-art" src="assets/birds/${q.art}.webp" alt="" draggable="false">`:''}<p class="nat-q">${tr(q.q.ja,q.q.en)}</p><div class="nat-opts">${opts.map((o,k)=>`<button class="${done?(k===q.a?'right':k===nat.answer?'wrong':''):''}" ${done?'disabled':''} onclick="natPick(${k})">${tr(o.ja,o.en)}</button>`).join('')}</div>${done?`<div class="nat-exp"><h2>${nat.answer===q.a?'🎉 '+tr('正解！','Correct!'):tr('残念、不正解','Not quite')}</h2><p class="nat-answer">${tr('正解：','Answer: ')}<strong>${tr(opts[q.a].ja,opts[q.a].en)}</strong></p><p>${tr(q.exp.ja,q.exp.en)}</p>${button(nat.i+1<total?tr('次の問題','Next question'):tr('もう一度','Play again'),'natNext()','primary')}</div>`:''}</section>`;}
+function natGuide(){let list=NATIONAL_BIRDS.filter(b=>natFilter==='all'||(natFilter==='official'?b.official:!b.official));main.innerHTML=`<section class="panel"><h1>${tr('国鳥ガイド','National bird guide')}</h1><p class="note">${tr('国の鳥と、それが選ばれた理由。公式に定められた鳥と、法律上の定めはないが国の象徴として親しまれている鳥を区別しています。','Each country’s bird and the reason behind it — official designations apart from birds loved as symbols without a law.')}</p><div class="filter">${[['all',tr('すべて','All')],['official',tr('公式','Official')],['tradition',tr('慣習・非公式','Tradition')]].map(([k,t])=>button(t,`natSetFilter('${k}')`,natFilter===k?'active':'')).join('')}</div><div class="nat-grid">${list.map(natCard).join('')}</div></section>`;}
+function natBird(){let b=natChosen||NATIONAL_BIRDS[0];main.innerHTML=`<section class="panel detail"><span class="badge">${natStatus(b)} · ${tr(b.country.ja,b.country.en)}</span><h1>${tr(b.bird.ja,b.bird.en)}</h1>${b.birdId?`<img class="nat-detail-art" src="assets/photos/${b.birdId}.webp" alt="" draggable="false">`:`<div class="nat-code big">${b.code}</div>`}<p class="note">${b.sci}</p><div class="nat-meta"><span>${tr('選定','Chosen')}: ${tr(b.since.ja,b.since.en)}</span><span>${tr('選定した団体','Chosen by')}: ${tr(b.by.ja,b.by.en)}</span></div><h2>${tr('選んだ理由','Why this bird')}</h2><p>${tr(b.reason.ja,b.reason.en)}</p><h2>${tr('豆知識','Did you know')}</h2><ul class="nat-facts">${(b.facts||[]).map(f=>`<li>${tr(f.ja,f.en)}</li>`).join('')}</ul>${b.birdId?button(tr('図鑑で見る','View in book'),`detail('${b.birdId}')`):''} ${b.birdId?button(tr('この鳥で遊ぶ','Play this bird'),`choose('${b.birdId}')`,'primary'):button(tr('国鳥ガイド','National bird guide'),`go('natguide')`,'primary')}</section>`;}
+
 function render(){if(window.Park3D)Park3D.unmount();parkApi=null;document.documentElement.lang=(typeof LANGUAGE_TAGS!=='undefined'&&LANGUAGE_TAGS[LANGUAGE_KEYS.indexOf(save.lang)])||save.lang;document.body.className=(save.size==='normal'?'':save.size)+(page==='game'?' playing':'')+(save.reduceMotion?' reduce-motion':'')+(page==='town'?' park-mode':'');$('#back').disabled=page==='home';$('#back').style.visibility=page==='home'?'hidden':'';$('#back').textContent=tr('← 戻る','← Back');$('#settings').textContent=tr('設定','Settings');$('#settings').disabled=page==='settings';document.querySelectorAll('.nav button').forEach((b,i)=>{let p=['home','play','book','collection','town'][i];b.textContent=[tr('ホーム','Home'),tr('遊ぶ','Play'),tr('図鑑','Book'),tr('コレクション','Collection'),tr('パーク','Park')][i];b.classList.toggle('active',page===p);});
-if(page==='home'){let last=save.last&&bird(save.last.id);let v=last||BIRDS[0];main.innerHTML=`<section class="panel hero"><small> T-MAKS · PENTO SERIES · ${tr('100種の鳥・515盤面','100 birds · 515 boards')}</small><h1>PENTO BIRDS</h1><p>${tr('世界の鳥を、組み立てよう。','Build birds from around the world.')}</p>${v.pure?puzzleArt(v):art(v)}${last&&save.boards[v.id+'-'+save.last.l]?button(tr('続きから始める','Continue')+` · ${name(v)}`,`start('${v.id}',${save.last.l})`,'primary'):button(tr('パズルを始める','Start puzzle'),`go('play')`,'primary')}</section><section class="panel"><h2>${tr('発見の記録','Your discoveries')}</h2><strong>${BIRDS.filter(count).length} / ${BIRDS.length} ${tr('種類','birds')}</strong><p>${total()} / ${BIRDS.length*5+PURE_BIRDS.length} ${tr('盤面クリア','stages cleared')}</p><div class="progress"><span style="width:${total()/(BIRDS.length*5+PURE_BIRDS.length)*100}%"></span></div></section><div class="grid">${[['🪶',tr('パズル','Puzzle'),'play'],['⬟',tr('純ペントミノ15面','15 pure pentomino puzzles'),'pure'],['📖',tr('バード図鑑','Bird book'),'book'],['🏆',tr('コレクション','Collection'),'collection'],['🌳',tr('バードパーク','Bird park'),'town'],['❓',tr('バードクイズ','Bird quiz'),'quiz'],['📅',tr('日替わり','Daily'),'daily'],['🏅',tr('実績','Achievements'),'achievements'],['↗',tr('シェア','Share'),'share'],['⚙️',tr('設定','Settings'),'settings']].map(([i,t,p])=>button(i+' '+t,p==='daily'?'daily()':p==='quiz'?'newQuiz()':p==='share'?'shareGame()':`go('${p}')`,p==='town'?'home-park-link':'')).join('')}</div>`;}
+if(page==='home'){let last=save.last&&bird(save.last.id);let v=last||BIRDS[0];main.innerHTML=`<section class="panel hero"><small> T-MAKS · PENTO SERIES · ${tr('100種の鳥・515盤面','100 birds · 515 boards')}</small><h1>PENTO BIRDS</h1><p>${tr('世界の鳥を、組み立てよう。','Build birds from around the world.')}</p>${v.pure?puzzleArt(v):art(v)}${last&&save.boards[v.id+'-'+save.last.l]?button(tr('続きから始める','Continue')+` · ${name(v)}`,`start('${v.id}',${save.last.l})`,'primary'):button(tr('パズルを始める','Start puzzle'),`go('play')`,'primary')}</section><section class="panel"><h2>${tr('発見の記録','Your discoveries')}</h2><strong>${BIRDS.filter(count).length} / ${BIRDS.length} ${tr('種類','birds')}</strong><p>${total()} / ${BIRDS.length*5+PURE_BIRDS.length} ${tr('盤面クリア','stages cleared')}</p><div class="progress"><span style="width:${total()/(BIRDS.length*5+PURE_BIRDS.length)*100}%"></span></div></section><div class="grid">${[['🪶',tr('パズル','Puzzle'),'play'],['⬟',tr('純ペントミノ15面','15 pure pentomino puzzles'),'pure'],['📖',tr('バード図鑑','Bird book'),'book'],['🏆',tr('コレクション','Collection'),'collection'],['🌳',tr('バードパーク','Bird park'),'town'],['❓',tr('バードクイズ','Bird quiz'),'quiz'],['🌍',tr('国鳥クイズ','National bird quiz'),'natquiz'],['🗺️',tr('国鳥ガイド','National bird guide'),'natguide'],['📅',tr('日替わり','Daily'),'daily'],['🏅',tr('実績','Achievements'),'achievements'],['↗',tr('シェア','Share'),'share'],['⚙️',tr('設定','Settings'),'settings']].map(([i,t,p])=>button(i+' '+t,p==='daily'?'daily()':p==='quiz'?'newQuiz()':p==='share'?'shareGame()':`go('${p}')`,p==='town'?'home-park-link':'')).join('')}</div>`;}
 else if(page==='town'){renderPark();}
-else if(page==='achievements'){let badges=[[tr('最初の一羽','First bird'),total()>=1],[tr('5面クリア','Five stages'),total()>=5],[tr('図鑑カードを獲得','Bird card collector'),collectedTotal()>=1],[tr('5種類を集める','Five birds'),BIRDS.filter(v=>count(v)).length>=5],[tr('クイズで5問正解','Quiz expert'),save.quizCorrect>=5]];main.innerHTML=`<section class="panel"><h1>${tr('実績・バッジ','Achievements and badges')}</h1><div class="badge-list">${badges.map(([label,won])=>`<div class="badge-card ${won?'won':''}"><b>${won?'★':'☆'}</b><span>${label}</span><small>${won?tr('達成','Unlocked'):tr('未達成','Locked')}</small></div>`).join('')}</div></section>`;}
-else if(['play','book','collection'].includes(page)){main.innerHTML=`<section class="panel"><h1>${page==='play'?tr('鳥を選ぶ','Choose a bird'):page==='book'?tr('バード図鑑','Bird encyclopedia'):tr('コレクション','Collection')}</h1>${filters()}${cards(page)}${page==='play'?button(tr('純ペントミノ15面へ','15 pure pentomino puzzles'),'go("pure")','primary'):''}${page==='book'?button(tr('写真クレジット','Photo credits'),"go('photos')"):''}</section>`;}
+else if(page==='achievements'){let badges=[[tr('最初の一羽','First bird'),total()>=1],[tr('5面クリア','Five stages'),total()>=5],[tr('図鑑カードを獲得','Bird card collector'),collectedTotal()>=1],[tr('5種類を集める','Five birds'),BIRDS.filter(v=>count(v)).length>=5],[tr('クイズで5問正解','Quiz expert'),save.quizCorrect>=5],[tr('国鳥クイズで5問正解','National bird quiz: 5 correct'),natCorrect()>=5]];main.innerHTML=`<section class="panel"><h1>${tr('実績・バッジ','Achievements and badges')}</h1><div class="badge-list">${badges.map(([label,won])=>`<div class="badge-card ${won?'won':''}"><b>${won?'★':'☆'}</b><span>${label}</span><small>${won?tr('達成','Unlocked'):tr('未達成','Locked')}</small></div>`).join('')}</div></section>`;}
+else if(['play','book','collection'].includes(page)){main.innerHTML=`<section class="panel"><h1>${page==='play'?tr('鳥を選ぶ','Choose a bird'):page==='book'?tr('バード図鑑','Bird encyclopedia'):tr('コレクション','Collection')}</h1>${filters()}${cards(page)}${page==='play'?button(tr('純ペントミノ15面へ','15 pure pentomino puzzles'),'go("pure")','primary'):''}${page==='book'?button(tr('写真クレジット','Photo credits'),"go('photos')")+button(tr('国鳥ガイド','National bird guide'),"go('natguide')"):''}</section>`;}
 else if(page==='pure'){main.innerHTML=`<section class="panel"><h1>${tr('純ペントミノ・15面','Pure pentomino · 15 puzzles')}</h1><p>${tr('F・I・L・P・N・T・U・V・W・X・Y・Zの12種類を各1個使用。別解も正解です。','Use F, I, L, P, N, T, U, V, W, X, Y and Z once each. Alternative tilings count.')}</p><div class="grid">${PURE_BIRDS.map(v=>`<button class="tile" onclick="start('${v.id}',0)">${puzzleArt(v)}<strong>${name(v)} ${save.clears[v.id+'-0']?'✓':''}</strong><small>60 ${tr('マス','cells')} · 12 ${tr('ピース','pieces')}</small></button>`).join('')}</div></section>`;}
 else if(page==='choose'){main.innerHTML=`<section class="panel detail"><h1>${name(chosen)}</h1>${puzzleArt(chosen)}<p>${tr('難易度を選んでください。','Choose your difficulty.')}</p><p class="note">${tr('すべての面を無料で遊べます。難易度はピースの数で決まります。','Every board is free. Difficulty is simply how many pieces it uses.')}</p><div class="difficulty-list">${levels.map((l,i)=>{const tier=tierOfLevel(i),done=save.clears[chosen.id+'-'+i]===true;return `<button class="difficulty-card tier-${tier}" onclick="start('${chosen.id}',${i})"><span class="tier-dot t${tier}"></span>${puzzleArt(chosen,i)}<span><strong>${l}${done?' ✓':''}</strong><small class="tier-name">${tierName(tier)} · ${stage(chosen,i).parts.length} ${tr('ピース','pieces')}</small>${i===HARD_INDEX?`<small>★ ${tr('カード獲得条件','Card unlock')}</small>`:''}</span></button>`;}).join('')}</div><p class="note">${tr('HARD以上をクリアすると、その鳥のカードがコレクションに加わり、パークに登場します。','Clear HARD or higher to add that bird’s card to the collection and bring it into the park.')}</p></section>`;}
 else if(page==='detail'){main.innerHTML=`<section class="panel detail"><span class="badge">${cat(chosen.category)}</span><h1>${name(chosen)}</h1><button class="photo-button" onclick="zoomPhoto()" aria-label="${tr('写真を拡大','Enlarge photo')}">${photo(chosen)}</button>${creditLine(chosen)}<p>${tr(chosen.descJa,chosen.descEn)}</p><div class="bird-facts"><div><small>${tr('大きさ','Length')}</small><strong>${chosen.length} cm</strong></div><div><small>${tr('翼を広げると','Wingspan')}</small><strong>${chosen.span?chosen.span+' cm':'—'}</strong></div><div><small>${tr('すみか','Habitat')}</small><strong>${tr(chosen.habitatJa,chosen.habitatEn)}</strong></div><div><small>${tr('食べもの','Food')}</small><strong>${tr(chosen.foodJa,chosen.foodEn)}</strong></div></div><p>${tr('パズル達成','Puzzles completed')} ${count(chosen)}/5</p><p class="note">${tr('実際の野鳥写真です。遊ぶモードの絵はこのアプリのために描いたオリジナルイラストです。','A real photograph of the bird. The puzzle art is an original illustration drawn for this app.')}</p>${button(save.favorites[chosen.id]?'★ '+tr('お気に入り','Favorite'):'☆ '+tr('お気に入りに追加','Add favorite'),'favorite()')} ${button(tr('この鳥で遊ぶ','Play this bird'),`choose('${chosen.id}')`,'primary')}</section>`;}
 else if(page==='photos'){let rows=BIRDS.filter(v=>!v.pure).map(v=>{let c=credit(v)||{};return `<li><a href="${c.source||'#'}" target="_blank" rel="noopener"><strong>${name(v)}</strong><span>${c.author||''}${c.license?' · '+c.license:''}</span></a></li>`;}).join('');main.innerHTML=`<section class="panel"><h1>${tr('写真クレジット','Photo credits')}</h1><p class="note">${tr('図鑑の写真はCC0・パブリックドメイン、またはCC BY／CC BY-SAの実写です。撮影者とライセンスは下のとおりです。','The encyclopedia uses real photographs under CC0, public domain, CC BY or CC BY-SA. Photographers and licences are listed below.')}</p><ul class="credit-list">${rows}</ul></section>`;}
 else if(page==='settings'){main.innerHTML=`<section class="panel"><h1>${tr('設定','Settings')}</h1><p class="setting-row"><span>${tr('言語','Language')}</span> <select onchange="option('lang',this.value)">${LANGUAGE_KEYS.map((c,i)=>`<option value="${c}" ${save.lang===c?'selected':''}>${LANGUAGE_NAMES[i]}</option>`).join('')}</select></p><p class="setting-row"><span>${tr('文字サイズ','Text size')}</span> <select onchange="option('size',this.value)">${['normal','large','xlarge'].map((s,i)=>`<option value="${s}" ${save.size===s?'selected':''}>${tr(['標準','大','特大'][i],['Normal','Large','Extra large'][i])}</option>`).join('')}</select></p><p><label><input type="checkbox" ${save.hints?'checked':''} onchange="option('hints',this.checked)"> ${tr('ヒントを使う（正解位置のみ・無制限）','Hints (position only, unlimited)')}</label></p><p><label><input type="checkbox" ${save.sound?'checked':''} onchange="option('sound',this.checked)"> ${tr('効果音','Sound effects')}</label></p><p><label><input type="checkbox" ${save.bgm?'checked':''} onchange="option('bgm',this.checked)"> ${tr('BGM（画面を操作すると再生）','BGM (starts after a tap)')}</label></p><p><label><input type="checkbox" ${save.vibration?'checked':''} onchange="option('vibration',this.checked)"> ${tr('振動（対応端末のみ）','Vibration (supported devices)')}</label></p><p><label><input type="checkbox" ${save.reduceMotion?'checked':''} onchange="option('reduceMotion',this.checked)"> ${tr('アニメーションを軽減','Reduce animation')}</label></p></section><section class="panel"><h2>${tr('プラン','Your plan')}</h2><p class="pro-owned">✓ ${tr('完全無料・全515面が遊べます。','Completely free — all 515 boards are open.')}</p><p class="note">${tr('アプリ内課金はありません。進行状況はこの端末に保存されます。','No in-app purchases. Your progress is saved on this device.')}</p></section><section class="panel settings-about"><h2>${tr('このアプリについて','About')}</h2><p>${tr('バージョン 1.0.0','Version 1.0.0')} · ${tr('100種の鳥・515盤面','100 birds · 515 boards')}</p><p>${tr('オフラインで遊べます。進行状況はこの端末に保存されます。','Offline play. Your progress is saved on this device.')}</p><p>${tr('料金はかかりません。写真はCC0・パブリックドメイン、またはCC BY／CC BY-SAの実写です。','No charge. The photographs are CC0, public domain, CC BY or CC BY-SA.')}</p><p><a href="privacy.html" target="_blank" rel="noopener">${tr('プライバシーポリシー','Privacy policy')}</a></p></section>`;}
 else if(page==='game')renderGame();else if(page==='win'){let v=game.s.v;if(v.pure){main.innerHTML=`<section class="panel hero detail"><h1>🎉 ${tr('完成！','Completed!')}</h1>${puzzleArt(v)}<h2>${name(v)}</h2><p>${tr('12種類を各1個ずつ使用した60マスの盤面です。','A 60-cell board using each of the 12 pieces once.')}</p>${button(tr('純ペントミノ一覧','Pure pentomino list'),"go('pure')")} ${button(tr('次の問題','Next puzzle'),PURE_BIRDS.indexOf(v)<14?`start('${PURE_BIRDS[PURE_BIRDS.indexOf(v)+1].id}',0)`:`go('pure')`,'primary')}</section>`;}else main.innerHTML=`<section class="panel hero detail"><h1>🎉 ${tr('完成！','Completed!')}</h1>${collected(v)?art(v):puzzleArt(v,game.s.l)}<h2>${name(v)} · ${levels[game.s.l]}</h2>${game.newPhoto?`<p class="reward">🎉 ${tr('図鑑カード ゲット！コレクションに追加しました。','Bird card unlocked! Added to your collection.')}</p>${button(tr('コレクションを見る','View collection'),"go('collection')")}`:!collected(v)?`<p>${tr('HARDをクリアすると図鑑カードを獲得できます。','Complete HARD to unlock the bird card.')}</p>`:''}<p>${tr(v.descJa,v.descEn)}</p>${button(tr('図鑑で見る','View in book'),`detail('${v.id}')`)} ${button(tr('次の難易度','Next difficulty'),game.s.l<4?`start('${v.id}',${game.s.l+1})`:`go('play')`,'primary')}</section>`;}
-else if(page==='quiz'){if(!quiz){newQuiz();return;}let q=quiz;main.innerHTML=`<section class="panel detail"><h1>${tr('バードクイズ','Bird quiz')}</h1><p>${tr('正解','Correct')} ${save.quizCorrect} / ${save.quizPlayed}</p>${art(q.v)}<p>${tr('この鳥の名前は？','What is this bird?')}</p><div class="grid">${q.opts.map(v=>`<button ${q.answer?'disabled':''} onclick="answer('${v.id}')">${name(v)}</button>`).join('')}</div>${q.answer?`<h2>${q.answer===q.v.id?tr('正解！','Correct!'):tr('正解：','Answer: ')+name(q.v)}</h2><p>${tr(q.v.descJa,q.v.descEn)}</p>${button(tr('次の問題','Next question'),'newQuiz()','primary')}`:''}</section>`;}
+else if(page==='quiz'){if(!quiz){newQuiz();return;}let q=quiz;main.innerHTML=`<section class="panel detail"><h1>${tr('バードクイズ','Bird quiz')}</h1><p>${tr('正解','Correct')} ${save.quizCorrect} / ${save.quizPlayed}</p>${art(q.v)}<p>${tr('この鳥の名前は？','What is this bird?')}</p><div class="grid">${q.opts.map(v=>`<button ${q.answer?'disabled':''} onclick="answer('${v.id}')">${name(v)}</button>`).join('')}</div>${q.answer?`<h2>${q.answer===q.v.id?tr('正解！','Correct!'):tr('正解：','Answer: ')+name(q.v)}</h2><p>${tr(q.v.descJa,q.v.descEn)}</p>${button(tr('次の問題','Next question'),'newQuiz()','primary')}`:''}${button(tr('国鳥クイズ','National bird quiz'),"go('natquiz')")}</section>`;}
+else if(page==='natquiz'){natHub();}
+else if(page==='natplay'){natPlay();}
+else if(page==='natguide'){natGuide();}
+else if(page==='natbird'){natBird();}
 if(page!=='home'&&page!=='game')main.insertAdjacentHTML('beforeend',button(tr('← 戻る','← Back'),'back()'));}
 function option(k,v){save[k]=v;if(k==='hints'){if(game){game.hint=null;game.hintRot=false;}}if(k==='lang'&&typeof LANGUAGE_TAGS!=='undefined')document.documentElement.lang=LANGUAGE_TAGS[LANGUAGE_KEYS.indexOf(save.lang)]||save.lang;persist();if(k==='bgm')syncBgm();
   /* sound, vibration and BGM only change state: the switch the user tapped

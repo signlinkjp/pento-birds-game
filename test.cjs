@@ -1,7 +1,7 @@
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 
 const context = vm.createContext({ console, window: {} });
-for (const file of ['data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'photo-credits.js']) {
+for (const file of ['data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'photo-credits.js', 'national-birds.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
 }
 
@@ -281,6 +281,54 @@ expect('service worker ships the credits file', swSrc.includes("'./photo-credits
 for (const lang of LANG_KEYS.slice(2)) {
   expect('price text ' + lang, locales[lang]['Price'] && locales[lang]['PRO benefits']);
 }
+
+/* ---------- 12. national birds: guide data and both quizzes ---------- */
+const nat = vm.runInContext(`
+(() => {
+  const problems = [], ids = new Set();
+  const birdIds = new Set(BIRDS.map(v => v.id));
+  for (const b of NATIONAL_BIRDS) {
+    if (ids.has(b.id)) problems.push('dup ' + b.id);
+    ids.add(b.id);
+    if (!/^[A-Z]{2}$/.test(b.code)) problems.push('code ' + b.id);
+    for (const f of ['ja', 'en']) {
+      if (!b.country[f] || !b.bird[f]) problems.push('names ' + f + ' ' + b.id);
+      if (!b.since[f] || !b.by[f]) problems.push('date ' + f + ' ' + b.id);
+      if (!b.reason[f] || b.reason[f].length < 60) problems.push('reason ' + f + ' ' + b.id);
+      for (const fact of b.facts || []) if (!fact[f] || fact[f].length < 8) problems.push('fact ' + f + ' ' + b.id);
+    }
+    if (typeof b.official !== 'boolean') problems.push('official ' + b.id);
+    if (!b.sci || !b.sci.trim()) problems.push('sci ' + b.id);
+    if (b.birdId && !birdIds.has(b.birdId)) problems.push('birdId ' + b.id + ' ' + b.birdId);
+    if (!(b.facts || []).length) problems.push('facts ' + b.id);
+  }
+  const japan = NATIONAL_BIRDS.find(b => b.id === 'japan');
+  const banks = { jp: NAT_JP_QUESTIONS, world: NAT_WORLD_QUESTIONS };
+  for (const [name, bank] of Object.entries(banks)) {
+    if (bank.length < 8) problems.push('bank size ' + name);
+    for (const [i, q] of bank.entries()) {
+      const where = name + '#' + (i + 1);
+      if (!q.q || !q.q.ja || !q.q.en) problems.push('question ' + where);
+      if (!Array.isArray(q.opts) || q.opts.length !== 4) problems.push('opts ' + where);
+      if (!(q.a >= 0 && q.a < 4)) problems.push('answer ' + where);
+      if (new Set((q.opts || []).map(o => o.ja)).size !== (q.opts || []).length) problems.push('dup opts ' + where);
+      for (const o of q.opts || []) if (!o.ja || !o.en) problems.push('opt text ' + where);
+      if (!q.exp || !q.exp.ja || !q.exp.en || q.exp.ja.length < 40 || q.exp.en.length < 60) problems.push('explain ' + where);
+      if (q.art && !birdIds.has(q.art)) problems.push('art ' + where);
+      if (!q.art && name === 'world' && !/国/.test(q.q.ja)) problems.push('world prompt ' + where);
+    }
+  }
+  const official = NATIONAL_BIRDS.filter(b => b.official).length;
+  const linked = NATIONAL_BIRDS.filter(b => b.birdId).length;
+  return { count: NATIONAL_BIRDS.length, official, linked, problems, japan: japan && [japan.bird.ja, japan.bird.en, japan.official, japan.since.ja],
+           jp: NAT_JP_QUESTIONS.length, world: NAT_WORLD_QUESTIONS.length };
+})()
+`, context);
+console.log(JSON.stringify({ nationalBirds: nat.count, official: nat.official, linked: nat.linked, jp: nat.jp, world: nat.world }));
+expect('national bird guide is complete', nat.problems.length === 0, nat.problems.slice(0, 8).join(', '));
+expect('national guide has 20+ countries', nat.count >= 20, String(nat.count));
+expect('national guide mixes official and traditional', nat.official >= 10 && nat.official < nat.count, String(nat.official));
+expect('japan is the green pheasant, chosen in 1947', JSON.stringify(nat.japan) === JSON.stringify(['キジ', 'Green pheasant', true, '1947年3月22日']), JSON.stringify(nat.japan));
 
 console.log(failures.length ? `FAILED ${failures.length}\n- ` + failures.join('\n- ') : 'UNIT TESTS PASS');
 if (failures.length) process.exit(1);

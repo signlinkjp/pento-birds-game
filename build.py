@@ -11,7 +11,7 @@ s = s.replace('<script src="app.js"></script>', '<script>window.BIRD_ART=' + jso
 for f in (p / 'assets/fonts').glob('*.woff2'):
     s = s.replace(f'url(\'assets/fonts/{f.name}\')', 'url(data:font/woff2;base64,' + base64.b64encode(f.read_bytes()).decode() + ')')
 s = s.replace('<script src="assets/vendor/three.min.js"></script>', '<script>' + (p / 'assets/vendor/three.min.js').read_text() + '</script>')
-for n in ('data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'park3d.js', 'app.js'):
+for n in ('data.js', 'engine.js', 'pure.js', 'locales.js', 'progression.js', 'national-birds.js', 'park3d.js', 'app.js'):
     s = s.replace(f'<script src="{n}"></script>', '<script>' + (p / n).read_text() + '</script>')
 # the town theme is inlined as well, so the single file carries its own BGM
 for f in (p / 'assets/audio').glob('*.wav'):
