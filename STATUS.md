@@ -1,4 +1,14 @@
-# PENTO BIRDS — 現在地（v1.1.0 開発中）
+# PENTO BIRDS — 現在地（v1.1.0 審査提出済み）
+
+## 2026-12-12 22:27 JST — 1.1.0 (Build 108) を App Store 審査へ提出
+
+- 新アイコン（フクロウ＋ペントミノ）／国鳥クイズ（日本8問・世界12問）／国鳥ガイド43か国を追加。
+- ASC: version `1.1.0` = **WAITING_FOR_REVIEW**、releaseType **AFTER_APPROVAL**（承認後自動公開）、
+  build `108` (`28d280cf-…`, preReleaseVersion 1.1.0, VALID, 暗号化なし) を紐づけ、
+  reviewSubmission `4ced1e86-7f24-4cc8-ad36-71218f7d9c58`（submittedDate 2026-12-12T13:27:20Z）。
+- スクショ: iPhone 6.7" 1290×2796 各10枚 / iPad 13" 2064×2752 各8枚（ja・en、国鳥クイズ先頭）。
+- `PENTO BIRDS PRO` IAP は残置（READY_TO_SUBMIT、今回の提出には未紐づけ）。
+- TestFlight: build 108 は内部グループ「PENTO BIRDS 内部」で IN_BETA_TESTING。
 
 - **100種の鳥**（海15・水辺17・森13・草原16・山14・南国16・夜10）と **515盤面**:
   鳥の盤面500（各5難易度）＋純ペントミノ15面（60マス・12ピース）。
